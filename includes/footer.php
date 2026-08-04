@@ -58,6 +58,6 @@ $site = $site ?? require __DIR__ . '/../config/site.php';
     </div>
 </footer>
 
-<script src="/assets/js/app.js?v=1.0.0" defer></script>
+<script src="/assets/js/app.js?v=2.0.0" defer></script>
 </body>
 </html>
