@@ -1,0 +1,11 @@
+﻿.vscode/sftp.json
+.ftpquota
+node_modules/
+vendor/
+.env
+.env.*
+uploads/*
+!uploads/.htaccess
+!uploads/**/.htaccess
+qrcodes/generated/*
+!qrcodes/generated/.htaccess
