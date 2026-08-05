@@ -680,11 +680,16 @@ p {
 /* Business divisions */
 .divisions-section {
     position: relative;
-    padding: clamp(84px, 8vw, 124px) 0;
+    padding: 112px 0 128px;
     overflow: hidden;
     background:
         radial-gradient(circle at 92% 5%, rgba(47, 143, 70, 0.08), transparent 22%),
         var(--light);
+}
+
+.divisions-container {
+    width: min(calc(100% - 48px), 1700px);
+    max-width: none;
 }
 
 .divisions-section::before {
@@ -711,9 +716,9 @@ p {
     position: relative;
     display: grid;
     align-items: end;
-    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.7fr);
-    gap: clamp(36px, 7vw, 100px);
-    margin-bottom: clamp(46px, 5vw, 70px);
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.72fr);
+    gap: clamp(40px, 6vw, 96px);
+    margin-bottom: 72px;
 }
 
 .section-kicker {
@@ -746,6 +751,7 @@ p {
 }
 
 .divisions-heading > p {
+    max-width: 590px;
     margin-bottom: 5px;
     color: var(--muted);
     font-size: clamp(1rem, 1.3vw, 1.08rem);
@@ -755,35 +761,42 @@ p {
 .divisions-grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 28px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    column-gap: 22px;
+    row-gap: 36px;
 }
 
 .division-card {
     position: relative;
     display: flex;
+    height: 100%;
     min-width: 0;
     overflow: hidden;
     background: var(--white);
-    border: 1px solid rgba(30, 37, 87, 0.1);
-    border-radius: var(--radius-md);
+    border: 1px solid #e9edf4;
+    border-radius: 22px;
     flex-direction: column;
-    box-shadow: 0 12px 34px rgba(30, 37, 87, 0.07);
-    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+    box-shadow: 0 16px 42px rgba(30, 37, 87, 0.09);
+    transition: border-color 350ms ease, box-shadow 350ms ease, transform 350ms ease;
 }
 
 .division-card:hover,
 .division-card:focus-within {
     border-color: rgba(47, 143, 70, 0.42);
-    box-shadow: 0 24px 58px rgba(30, 37, 87, 0.14);
-    transform: translateY(-7px);
+    box-shadow: 0 28px 68px rgba(30, 37, 87, 0.17);
+    transform: translateY(-8px);
 }
 
 .division-card-media {
     position: relative;
-    min-height: 210px;
+    height: clamp(220px, 14vw, 230px);
+    min-height: 0;
     overflow: hidden;
     background: var(--navy);
+    border-radius: 21px 21px 0 0;
+    aspect-ratio: 16 / 8.5;
+    flex: 0 0 auto;
 }
 
 .division-card-image {
@@ -794,7 +807,8 @@ p {
     background-position: center;
     background-size: cover;
     transform: scale(1.001);
-    transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    border-radius: 21px 21px 0 0;
+    transition: transform 350ms ease;
 }
 
 .division-card-image::after {
@@ -810,12 +824,24 @@ p {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
 }
 
 .division-card:hover .division-card-image,
 .division-card:focus-within .division-card-image {
-    transform: scale(1.065);
+    transform: scale(1.03);
 }
+
+.division-card-trading { order: 1; }
+.division-card-manufacturing { order: 2; }
+.division-card-contracting { order: 3; }
+.division-card-general-supplies { order: 4; }
+.division-card-technology-solutions { order: 5; }
+.division-card-business-setup { order: 6; }
+.division-card-government-relations { order: 7; }
+.division-card-visa-services { order: 8; }
+.division-card-manpower-supply { order: 9; }
+.division-card-industrial-plastic-products { order: 10; }
 
 /* Image fallbacks remain visible until the approved local files are supplied. */
 .division-card-trading .division-card-image {
@@ -869,6 +895,19 @@ p {
     background-size: 56px 56px, 56px 56px, auto;
 }
 
+.division-card-manpower-supply .division-card-image {
+    background-image:
+        radial-gradient(circle at 35% 42%, rgba(47, 143, 70, 0.52) 0 9%, transparent 9.5%),
+        radial-gradient(circle at 66% 48%, rgba(255, 255, 255, 0.12) 0 7%, transparent 7.5%),
+        linear-gradient(145deg, #1e2557, #2f8f46 175%);
+}
+
+.division-card-industrial-plastic-products .division-card-image {
+    background-image:
+        repeating-radial-gradient(circle at 76% 42%, transparent 0 24px, rgba(47, 143, 70, 0.2) 25px 27px),
+        linear-gradient(130deg, #1e2557 28%, #2f8f46 185%);
+}
+
 .division-card-number {
     position: absolute;
     top: 18px;
@@ -883,8 +922,8 @@ p {
 .division-card-content {
     position: relative;
     display: flex;
-    min-height: 290px;
-    padding: 0 27px 28px;
+    min-height: 210px;
+    padding: 0 30px 34px;
     flex: 1;
     flex-direction: column;
 }
@@ -893,21 +932,21 @@ p {
     position: relative;
     z-index: 3;
     display: grid;
-    width: 58px;
-    height: 58px;
-    margin-top: -29px;
-    margin-bottom: 24px;
+    width: 72px;
+    height: 72px;
+    margin-top: -36px;
+    margin-bottom: 28px;
     place-items: center;
     color: var(--white);
     background: var(--green);
-    border: 5px solid var(--white);
+    border: 6px solid var(--white);
     border-radius: 50%;
-    box-shadow: 0 9px 24px rgba(30, 37, 87, 0.18);
+    box-shadow: 0 12px 28px rgba(30, 37, 87, 0.2);
 }
 
 .division-card-icon svg {
-    width: 27px;
-    height: 27px;
+    width: 32px;
+    height: 32px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -916,19 +955,20 @@ p {
 }
 
 .division-card h3 {
-    margin-bottom: 13px;
+    min-height: 2.3em;
+    margin-bottom: 18px;
     color: var(--navy);
-    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
-    font-weight: 820;
+    font-size: 30px;
+    font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 .division-card-content > p {
-    margin-bottom: 24px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.68;
+    margin-bottom: 30px;
+    color: #5c6472;
+    font-size: 17px;
+    line-height: 1.7;
 }
 
 .division-card-link {
@@ -937,7 +977,7 @@ p {
     align-self: flex-start;
     gap: 9px;
     margin-top: auto;
-    color: var(--navy);
+    color: var(--green);
     font-size: 0.75rem;
     font-weight: 850;
     letter-spacing: 0.07em;
@@ -951,7 +991,7 @@ p {
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.8;
-    transition: transform 180ms ease;
+    transition: transform 350ms ease;
 }
 
 .division-card-link:hover,
@@ -961,22 +1001,30 @@ p {
 
 .division-card-link:hover svg,
 .division-card-link:focus-visible svg {
-    transform: translateX(4px);
+    transform: translateX(6px);
 }
 
 .divisions-actions {
     display: flex;
     justify-content: center;
-    margin-top: clamp(42px, 5vw, 64px);
+    margin-top: 76px;
 }
 
 .divisions-actions .button {
-    min-width: 210px;
+    min-width: 238px;
+    min-height: 56px;
+    padding: 16px 30px;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1199px) {
     .divisions-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 899px) {
+    .divisions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -989,23 +1037,28 @@ p {
     .divisions-heading > p {
         max-width: 650px;
     }
-
-    .divisions-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 599px) {
+    .divisions-section {
+        padding: 84px 0 96px;
+    }
+
+    .divisions-container {
+        width: min(calc(100% - 28px), 1700px);
+    }
+
     .divisions-grid {
         grid-template-columns: 1fr;
     }
 
     .division-card-media {
-        min-height: 225px;
+        height: 220px;
+        aspect-ratio: 16 / 9;
     }
 
     .division-card-content {
-        min-height: 260px;
+        min-height: 210px;
     }
 
     .divisions-actions .button {

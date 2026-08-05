@@ -55,6 +55,18 @@ $businessDivisions = [
         'description' => 'Integrated ERP, cloud and infrastructure solutions that strengthen modern business operations.',
         'image' => '/assets/images/divisions/technology-solutions.webp',
     ],
+    [
+        'slug' => 'manpower-supply',
+        'title' => 'Manpower Supply',
+        'description' => 'Skilled, reliable and compliant workforce solutions tailored to support projects, facilities and business operations.',
+        'image' => '/assets/images/divisions/manpower-supply.webp',
+    ],
+    [
+        'slug' => 'industrial-plastic-products',
+        'title' => 'Industrial & Plastic Products',
+        'description' => 'Quality industrial materials and plastic products supplied for manufacturing, construction and diverse commercial applications.',
+        'image' => '/assets/images/divisions/industrial-plastic-products.webp',
+    ],
 ];
 
 require __DIR__ . '/includes/header.php';
@@ -159,7 +171,7 @@ require __DIR__ . '/includes/header.php';
                     <circle cx="24" cy="5" r="3"/><circle cx="24" cy="43" r="3"/>
                     <circle cx="5" cy="24" r="3"/><circle cx="43" cy="24" r="3"/>
                 </svg>
-                <div><strong>5</strong><span>Business Divisions</span></div>
+                <div><strong>10</strong><span>Business Divisions</span></div>
             </article>
 
             <article class="statistic-item">
@@ -199,10 +211,16 @@ require __DIR__ . '/includes/header.php';
                 <symbol id="division-icon-technology-solutions" viewBox="0 0 32 32">
                     <rect x="5" y="6" width="22" height="16" rx="2"/><path d="M11 27h10M16 22v5M10 14h3l2-4 3 8 2-4h3"/>
                 </symbol>
+                <symbol id="division-icon-manpower-supply" viewBox="0 0 32 32">
+                    <circle cx="12" cy="11" r="4"/><circle cx="22" cy="13" r="3"/><path d="M4 27c0-6 3-10 8-10s8 4 8 10M19 19c1-.7 2-.9 3-.9 4 0 6 3 6 8"/>
+                </symbol>
+                <symbol id="division-icon-industrial-plastic-products" viewBox="0 0 32 32">
+                    <path d="M5 26V13l8 5v-5l8 5V8h6v18H5Z"/><path d="M9 23h3M17 23h3M24 5h4M25 5v3"/>
+                </symbol>
             </defs>
         </svg>
 
-        <div class="container">
+        <div class="container divisions-container">
             <header class="divisions-heading">
                 <div>
                     <span class="section-kicker">Our Business Divisions</span>
@@ -210,7 +228,7 @@ require __DIR__ . '/includes/header.php';
                 </div>
 
                 <p>
-                    Eight focused divisions bring together sector knowledge,
+                    Ten focused divisions bring together sector knowledge,
                     operational discipline and a shared commitment to quality
                     across every client engagement.
                 </p>
