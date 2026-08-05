@@ -11,6 +11,14 @@ DirectoryIndex index.php index.html
 
     RewriteCond %{HTTP_HOST} ^www\.hidayathdeccan\.com$ [NC]
     RewriteRule ^ https://hidayathdeccan.com%{REQUEST_URI} [L,R=301]
+
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)$ /team/$1/ [R=301,L,NE]
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/contact\.vcf$ team/index.php [L,QSA]
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/qr\.png$ team/index.php [L,QSA]
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/qr\.svg$ team/index.php [L,QSA]
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/qr/$ team/index.php [L,QSA]
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/photo\.webp$ team/index.php [L,QSA]
+    RewriteRule ^team/([a-z0-9](?:[a-z0-9-]*[a-z0-9])?)/$ team/index.php [L,QSA]
 </IfModule>
 
 <IfModule mod_headers.c>

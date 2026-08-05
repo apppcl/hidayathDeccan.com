@@ -6,6 +6,97 @@ $pageTitle = 'Building Saudi Arabia’s Future with Excellence';
 $pageDescription = 'Hidayath Deccan Company delivers trading, manufacturing, contracting, general supplies and enterprise IT solutions across Saudi Arabia.';
 $currentPage = 'home';
 
+require_once __DIR__ . '/includes/database.php';
+
+function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
+{
+    $english = trim((string)($employee[$field . '_en'] ?? ''));
+    $arabic = trim((string)($employee[$field . '_ar'] ?? ''));
+
+    if ($languageCode === 'ar' && $arabic !== '') {
+        return $arabic;
+    }
+
+    return $english !== '' ? $english : $arabic;
+}
+
+function homepageTeamSafeUrl($value): string
+{
+    $url = trim((string)$value);
+
+    if ($url === '' || filter_var($url, FILTER_VALIDATE_URL) === false) {
+        return '';
+    }
+
+    $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
+
+    return in_array($scheme, ['http', 'https'], true) ? $url : '';
+}
+
+$homepageTeamMembers = [];
+
+try {
+    $homepageTeamStatement = websiteDatabase()->prepare(
+        <<<'SQL'
+        SELECT
+            e.public_slug,
+            e.display_name_en,
+            e.display_name_ar,
+            e.linkedin_url,
+            e.facebook_url,
+            e.instagram_url,
+            e.x_url,
+            d.name_en AS department_name_en,
+            d.name_ar AS department_name_ar,
+            g.name_en AS designation_name_en,
+            g.name_ar AS designation_name_ar
+        FROM website_employees e
+        LEFT JOIN website_employee_departments d ON d.id = e.department_id
+        LEFT JOIN website_employee_designations g ON g.id = e.designation_id
+        WHERE e.status = 'ACTIVE'
+          AND e.is_public = 1
+          AND e.published_at IS NOT NULL
+          AND e.show_on_homepage = 1
+          AND e.public_slug <> ''
+        ORDER BY
+            e.homepage_display_order ASC,
+            e.display_order ASC,
+            e.display_name_en ASC
+        SQL
+    );
+    $homepageTeamStatement->execute();
+
+    foreach ($homepageTeamStatement->fetchAll() as $homepageTeamMember) {
+        $publicSlug = trim((string)($homepageTeamMember['public_slug'] ?? ''));
+
+        if (preg_match('/\A[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\z/', $publicSlug)) {
+            $homepageTeamMembers[] = $homepageTeamMember;
+        }
+    }
+} catch (Throwable $exception) {
+    error_log('Homepage team section could not be loaded.');
+    $homepageTeamMembers = [];
+}
+
+$homepageTeamContent = [
+    'en' => [
+        'kicker' => 'Our People',
+        'heading' => 'Meet Our Team',
+        'description' => 'Meet the professionals driving Hidayath Deccan forward through experience, commitment and service excellence.',
+        'button' => 'View Profile',
+        'photo_alt' => 'Portrait of %s',
+        'socials_label' => 'Social links for %s',
+    ],
+    'ar' => [
+        'kicker' => 'فريقنا',
+        'heading' => 'تعرّف على فريقنا',
+        'description' => 'تعرّف على الكفاءات التي تقود مسيرة هداية ديكان بخبراتها والتزامها وتميزها في تقديم الخدمات.',
+        'button' => 'عرض الملف الشخصي',
+        'photo_alt' => 'صورة %s',
+        'socials_label' => 'روابط التواصل الخاصة بـ %s',
+    ],
+];
+
 $businessDivisions = [
     [
         'slug' => 'trading',
@@ -69,16 +160,324 @@ $businessDivisions = [
     ],
 ];
 
+$heroScenes = [
+    [
+        'title' => ['en' => 'Industrial Delivery', 'ar' => 'التنفيذ الصناعي'],
+        'description' => [
+            'en' => 'Integrated contracting, manufacturing and trading capabilities.',
+            'ar' => 'قدرات متكاملة في المقاولات والتصنيع والتجارة.',
+        ],
+        'main' => [
+            'image' => '/assets/images/hero-slides-webp/scene-01-contracting-main.webp',
+            'width' => 1200,
+            'height' => 798,
+            'alt' => [
+                'en' => 'Contracting team delivering a major industrial project',
+                'ar' => 'فريق مقاولات ينفذ مشروعًا صناعيًا كبيرًا',
+            ],
+            'label' => ['en' => 'Contracting', 'ar' => 'المقاولات'],
+        ],
+        'supporting' => [
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-01-manufacturing-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Modern manufacturing operations', 'ar' => 'عمليات تصنيع حديثة'],
+                'label' => ['en' => 'Manufacturing', 'ar' => 'التصنيع'],
+            ],
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-01-trading-support.webp',
+                'width' => 1200,
+                'height' => 750,
+                'alt' => ['en' => 'International trading and logistics operations', 'ar' => 'عمليات التجارة والخدمات اللوجستية الدولية'],
+                'label' => ['en' => 'Trading', 'ar' => 'التجارة'],
+            ],
+        ],
+    ],
+    [
+        'title' => ['en' => 'Saudi Business Enablement', 'ar' => 'تمكين الأعمال في المملكة'],
+        'description' => [
+            'en' => 'Practical support for establishing and operating businesses in Saudi Arabia.',
+            'ar' => 'دعم عملي لتأسيس الأعمال وتشغيلها في المملكة العربية السعودية.',
+        ],
+        'main' => [
+            'image' => '/assets/images/hero-slides-webp/scene-02-business-setup-main.webp',
+            'width' => 1200,
+            'height' => 800,
+            'alt' => [
+                'en' => 'Business professionals planning a Saudi market launch',
+                'ar' => 'متخصصون يخططون لإطلاق أعمال في السوق السعودي',
+            ],
+            'label' => ['en' => 'Business Setup', 'ar' => 'تأسيس الأعمال'],
+        ],
+        'supporting' => [
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-02-government-relations-support.webp',
+                'width' => 1200,
+                'height' => 768,
+                'alt' => ['en' => 'Government relations support in Saudi Arabia', 'ar' => 'دعم العلاقات الحكومية في المملكة العربية السعودية'],
+                'label' => ['en' => 'Government Relations', 'ar' => 'العلاقات الحكومية'],
+            ],
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-02-visa-services-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Professional visa services coordination', 'ar' => 'تنسيق مهني لخدمات التأشيرات'],
+                'label' => ['en' => 'Visa Services', 'ar' => 'خدمات التأشيرات'],
+            ],
+        ],
+    ],
+    [
+        'title' => ['en' => 'Technology & Commerce', 'ar' => 'التقنية والتجارة'],
+        'description' => [
+            'en' => 'Modern technology, sourcing and supply solutions for growing organizations.',
+            'ar' => 'حلول حديثة في التقنية والتوريد والإمداد لدعم نمو المنشآت.',
+        ],
+        'main' => [
+            'image' => '/assets/images/hero-slides-webp/scene-03-technology-main.webp',
+            'width' => 1200,
+            'height' => 800,
+            'alt' => [
+                'en' => 'Technology specialists supporting modern commerce',
+                'ar' => 'متخصصون في التقنية يدعمون التجارة الحديثة',
+            ],
+            'label' => ['en' => 'Technology Solutions', 'ar' => 'الحلول التقنية'],
+        ],
+        'supporting' => [
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-03-trading-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Coordinated commercial trading activity', 'ar' => 'نشاط تجاري منسق'],
+                'label' => ['en' => 'Trading', 'ar' => 'التجارة'],
+            ],
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-03-general-supplies-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Organized general supplies operation', 'ar' => 'عمليات منظمة للتوريدات العامة'],
+                'label' => ['en' => 'General Supplies', 'ar' => 'التوريدات العامة'],
+            ],
+        ],
+    ],
+    [
+        'title' => ['en' => 'Workforce & Operations', 'ar' => 'القوى العاملة والعمليات'],
+        'description' => [
+            'en' => 'Reliable workforce and operational support for projects and organizations.',
+            'ar' => 'دعم موثوق للقوى العاملة والعمليات للمشاريع والمنشآت.',
+        ],
+        'main' => [
+            'image' => '/assets/images/hero-slides-webp/scene-04-manpower-main.webp',
+            'width' => 1200,
+            'height' => 800,
+            'alt' => [
+                'en' => 'Skilled workforce supporting industrial operations',
+                'ar' => 'قوى عاملة ماهرة تدعم العمليات الصناعية',
+            ],
+            'label' => ['en' => 'Manpower Supply', 'ar' => 'توريد القوى العاملة'],
+        ],
+        'supporting' => [
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-04-manpower-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Workforce professionals prepared for project delivery', 'ar' => 'كوادر مهنية مستعدة لتنفيذ المشاريع'],
+                'label' => ['en' => 'Workforce Solutions', 'ar' => 'حلول القوى العاملة'],
+            ],
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-04-supplies-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Operational supplies prepared for delivery', 'ar' => 'توريدات تشغيلية مجهزة للتسليم'],
+                'label' => ['en' => 'Operational Supplies', 'ar' => 'التوريدات التشغيلية'],
+            ],
+        ],
+    ],
+    [
+        'title' => ['en' => 'Supply Chain & Infrastructure', 'ar' => 'سلاسل الإمداد والبنية التحتية'],
+        'description' => [
+            'en' => 'Coordinated supply, trading and technology capabilities for business continuity.',
+            'ar' => 'قدرات مترابطة في الإمداد والتجارة والتقنية لدعم استمرارية الأعمال.',
+        ],
+        'main' => [
+            'image' => '/assets/images/hero-slides-webp/scene-05-supply-chain-main.webp',
+            'width' => 1200,
+            'height' => 800,
+            'alt' => [
+                'en' => 'Integrated logistics and supply chain operations',
+                'ar' => 'عمليات متكاملة للخدمات اللوجستية وسلاسل الإمداد',
+            ],
+            'label' => ['en' => 'Supply Chain', 'ar' => 'سلاسل الإمداد'],
+        ],
+        'supporting' => [
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-05-trading-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Trading network supporting business continuity', 'ar' => 'شبكة تجارية تدعم استمرارية الأعمال'],
+                'label' => ['en' => 'Trading', 'ar' => 'التجارة'],
+            ],
+            [
+                'image' => '/assets/images/hero-slides-webp/scene-05-technology-support.webp',
+                'width' => 1200,
+                'height' => 800,
+                'alt' => ['en' => 'Technology infrastructure supporting connected operations', 'ar' => 'بنية تقنية تدعم العمليات المترابطة'],
+                'label' => ['en' => 'Technology', 'ar' => 'التقنية'],
+            ],
+        ],
+    ],
+];
+
+$heroCarouselLabels = [
+    'en' => [
+        'region' => 'Hidayath Deccan business capabilities',
+        'previous' => 'Previous capability',
+        'next' => 'Next capability',
+        'show' => 'Show capability',
+        'pause' => 'Pause capability rotation',
+        'resume' => 'Resume capability rotation',
+    ],
+    'ar' => [
+        'region' => 'قدرات شركة هداية الدكن',
+        'previous' => 'الإمكانية السابقة',
+        'next' => 'الإمكانية التالية',
+        'show' => 'عرض الإمكانية',
+        'pause' => 'إيقاف التبديل التلقائي',
+        'resume' => 'استئناف التبديل التلقائي',
+    ],
+];
+
+$whyHidayathContent = [
+    'en' => [
+        'kicker' => 'Why Hidayath Deccan',
+        'headline' => 'A Trusted Partner for Integrated Business Growth',
+        'introduction' => 'Hidayath Deccan brings together industry knowledge, operational capability and technology-driven solutions to help organizations establish, operate and grow with confidence in Saudi Arabia.',
+        'visual_eyebrow' => 'Multi-sector capability',
+        'visual_label' => 'Integrated Capabilities. One Trusted Partner.',
+        'strengths' => [
+            [
+                'key' => 'saudi-market',
+                'title' => 'Saudi Market Expertise',
+                'description' => 'Practical understanding of the Kingdom’s business environment, regulations and market requirements.',
+            ],
+            [
+                'key' => 'integrated-solutions',
+                'title' => 'Integrated Business Solutions',
+                'description' => 'Coordinated services across trading, manufacturing, contracting, technology and business support.',
+            ],
+            [
+                'key' => 'quality-compliance',
+                'title' => 'Quality & Compliance',
+                'description' => 'Responsible delivery aligned with professional standards, regulatory expectations and client requirements.',
+            ],
+            [
+                'key' => 'technology-delivery',
+                'title' => 'Technology-Driven Delivery',
+                'description' => 'Modern systems, digital tools and practical innovation that improve visibility, efficiency and control.',
+            ],
+            [
+                'key' => 'reliable-execution',
+                'title' => 'Reliable Execution',
+                'description' => 'Structured planning, accountable coordination and disciplined delivery across every engagement.',
+            ],
+            [
+                'key' => 'partnership',
+                'title' => 'Long-Term Partnership',
+                'description' => 'A relationship-focused approach built around trust, responsiveness and sustainable client success.',
+            ],
+        ],
+    ],
+    'ar' => [
+        'kicker' => 'لماذا هداية الدكن',
+        'headline' => 'شريك موثوق لنمو الأعمال المتكامل',
+        'introduction' => 'تجمع شركة هداية الدكن بين المعرفة بالسوق والقدرات التشغيلية والحلول المدعومة بالتقنية لمساعدة المنشآت على التأسيس والتشغيل والنمو بثقة في المملكة العربية السعودية.',
+        'visual_eyebrow' => 'قدرات متعددة القطاعات',
+        'visual_label' => 'قدرات متكاملة. شريك واحد موثوق.',
+        'strengths' => [
+            [
+                'key' => 'saudi-market',
+                'title' => 'خبرة بالسوق السعودي',
+                'description' => 'فهم عملي لبيئة الأعمال في المملكة ومتطلباتها التنظيمية واحتياجات السوق.',
+            ],
+            [
+                'key' => 'integrated-solutions',
+                'title' => 'حلول أعمال متكاملة',
+                'description' => 'خدمات مترابطة تشمل التجارة والتصنيع والمقاولات والتقنية ودعم الأعمال.',
+            ],
+            [
+                'key' => 'quality-compliance',
+                'title' => 'الجودة والامتثال',
+                'description' => 'تنفيذ مسؤول يراعي المعايير المهنية والمتطلبات التنظيمية واحتياجات العملاء.',
+            ],
+            [
+                'key' => 'technology-delivery',
+                'title' => 'تنفيذ مدعوم بالتقنية',
+                'description' => 'أنظمة حديثة وأدوات رقمية وابتكار عملي يعزز الكفاءة والوضوح والتحكم.',
+            ],
+            [
+                'key' => 'reliable-execution',
+                'title' => 'تنفيذ موثوق',
+                'description' => 'تخطيط منظم وتنسيق مسؤول وتنفيذ منضبط في مختلف مراحل العمل.',
+            ],
+            [
+                'key' => 'partnership',
+                'title' => 'شراكة طويلة الأمد',
+                'description' => 'نهج يركز على بناء علاقات مستدامة قائمة على الثقة والاستجابة ونجاح العملاء.',
+            ],
+        ],
+    ],
+];
+
+$whyHidayathShowcase = [
+    [
+        'labels' => ['en' => 'Trading', 'ar' => 'التجارة'],
+        'image' => '/assets/images/divisions/trading.webp',
+    ],
+    [
+        'labels' => ['en' => 'Manufacturing', 'ar' => 'التصنيع'],
+        'image' => '/assets/images/divisions/manufacturing.webp',
+    ],
+    [
+        'labels' => ['en' => 'Contracting', 'ar' => 'المقاولات'],
+        'image' => '/assets/images/divisions/contracting.webp',
+    ],
+    [
+        'labels' => ['en' => 'General Supplies', 'ar' => 'التوريدات العامة'],
+        'image' => '/assets/images/divisions/general-supplies.webp',
+    ],
+    [
+        'labels' => ['en' => 'Business Setup', 'ar' => 'تأسيس الأعمال'],
+        'image' => '/assets/images/divisions/business-setup.webp',
+    ],
+    [
+        'labels' => ['en' => 'Government Relations', 'ar' => 'العلاقات الحكومية'],
+        'image' => '/assets/images/divisions/government-relations.webp',
+    ],
+    [
+        'labels' => ['en' => 'Visa Services', 'ar' => 'خدمات التأشيرات'],
+        'image' => '/assets/images/divisions/visa-services.webp',
+    ],
+    [
+        'labels' => ['en' => 'Technology Solutions', 'ar' => 'الحلول التقنية'],
+        'image' => '/assets/images/divisions/technology-solutions.webp',
+    ],
+];
+
 require __DIR__ . '/includes/header.php';
+
+$whyHidayath = $whyHidayathContent[$languageCode]
+    ?? $whyHidayathContent['en'];
+$whyHidayathShowcaseRows = array_chunk($whyHidayathShowcase, 4);
+$homepageTeam = $homepageTeamContent[$languageCode]
+    ?? $homepageTeamContent['en'];
+$heroControls = $heroCarouselLabels[$languageCode]
+    ?? $heroCarouselLabels['en'];
 ?>
 
 <main id="main-content">
     <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-artwork" aria-hidden="true">
             <span class="hero-grid-lines"></span>
-            <span class="hero-glow"></span>
-            <span class="hero-geometry hero-geometry-one"></span>
-            <span class="hero-geometry hero-geometry-two"></span>
         </div>
 
         <div class="container hero-inner">
@@ -120,6 +519,135 @@ require __DIR__ . '/includes/header.php';
                             <path d="M4 10h12M11 5l5 5-5 5"/>
                         </svg>
                     </a>
+                </div>
+            </div>
+
+            <div
+                class="hero-visual"
+                role="region"
+                aria-label="<?= websiteEscape($heroControls['region']) ?>"
+                data-hero-carousel
+                data-pause-label="<?= websiteEscape($heroControls['pause']) ?>"
+                data-resume-label="<?= websiteEscape($heroControls['resume']) ?>"
+            >
+                <div class="hero-scenes" data-hero-scenes aria-live="off">
+                    <?php foreach ($heroScenes as $sceneIndex => $scene): ?>
+                        <?php
+                        $sceneTitle = $scene['title'][$languageCode]
+                            ?? $scene['title']['en'];
+                        $sceneDescription = $scene['description'][$languageCode]
+                            ?? $scene['description']['en'];
+                        $mainAlt = $scene['main']['alt'][$languageCode]
+                            ?? $scene['main']['alt']['en'];
+                        $mainLabel = $scene['main']['label'][$languageCode]
+                            ?? $scene['main']['label']['en'];
+                        $isFirstScene = $sceneIndex === 0;
+                        ?>
+                        <article
+                            class="hero-scene<?= $isFirstScene ? ' is-active' : '' ?>"
+                            data-hero-scene
+                            aria-hidden="<?= $isFirstScene ? 'false' : 'true' ?>"
+                        >
+                            <figure class="hero-visual-panel hero-visual-panel-main">
+                                <img
+                                    <?php if ($isFirstScene): ?>
+                                        src="<?= websiteEscape($scene['main']['image']) ?>"
+                                        fetchpriority="high"
+                                    <?php else: ?>
+                                        class="hero-lazy-image"
+                                        data-src="<?= websiteEscape($scene['main']['image']) ?>"
+                                    <?php endif; ?>
+                                    alt="<?= websiteEscape($mainAlt) ?>"
+                                    width="<?= $scene['main']['width'] ?>"
+                                    height="<?= $scene['main']['height'] ?>"
+                                    decoding="async"
+                                >
+                                <figcaption class="hero-scene-caption">
+                                    <span class="hero-scene-label"><?= websiteEscape($mainLabel) ?></span>
+                                    <strong><?= websiteEscape($sceneTitle) ?></strong>
+                                    <span class="hero-scene-description"><?= websiteEscape($sceneDescription) ?></span>
+                                </figcaption>
+                            </figure>
+
+                            <?php foreach ($scene['supporting'] as $supportingImage): ?>
+                                <?php
+                                $supportingAlt = $supportingImage['alt'][$languageCode]
+                                    ?? $supportingImage['alt']['en'];
+                                $supportingLabel = $supportingImage['label'][$languageCode]
+                                    ?? $supportingImage['label']['en'];
+                                ?>
+                                <figure class="hero-visual-panel hero-visual-panel-supporting">
+                                    <img
+                                        <?php if ($isFirstScene): ?>
+                                            src="<?= websiteEscape($supportingImage['image']) ?>"
+                                        <?php else: ?>
+                                            class="hero-lazy-image"
+                                            data-src="<?= websiteEscape($supportingImage['image']) ?>"
+                                        <?php endif; ?>
+                                        alt="<?= websiteEscape($supportingAlt) ?>"
+                                        width="<?= $supportingImage['width'] ?>"
+                                        height="<?= $supportingImage['height'] ?>"
+                                        decoding="async"
+                                    >
+                                    <figcaption><?= websiteEscape($supportingLabel) ?></figcaption>
+                                </figure>
+                            <?php endforeach; ?>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+
+                <div class="hero-carousel-controls">
+                    <button
+                        class="hero-carousel-button"
+                        type="button"
+                        data-hero-previous
+                        aria-label="<?= websiteEscape($heroControls['previous']) ?>"
+                    >
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M12.5 4.5 7 10l5.5 5.5"/>
+                        </svg>
+                    </button>
+
+                    <div class="hero-carousel-indicators" aria-label="<?= websiteEscape($heroControls['region']) ?>">
+                        <?php foreach ($heroScenes as $sceneIndex => $scene): ?>
+                            <button
+                                class="hero-carousel-indicator<?= $sceneIndex === 0 ? ' is-active' : '' ?>"
+                                type="button"
+                                data-hero-indicator="<?= $sceneIndex ?>"
+                                aria-label="<?= websiteEscape($heroControls['show'] . ' ' . ($sceneIndex + 1)) ?>"
+                                aria-current="<?= $sceneIndex === 0 ? 'true' : 'false' ?>"
+                            ></button>
+                        <?php endforeach; ?>
+                    </div>
+
+                    <button
+                        class="hero-carousel-button"
+                        type="button"
+                        data-hero-next
+                        aria-label="<?= websiteEscape($heroControls['next']) ?>"
+                    >
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="m7.5 4.5 5.5 5.5-5.5 5.5"/>
+                        </svg>
+                    </button>
+
+                    <button
+                        class="hero-carousel-button hero-carousel-toggle"
+                        type="button"
+                        data-hero-toggle
+                        aria-label="<?= websiteEscape($heroControls['pause']) ?>"
+                    >
+                        <svg class="hero-carousel-pause-icon" viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M6.5 4.5v11M13.5 4.5v11"/>
+                        </svg>
+                        <svg class="hero-carousel-play-icon" viewBox="0 0 20 20" aria-hidden="true" hidden>
+                            <path d="m7 4.5 8 5.5-8 5.5Z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="hero-carousel-progress is-running" aria-hidden="true">
+                    <span></span>
                 </div>
             </div>
 
@@ -291,6 +819,256 @@ require __DIR__ . '/includes/header.php';
             </div>
         </div>
     </section>
+
+    <section class="why-section" id="why-hidayath" aria-labelledby="why-hidayath-title">
+        <svg class="why-icon-library" aria-hidden="true">
+            <defs>
+                <symbol id="why-icon-saudi-market" viewBox="0 0 32 32">
+                    <path d="M16 28s9-7.8 9-16a9 9 0 1 0-18 0c0 8.2 9 16 9 16Z"/><circle cx="16" cy="12" r="3.5"/>
+                </symbol>
+                <symbol id="why-icon-integrated-solutions" viewBox="0 0 32 32">
+                    <circle cx="16" cy="16" r="5"/><circle cx="6" cy="8" r="3"/><circle cx="26" cy="8" r="3"/><circle cx="6" cy="25" r="3"/><circle cx="26" cy="25" r="3"/><path d="m9 10 4 3M23 10l-4 3M9 23l4-4M23 23l-4-4"/>
+                </symbol>
+                <symbol id="why-icon-quality-compliance" viewBox="0 0 32 32">
+                    <path d="M16 3 26 7v8c0 7-4.2 11.6-10 14-5.8-2.4-10-7-10-14V7l10-4Z"/><path d="m11 16 3 3 7-8"/>
+                </symbol>
+                <symbol id="why-icon-technology-delivery" viewBox="0 0 32 32">
+                    <rect x="4" y="5" width="24" height="17" rx="2"/><path d="M10 28h12M16 22v6M9 14h4l2-4 3 8 2-4h3"/>
+                </symbol>
+                <symbol id="why-icon-reliable-execution" viewBox="0 0 32 32">
+                    <path d="M7 5h18v23H7V5Z"/><path d="m11 12 2 2 4-5M19 12h3M11 20l2 2 4-5M19 20h3"/>
+                </symbol>
+                <symbol id="why-icon-partnership" viewBox="0 0 32 32">
+                    <path d="m4 12 6-5 6 4 6-4 6 5-8 10h-8L4 12Z"/><path d="m11 17 4 4M21 17l-4 4"/>
+                </symbol>
+            </defs>
+        </svg>
+
+        <div class="container why-container">
+            <div class="why-split">
+                <div class="why-content">
+                    <span class="section-kicker">
+                        <?= htmlspecialchars($whyHidayath['kicker'], ENT_QUOTES, 'UTF-8') ?>
+                    </span>
+
+                    <h2 id="why-hidayath-title">
+                        <?= htmlspecialchars($whyHidayath['headline'], ENT_QUOTES, 'UTF-8') ?>
+                    </h2>
+
+                    <p class="why-introduction">
+                        <?= htmlspecialchars($whyHidayath['introduction'], ENT_QUOTES, 'UTF-8') ?>
+                    </p>
+
+                    <ul class="why-summary-list">
+                        <?php foreach ($whyHidayath['strengths'] as $strength): ?>
+                            <li>
+                                <span aria-hidden="true"></span>
+                                <?= htmlspecialchars($strength['title'], ENT_QUOTES, 'UTF-8') ?>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+
+                <div class="why-showcase">
+                    <div class="why-showcase-header">
+                        <small>
+                            <?= htmlspecialchars($whyHidayath['visual_eyebrow'], ENT_QUOTES, 'UTF-8') ?>
+                        </small>
+                        <strong>
+                            <?= htmlspecialchars($whyHidayath['visual_label'], ENT_QUOTES, 'UTF-8') ?>
+                        </strong>
+                    </div>
+
+                    <div class="why-showcase-rows">
+                        <?php foreach ($whyHidayathShowcaseRows as $rowIndex => $showcaseRow): ?>
+                            <div class="why-showcase-row">
+                                <div class="why-showcase-track why-showcase-track-<?= $rowIndex + 1 ?>">
+                                    <?php foreach ([false, true] as $isDuplicate): ?>
+                                        <div
+                                            class="why-showcase-group"
+                                            <?= $isDuplicate ? 'aria-hidden="true"' : '' ?>
+                                        >
+                                            <?php foreach ($showcaseRow as $sector): ?>
+                                                <?php
+                                                $sectorLabel = $sector['labels'][$languageCode]
+                                                    ?? $sector['labels']['en'];
+                                                $sectorAlt = $languageCode === 'ar'
+                                                    ? 'قطاع ' . $sectorLabel
+                                                    : $sectorLabel . ' division';
+                                                ?>
+                                                <figure class="why-showcase-tile">
+                                                    <img
+                                                        src="<?= htmlspecialchars($sector['image'], ENT_QUOTES, 'UTF-8') ?>"
+                                                        alt="<?= $isDuplicate ? '' : htmlspecialchars($sectorAlt, ENT_QUOTES, 'UTF-8') ?>"
+                                                        width="720"
+                                                        height="440"
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                    >
+                                                    <figcaption>
+                                                        <?= htmlspecialchars($sectorLabel, ENT_QUOTES, 'UTF-8') ?>
+                                                    </figcaption>
+                                                </figure>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-strengths">
+                <?php foreach ($whyHidayath['strengths'] as $strength): ?>
+                    <article class="why-strength">
+                        <span class="why-strength-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32">
+                                <use href="#why-icon-<?= htmlspecialchars($strength['key'], ENT_QUOTES, 'UTF-8') ?>"></use>
+                            </svg>
+                        </span>
+
+                        <div>
+                            <h3><?= htmlspecialchars($strength['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <p><?= htmlspecialchars($strength['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <?php if (!empty($homepageTeamMembers)): ?>
+        <section class="homepage-team-section" id="team" aria-labelledby="homepage-team-title">
+            <span class="homepage-team-accent homepage-team-accent-one" aria-hidden="true"></span>
+            <span class="homepage-team-accent homepage-team-accent-two" aria-hidden="true"></span>
+
+            <div class="container homepage-team-container">
+                <header class="homepage-team-header">
+                    <span class="section-kicker">
+                        <?= websiteEscape($homepageTeam['kicker']) ?>
+                    </span>
+
+                    <h2 id="homepage-team-title">
+                        <?= websiteEscape($homepageTeam['heading']) ?>
+                    </h2>
+
+                    <p><?= websiteEscape($homepageTeam['description']) ?></p>
+                </header>
+
+                <div class="homepage-team-grid">
+                    <?php foreach ($homepageTeamMembers as $employee): ?>
+                        <?php
+                        $employeeSlug = (string)$employee['public_slug'];
+                        $employeeName = homepageTeamLocalValue(
+                            $employee,
+                            'display_name',
+                            $languageCode
+                        );
+                        $employeeName = $employeeName !== ''
+                            ? $employeeName
+                            : ($languageCode === 'ar' ? 'عضو فريق هداية ديكان' : 'Hidayath Deccan Team Member');
+                        $employeeDesignation = homepageTeamLocalValue(
+                            $employee,
+                            'designation_name',
+                            $languageCode
+                        );
+                        $employeeDepartment = homepageTeamLocalValue(
+                            $employee,
+                            'department_name',
+                            $languageCode
+                        );
+                        $profileUrl = '/team/' . rawurlencode($employeeSlug)
+                            . '/?lang=' . rawurlencode($languageCode);
+                        $photoUrl = '/team/' . rawurlencode($employeeSlug) . '/photo.webp';
+                        $photoAlt = sprintf($homepageTeam['photo_alt'], $employeeName);
+                        $socialLinks = [
+                            [
+                                'label' => 'LinkedIn',
+                                'mark' => 'in',
+                                'url' => homepageTeamSafeUrl($employee['linkedin_url'] ?? ''),
+                            ],
+                            [
+                                'label' => 'Facebook',
+                                'mark' => 'f',
+                                'url' => homepageTeamSafeUrl($employee['facebook_url'] ?? ''),
+                            ],
+                            [
+                                'label' => 'Instagram',
+                                'mark' => '◎',
+                                'url' => homepageTeamSafeUrl($employee['instagram_url'] ?? ''),
+                            ],
+                            [
+                                'label' => 'X',
+                                'mark' => 'X',
+                                'url' => homepageTeamSafeUrl($employee['x_url'] ?? ''),
+                            ],
+                        ];
+                        $socialLinks = array_values(array_filter(
+                            $socialLinks,
+                            static fn(array $socialLink): bool => $socialLink['url'] !== ''
+                        ));
+                        ?>
+                        <article class="homepage-team-card">
+                            <div class="homepage-team-photo">
+                                <img
+                                    src="<?= websiteEscape($photoUrl) ?>"
+                                    alt="<?= websiteEscape($photoAlt) ?>"
+                                    width="600"
+                                    height="600"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                            </div>
+
+                            <div class="homepage-team-card-body">
+                                <div class="homepage-team-card-copy">
+                                    <h3><?= websiteEscape($employeeName) ?></h3>
+
+                                    <?php if ($employeeDesignation !== ''): ?>
+                                        <p class="homepage-team-designation">
+                                            <?= websiteEscape($employeeDesignation) ?>
+                                        </p>
+                                    <?php endif; ?>
+
+                                    <?php if ($employeeDepartment !== ''): ?>
+                                        <p class="homepage-team-department">
+                                            <?= websiteEscape($employeeDepartment) ?>
+                                        </p>
+                                    <?php endif; ?>
+                                </div>
+
+                                <?php if (!empty($socialLinks)): ?>
+                                    <div
+                                        class="homepage-team-socials"
+                                        aria-label="<?= websiteEscape(sprintf($homepageTeam['socials_label'], $employeeName)) ?>"
+                                    >
+                                        <?php foreach ($socialLinks as $socialLink): ?>
+                                            <a
+                                                href="<?= websiteEscape($socialLink['url']) ?>"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label="<?= websiteEscape($socialLink['label'] . ' — ' . $employeeName) ?>"
+                                            >
+                                                <span aria-hidden="true"><?= websiteEscape($socialLink['mark']) ?></span>
+                                            </a>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
+
+                                <a class="homepage-team-profile-link" href="<?= websiteEscape($profileUrl) ?>">
+                                    <span><?= websiteEscape($homepageTeam['button']) ?></span>
+                                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                                        <path d="M4 10h12M11 5l5 5-5 5"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
 </main>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
