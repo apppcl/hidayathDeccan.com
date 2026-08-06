@@ -37,8 +37,8 @@ $requestQuoteLabel = $languageCode === 'ar'
     : 'Request Quote';
 
 $telephoneLabel = $languageCode === 'ar'
-    ? 'اتصل على +966 11 403 2946'
-    : 'Call +966 11 403 2946';
+    ? 'اتصل على +966 11 409 2946'
+    : 'Call +966 11 409 2946';
 
 $whatsAppLabel = $languageCode === 'ar'
     ? 'تواصل عبر واتساب على +966 58 344 0399'
@@ -92,7 +92,7 @@ $arabicUrl = websiteLanguageUrl('ar');
         "name": "Hidayath Deccan Company",
         "url": "https://hidayathdeccan.com",
         "email": "info@hidayathdeccan.com",
-        "telephone": "+966114032946",
+        "telephone": "+966114092946",
         "areaServed": "Saudi Arabia",
         "description": "Trading, manufacturing, contracting, supplies, business services and technology solutions."
     }
@@ -151,7 +151,7 @@ $arabicUrl = websiteLanguageUrl('ar');
             <div class="header-actions">
                 <a
                     class="header-icon-link"
-                    href="tel:+966114032946"
+                    href="tel:+966114092946"
                     aria-label="<?= websiteEscape($telephoneLabel) ?>"
                 >
                     <svg aria-hidden="true" viewBox="0 0 24 24">
