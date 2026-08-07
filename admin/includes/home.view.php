@@ -530,9 +530,23 @@ function adminHomeRenderView(
                         </div>
 
                         <div class="home-cms-section-row__future">
-                            <span>
-                                <?= adminEscape($text['read_only']) ?>
-                            </span>
+                            <?php if (
+                                (string)$section['section_key'] === 'hero'
+                            ): ?>
+                                <a
+                                    class="home-cms-section-manage-link"
+                                    href="/admin/home/hero/?lang=<?= adminEscape($language) ?>"
+                                >
+                                    <?= adminIcon('sparkles') ?>
+                                    <span>
+                                        <?= adminEscape($text['hero']) ?>
+                                    </span>
+                                </a>
+                            <?php else: ?>
+                                <span>
+                                    <?= adminEscape($text['read_only']) ?>
+                                </span>
+                            <?php endif; ?>
                         </div>
 
                     </article>
