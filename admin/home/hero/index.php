@@ -29,6 +29,7 @@ $loadError = false;
 try {
     $heroView = adminHomeHeroController(
         $adminDatabase,
+        $administrator,
         $shell['language']
     );
 } catch (Throwable $exception) {
