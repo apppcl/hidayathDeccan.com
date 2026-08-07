@@ -3221,3 +3221,234 @@ button {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* ==========================================================
+   M10.1B — Home CMS
+   ========================================================== */
+
+.home-cms-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.home-cms-header__eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--admin-green, #2f8f46);
+}
+
+.home-cms-header h2 {
+    margin: 0;
+}
+
+.home-cms-header p {
+    max-width: 760px;
+}
+
+.home-cms-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.home-cms-readonly {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #dfe5ec;
+    border-radius: 999px;
+    background: #f8fafc;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+.home-cms-notice {
+    margin-bottom: 24px;
+    padding: 16px 18px;
+    border: 1px solid #dbe5ef;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+.home-cms-notice strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.home-cms-notice p {
+    margin: 0;
+}
+
+.home-cms-section {
+    margin-bottom: 28px;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.home-cms-section__header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.home-cms-section__header h3 {
+    margin: 0 0 5px;
+}
+
+.home-cms-section__header p {
+    margin: 0;
+    color: #64748b;
+}
+
+.home-cms-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.home-cms-summary-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    background: #fafbfc;
+}
+
+.home-cms-summary-card > span {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.home-cms-summary-card > strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.home-cms-language-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.home-cms-language-card {
+    padding: 18px;
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+    background: #fafbfc;
+}
+
+.home-cms-language-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.home-cms-language-card__header span {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #64748b;
+}
+
+.home-cms-language-card dl {
+    margin: 0;
+}
+
+.home-cms-language-card dl > div {
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.home-cms-language-card dl > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.home-cms-language-card dt {
+    margin-bottom: 4px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.home-cms-language-card dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.home-cms-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.home-cms-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 820px;
+}
+
+.home-cms-table th,
+.home-cms-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e5eaf0;
+    text-align: start;
+    vertical-align: middle;
+}
+
+.home-cms-table th {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #64748b;
+    background: #f8fafc;
+}
+
+.home-cms-table td strong,
+.home-cms-table td small {
+    display: block;
+}
+
+.home-cms-table td small {
+    margin-top: 3px;
+    color: #64748b;
+}
+
+@media (max-width: 900px) {
+    .home-cms-header {
+        flex-direction: column;
+    }
+
+    .home-cms-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-cms-language-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-cms-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-cms-section {
+        padding: 16px;
+    }
+}

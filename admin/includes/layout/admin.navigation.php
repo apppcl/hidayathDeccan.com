@@ -18,7 +18,7 @@ function adminNavigationDefinition(array $text): array
             'label' => $text['nav_website'],
             'icon' => 'website',
             'items' => [
-                ['key' => 'home', 'label' => $text['home'], 'permission' => 'website.view'],
+                ['key' => 'home', 'label' => $text['home'], 'href' => '/admin/home/', 'permission' => 'website.view'],
                 ['key' => 'about', 'label' => $text['about'], 'permission' => 'website.view'],
                 ['key' => 'businesses', 'label' => $text['businesses'], 'permission' => 'website.view'],
                 ['key' => 'solutions', 'label' => $text['solutions'], 'permission' => 'website.view'],
@@ -176,7 +176,7 @@ function adminRenderSidebar(
                                     <span class="nav-link is-disabled" aria-disabled="true">
                                         <span class="nav-link__marker" aria-hidden="true"></span>
                                         <span class="nav-link__label"><?= adminEscape($item['label']) ?></span>
-                                        <span class="visually-hidden">— <?= adminEscape($text['coming_later']) ?></span>
+                                        <span class="visually-hidden">â€” <?= adminEscape($text['coming_later']) ?></span>
                                     </span>
                                 <?php endif; ?>
                             </li>
