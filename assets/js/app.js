@@ -313,6 +313,240 @@ document.addEventListener("DOMContentLoaded", () => {
         scheduleSecondScenePreload();
     };
 
+    const initializeTeamDrag = () => {
+        const marquee = document.querySelector(".homepage-team-marquee");
+        const track = marquee?.querySelector(".homepage-team-track");
+        const primarySequence = track?.querySelector(".homepage-team-sequence:not([aria-hidden='true'])");
+        const fineDesktopPointer = window.matchMedia(
+            "(min-width: 769px) and (hover: hover) and (pointer: fine)"
+        );
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const dragThreshold = 6;
+        const resumeDelay = 240;
+        let activePointerId = null;
+        let pointerStartX = 0;
+        let dragOriginX = 0;
+        let dragStartTranslate = 0;
+        let dragTranslate = 0;
+        let dragStartScrollLeft = 0;
+        let sequenceWidth = 0;
+        let animationDuration = 52;
+        let animationDirection = "normal";
+        let didDrag = false;
+        let manualScrollMode = false;
+        let suppressNextClick = false;
+        let resumeTimer = null;
+
+        if (!marquee || !track || !primarySequence) {
+            return;
+        }
+
+        const currentTranslateX = () => {
+            const transform = window.getComputedStyle(track).transform;
+
+            if (!transform || transform === "none") {
+                return 0;
+            }
+
+            try {
+                return new DOMMatrixReadOnly(transform).m41;
+            } catch (error) {
+                return 0;
+            }
+        };
+
+        const normalizeTranslate = (value) => {
+            if (sequenceWidth <= 0) {
+                return value;
+            }
+
+            return ((value % sequenceWidth) + sequenceWidth) % sequenceWidth
+                - sequenceWidth;
+        };
+
+        const restoreAnimationFromTranslate = () => {
+            marquee.classList.remove("is-drag-settling");
+
+            if (manualScrollMode || sequenceWidth <= 0) {
+                track.style.removeProperty("animation");
+                track.style.removeProperty("animation-delay");
+                track.style.removeProperty("transform");
+                return;
+            }
+
+            const normalized = normalizeTranslate(dragTranslate);
+            const progress = animationDirection === "reverse"
+                ? (normalized + sequenceWidth) / sequenceWidth
+                : -normalized / sequenceWidth;
+
+            track.style.animationDelay = `${-(animationDuration * progress)}s`;
+            track.style.removeProperty("animation");
+            track.style.removeProperty("transform");
+        };
+
+        const scheduleAnimationResume = () => {
+            if (resumeTimer !== null) {
+                window.clearTimeout(resumeTimer);
+            }
+
+            marquee.classList.add("is-drag-settling");
+            resumeTimer = window.setTimeout(() => {
+                resumeTimer = null;
+                restoreAnimationFromTranslate();
+            }, resumeDelay);
+        };
+
+        const beginRealDrag = (event) => {
+            didDrag = true;
+            suppressNextClick = true;
+            manualScrollMode = reducedMotion.matches;
+            dragOriginX = event.clientX;
+            sequenceWidth = primarySequence.getBoundingClientRect().width;
+            marquee.classList.add("is-dragging");
+            marquee.setPointerCapture(event.pointerId);
+
+            if (manualScrollMode) {
+                dragStartScrollLeft = marquee.scrollLeft;
+                return;
+            }
+
+            const styles = window.getComputedStyle(track);
+            animationDuration = Number.parseFloat(styles.animationDuration) || 52;
+            animationDirection = styles.animationDirection;
+            dragStartTranslate = currentTranslateX();
+            dragTranslate = dragStartTranslate;
+            track.style.animation = "none";
+            track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+        };
+
+        const finishDrag = (event, cancelled = false) => {
+            if (
+                activePointerId === null
+                || (event.pointerId !== undefined && event.pointerId !== activePointerId)
+            ) {
+                return;
+            }
+
+            const pointerId = activePointerId;
+            activePointerId = null;
+
+            if (marquee.hasPointerCapture(pointerId)) {
+                marquee.releasePointerCapture(pointerId);
+            }
+
+            marquee.classList.remove("is-dragging");
+
+            if (didDrag && !manualScrollMode) {
+                scheduleAnimationResume();
+            }
+
+            if (cancelled) {
+                suppressNextClick = false;
+            } else if (didDrag) {
+                window.setTimeout(() => {
+                    suppressNextClick = false;
+                }, 0);
+            }
+
+            didDrag = false;
+            manualScrollMode = false;
+        };
+
+        marquee.addEventListener("pointerdown", (event) => {
+            if (
+                !fineDesktopPointer.matches
+                || event.pointerType !== "mouse"
+                || !event.isPrimary
+                || event.button !== 0
+            ) {
+                return;
+            }
+
+            if (resumeTimer !== null) {
+                window.clearTimeout(resumeTimer);
+                resumeTimer = null;
+                restoreAnimationFromTranslate();
+            }
+
+            activePointerId = event.pointerId;
+            pointerStartX = event.clientX;
+            didDrag = false;
+            suppressNextClick = false;
+        });
+
+        marquee.addEventListener("pointermove", (event) => {
+            if (event.pointerId !== activePointerId) {
+                return;
+            }
+
+            if ((event.buttons & 1) !== 1) {
+                finishDrag(event, true);
+                return;
+            }
+
+            if (!didDrag) {
+                if (Math.abs(event.clientX - pointerStartX) < dragThreshold) {
+                    return;
+                }
+
+                beginRealDrag(event);
+            }
+
+            event.preventDefault();
+            const deltaX = event.clientX - dragOriginX;
+
+            if (manualScrollMode) {
+                marquee.scrollLeft = dragStartScrollLeft - deltaX;
+                return;
+            }
+
+            dragTranslate = normalizeTranslate(dragStartTranslate + deltaX);
+            track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+        });
+
+        marquee.addEventListener("pointerup", (event) => {
+            finishDrag(event);
+        });
+
+        marquee.addEventListener("pointercancel", (event) => {
+            finishDrag(event, true);
+        });
+
+        marquee.addEventListener("lostpointercapture", (event) => {
+            finishDrag(event, true);
+        });
+
+        marquee.addEventListener("click", (event) => {
+            if (!suppressNextClick) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+            suppressNextClick = false;
+        }, true);
+
+        marquee.addEventListener("dragstart", (event) => {
+            if (fineDesktopPointer.matches) {
+                event.preventDefault();
+            }
+        });
+
+        reducedMotion.addEventListener("change", () => {
+            if (activePointerId !== null) {
+                finishDrag({ pointerId: activePointerId }, true);
+            }
+
+            restoreAnimationFromTranslate();
+        });
+
+        fineDesktopPointer.addEventListener("change", () => {
+            if (!fineDesktopPointer.matches && activePointerId !== null) {
+                finishDrag({ pointerId: activePointerId }, true);
+            }
+        });
+    };
+
     const updateHeader = () => {
         if (!header) {
             return;
@@ -378,6 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     initializeHeroCarousel();
+    initializeTeamDrag();
 
     if (!toggle || !navigation) {
         return;

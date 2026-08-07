@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/employee_cards_analytics_shared.php';
 require_once __DIR__ . '/../includes/employee_cards_qr_shared.php';
 require_once __DIR__ . '/../includes/employee_cards_vcard_shared.php';
 
-$siteUrl = 'https://hidayathdeccan.com';
+$siteUrl = hsd_employee_qr_site_url();
 
 function hsd_team_e($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
@@ -268,21 +268,7 @@ function hsd_team_photo_url($row, $baseProfileUrl) {
 }
 
 function hsd_team_qr_metadata_matches($employee, $metadata, $siteUrl) {
-    if (!is_array($metadata)) {
-        return false;
-    }
-
-    $employeeId = (int)($employee['id'] ?? 0);
-    $slug = hsd_team_trim($employee['public_slug'] ?? '');
-    $canonicalUrl = rtrim($siteUrl, '/') . '/team/' . rawurlencode($slug) . '/';
-
-    return (int)($metadata['version'] ?? 0) === 1
-        && hsd_team_trim($metadata['format'] ?? '') === 'hsd_employee_profile_qr'
-        && (int)($metadata['employee_id'] ?? 0) === $employeeId
-        && hsd_team_trim($metadata['public_slug'] ?? '') === $slug
-        && hsd_team_trim($metadata['canonical_url'] ?? '') === $canonicalUrl
-        && hsd_team_trim($metadata['public_state_hash'] ?? '') === hsd_employee_qr_public_state_hash($employee)
-        && hsd_team_trim($metadata['error_correction'] ?? '') === 'H';
+    return hsd_employee_qr_metadata_matches($employee, $metadata);
 }
 
 function hsd_team_qr_is_ready($employee, $siteUrl) {
@@ -461,8 +447,6 @@ if ($qrImageFormat !== '') {
             $filename = hsd_employee_qr_download_filename($employee['public_slug'] ?? '', $qrImageFormat);
             $etag = '"' . hash_file('sha256', $qrFile) . '"';
 
-            hsd_employee_cards_analytics_record_qr_asset_access($pdo, $employee, $qrImageFormat);
-
             if (trim((string)($_SERVER['HTTP_IF_NONE_MATCH'] ?? '')) === $etag) {
                 header('Cache-Control: public, max-age=3600, must-revalidate');
                 header('ETag: ' . $etag);
@@ -611,8 +595,6 @@ if ($found) {
 }
 
 if ($isQrPreviewRequest) {
-    hsd_employee_cards_analytics_record_qr_preview_view($pdo, $employee);
-
     $qrPageUrl = $isArabic ? $baseProfileUrl . 'qr/?lang=ar' : $baseProfileUrl . 'qr/';
     $qrEnglishUrl = $baseProfileUrl . 'qr/?lang=en';
     $qrArabicUrl = $baseProfileUrl . 'qr/?lang=ar';
@@ -707,7 +689,7 @@ if ($isQrPreviewRequest) {
 }
 
 if ($found) {
-    hsd_employee_cards_analytics_record_profile_view($pdo, $employee);
+    hsd_employee_cards_analytics_record_profile_view($pdo, $employee, $lang);
 }
 $pageTitle = $title;
 $pageDescription = $metaDescription;

@@ -1,7 +1,21 @@
 <?php
 
 function hsd_employee_qr_site_url() {
-    return 'https://hsdeccanllc.com';
+    static $siteUrl = null;
+
+    if (is_string($siteUrl)) {
+        return $siteUrl;
+    }
+
+    $config = require dirname(__DIR__) . '/config/site.php';
+    $configuredUrl = trim((string)($config['url'] ?? ''));
+    if (!filter_var($configuredUrl, FILTER_VALIDATE_URL) || strtolower((string)parse_url($configuredUrl, PHP_URL_SCHEME)) !== 'https') {
+        throw new RuntimeException('The canonical website URL is invalid.');
+    }
+
+    $siteUrl = rtrim($configuredUrl, '/');
+
+    return $siteUrl;
 }
 
 function hsd_employee_qr_trim($value) {
@@ -36,6 +50,23 @@ function hsd_employee_qr_canonical_url($slug) {
     }
 
     return hsd_employee_qr_site_url() . '/team/' . rawurlencode($slug) . '/';
+}
+
+function hsd_employee_qr_raw_token() {
+    return bin2hex(random_bytes(32));
+}
+
+function hsd_employee_qr_raw_token_is_valid($token) {
+    return is_string($token)
+        && (bool)preg_match('/\A[a-f0-9]{64}\z/D', $token);
+}
+
+function hsd_employee_qr_token_url($rawToken) {
+    if (!hsd_employee_qr_raw_token_is_valid($rawToken)) {
+        return '';
+    }
+
+    return hsd_employee_qr_site_url() . '/q/' . $rawToken;
 }
 
 function hsd_employee_qr_profile_path($slug) {
@@ -123,7 +154,7 @@ function hsd_employee_qr_ensure_directory($employeeId) {
     }
 
     $root = hsd_employee_qr_storage_root();
-    if (!is_dir($root) && !@mkdir($root, 0755, true)) {
+    if (is_link($root) || (!is_dir($root) && !@mkdir($root, 0755, true))) {
         throw new RuntimeException('Employee QR storage root is not writable.');
     }
 
@@ -135,7 +166,7 @@ function hsd_employee_qr_ensure_directory($employeeId) {
     hsd_employee_qr_ensure_root_protection($rootReal);
 
     $directory = $rootReal . DIRECTORY_SEPARATOR . $employeeId;
-    if (!is_dir($directory) && !@mkdir($directory, 0755, true)) {
+    if (is_link($directory) || (!is_dir($directory) && !@mkdir($directory, 0755, true))) {
         throw new RuntimeException('Employee QR directory is not writable.');
     }
 
@@ -157,12 +188,20 @@ function hsd_employee_qr_directory_if_safe($employeeId) {
     }
 
     $root = hsd_employee_qr_storage_root();
+    if (is_link($root)) {
+        return '';
+    }
+
     $rootReal = realpath($root);
     if ($rootReal === false || !is_dir($rootReal)) {
         return '';
     }
 
     $directory = $rootReal . DIRECTORY_SEPARATOR . $employeeId;
+    if (is_link($directory)) {
+        return '';
+    }
+
     $directoryReal = realpath($directory);
     $prefix = rtrim($rootReal, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
 
@@ -203,7 +242,12 @@ function hsd_employee_qr_existing_file($employeeId, $filename) {
         return '';
     }
 
-    $path = realpath($directory . DIRECTORY_SEPARATOR . $filename);
+    $candidate = $directory . DIRECTORY_SEPARATOR . $filename;
+    if (is_link($candidate)) {
+        return '';
+    }
+
+    $path = realpath($candidate);
     $prefix = rtrim($directory, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
     if ($path === false || strpos($path, $prefix) !== 0 || !is_file($path)) {
         return '';
@@ -328,9 +372,10 @@ function hsd_employee_qr_generate_temp_outputs($canonicalUrl, $directory) {
 
 function hsd_employee_qr_metadata($employee, $canonicalUrl, $generation) {
     return [
-        'version' => 1,
+        'version' => 2,
         'format' => 'hsd_employee_profile_qr',
         'canonical_url' => $canonicalUrl,
+        'payload_type' => 'TOKEN_REDIRECT',
         'employee_id' => (int)$employee['id'],
         'public_slug' => hsd_employee_qr_trim($employee['public_slug'] ?? ''),
         'public_state_hash' => hsd_employee_qr_public_state_hash($employee),
@@ -442,9 +487,7 @@ function hsd_employee_qr_install_outputs($directory, $generation, $metadataTemp)
             throw new RuntimeException('Installed QR files failed validation.');
         }
 
-        hsd_employee_qr_discard_backups($backups);
-
-        return $finals;
+        return $finals + ['backups' => $backups];
     } catch (Throwable $e) {
         foreach ($finals as $path) {
             if (is_file($path)) {
@@ -463,56 +506,81 @@ function hsd_employee_qr_install_outputs($directory, $generation, $metadataTemp)
     }
 }
 
-function hsd_employee_qr_record_generation($pdo, $employee, $canonicalUrl, $files, $adminId) {
-    if (!($pdo instanceof PDO)) {
-        return;
-    }
-
-    $employeeId = (int)$employee['id'];
-    $pngPath = (string)($files['png'] ?? '');
-    $svgPath = (string)($files['svg'] ?? '');
-    $checksum = '';
-
-    if ($pngPath !== '' && $svgPath !== '' && is_file($pngPath) && is_file($svgPath)) {
-        $checksum = hash('sha256', hash_file('sha256', $pngPath) . ':' . hash_file('sha256', $svgPath));
-    }
-
-    try {
-        $pdo->beginTransaction();
-
-        $stmt = $pdo->prepare("
-            UPDATE website_employee_qr_codes
-            SET status = 'INACTIVE', updated_at = CURRENT_TIMESTAMP
-            WHERE employee_id = ? AND status = 'ACTIVE'
-        ");
-        $stmt->execute([$employeeId]);
-
-        $stmt = $pdo->prepare("
-            INSERT INTO website_employee_qr_codes
-                (employee_id, qr_token, profile_url, short_url, file_path, checksum, status, generated_by, generated_at)
-            VALUES
-                (?, ?, ?, NULL, ?, ?, 'ACTIVE', ?, CURRENT_TIMESTAMP)
-        ");
-        $stmt->execute([
-            $employeeId,
-            bin2hex(random_bytes(32)),
-            $canonicalUrl,
-            hsd_employee_qr_relative_path($employeeId, 'qr.png'),
-            $checksum === '' ? null : $checksum,
-            (int)$adminId > 0 ? (int)$adminId : null,
-        ]);
-
-        $pdo->commit();
-    } catch (Throwable $e) {
-        if ($pdo->inTransaction()) {
-            $pdo->rollBack();
-        }
-
-        error_log('Employee QR database record failed: ' . $e->getMessage());
-    }
+function hsd_employee_qr_finalize_installed_outputs($installation) {
+    hsd_employee_qr_discard_backups($installation['backups'] ?? []);
 }
 
-function hsd_employee_qr_generate_assets($employee, $adminId = 0, $pdo = null) {
+function hsd_employee_qr_rollback_installed_outputs($installation) {
+    foreach (['png', 'svg', 'metadata'] as $key) {
+        $path = $installation[$key] ?? '';
+        if (is_string($path) && $path !== '' && is_file($path)) {
+            @unlink($path);
+        }
+    }
+
+    hsd_employee_qr_restore_backups($installation['backups'] ?? []);
+}
+
+function hsd_employee_qr_record_generation($pdo, $employee, $canonicalUrl, $tokenDigest, $checksum, $adminId, $replaceCurrent = true) {
+    $employeeId = (int)$employee['id'];
+
+    $stmt = $pdo->prepare("
+        SELECT id, public_slug, is_public, status, published_at
+        FROM website_employees
+        WHERE id = ?
+        LIMIT 1
+        FOR UPDATE
+    ");
+    $stmt->execute([$employeeId]);
+    $lockedEmployee = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!is_array($lockedEmployee)) {
+        throw new RuntimeException('Employee is unavailable for QR generation.');
+    }
+    if (
+        !hsd_employee_qr_is_eligible($lockedEmployee) ||
+        hsd_employee_qr_canonical_url($lockedEmployee['public_slug'] ?? '') !== $canonicalUrl
+    ) {
+        throw new RuntimeException('Employee is no longer eligible for QR generation.');
+    }
+
+    if ($replaceCurrent) {
+        $stmt = $pdo->prepare("
+            UPDATE website_employee_qr_codes
+            SET status = 'REVOKED', updated_at = CURRENT_TIMESTAMP
+            WHERE employee_id = ? AND status IN ('ACTIVE', 'INACTIVE')
+        ");
+        $stmt->execute([$employeeId]);
+    } else {
+        $stmt = $pdo->prepare("
+            SELECT id
+            FROM website_employee_qr_codes
+            WHERE employee_id = ? AND status IN ('ACTIVE', 'INACTIVE')
+            LIMIT 1
+            FOR UPDATE
+        ");
+        $stmt->execute([$employeeId]);
+        if ($stmt->fetchColumn()) {
+            throw new RuntimeException('A current QR code already exists.');
+        }
+    }
+
+    $stmt = $pdo->prepare("
+        INSERT INTO website_employee_qr_codes
+            (employee_id, qr_token, profile_url, short_url, file_path, checksum, status, generated_by, generated_at)
+        VALUES
+            (?, ?, ?, NULL, ?, ?, 'ACTIVE', ?, CURRENT_TIMESTAMP)
+    ");
+    $stmt->execute([
+        $employeeId,
+        $tokenDigest,
+        $canonicalUrl,
+        hsd_employee_qr_relative_path($employeeId, 'qr.png'),
+        $checksum === '' ? null : $checksum,
+        (int)$adminId > 0 ? (int)$adminId : null,
+    ]);
+}
+
+function hsd_employee_qr_generate_assets($employee, $adminId = 0, $pdo = null, $replaceCurrent = true) {
     if (!hsd_employee_qr_is_eligible($employee)) {
         return [
             'ok' => false,
@@ -529,27 +597,74 @@ function hsd_employee_qr_generate_assets($employee, $adminId = 0, $pdo = null) {
         ];
     }
 
+    if (!($pdo instanceof PDO)) {
+        return [
+            'ok' => false,
+            'message' => 'The QR database connection is unavailable.',
+        ];
+    }
+
     $generation = null;
     $metadataTemp = '';
+    $installation = null;
 
     try {
+        $rawToken = hsd_employee_qr_raw_token();
+        $tokenUrl = hsd_employee_qr_token_url($rawToken);
+        if ($tokenUrl === '') {
+            throw new RuntimeException('Unable to create a secure QR URL.');
+        }
+
         $directory = hsd_employee_qr_ensure_directory($employeeId);
-        $generation = hsd_employee_qr_generate_temp_outputs($canonicalUrl, $directory);
+        $generation = hsd_employee_qr_generate_temp_outputs($tokenUrl, $directory);
         $metadataTemp = hsd_employee_qr_write_metadata_temp(
             $directory,
             hsd_employee_qr_metadata($employee, $canonicalUrl, $generation)
         );
-        $files = hsd_employee_qr_install_outputs($directory, $generation, $metadataTemp);
+        $checksum = hash(
+            'sha256',
+            hash_file('sha256', $generation['png_tmp'])
+                . ':'
+                . hash_file('sha256', $generation['svg_tmp'])
+        );
 
-        hsd_employee_qr_record_generation($pdo, $employee, $canonicalUrl, $files, $adminId);
+        $pdo->beginTransaction();
+        hsd_employee_qr_record_generation(
+            $pdo,
+            $employee,
+            $canonicalUrl,
+            hash('sha256', $rawToken),
+            $checksum,
+            $adminId,
+            $replaceCurrent
+        );
+        $installation = hsd_employee_qr_install_outputs(
+            $directory,
+            $generation,
+            $metadataTemp
+        );
+        $pdo->commit();
+        hsd_employee_qr_finalize_installed_outputs($installation);
 
         return [
             'ok' => true,
             'message' => 'QR code generated successfully.',
             'canonical_url' => $canonicalUrl,
-            'files' => $files,
+            'files' => [
+                'png' => $installation['png'],
+                'svg' => $installation['svg'],
+                'metadata' => $installation['metadata'],
+            ],
         ];
     } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        if (is_array($installation)) {
+            hsd_employee_qr_rollback_installed_outputs($installation);
+        }
+
         error_log('Employee QR generation failed for employee ' . $employeeId . ': ' . $e->getMessage());
 
         hsd_employee_qr_cleanup_temps([
@@ -566,7 +681,7 @@ function hsd_employee_qr_generate_assets($employee, $adminId = 0, $pdo = null) {
 }
 
 function hsd_employee_qr_png_file_is_valid($path) {
-    if (!is_file($path) || filesize($path) <= 0) {
+    if (!is_file($path) || filesize($path) <= 0 || filesize($path) > 5 * 1024 * 1024) {
         return false;
     }
 
@@ -578,7 +693,18 @@ function hsd_employee_qr_png_file_is_valid($path) {
     $signature = fread($handle, 8);
     fclose($handle);
 
-    return $signature === "\x89PNG\r\n\x1A\n";
+    if ($signature !== "\x89PNG\r\n\x1A\n") {
+        return false;
+    }
+
+    if (function_exists('getimagesize')) {
+        $dimensions = @getimagesize($path);
+        if (!is_array($dimensions) || ($dimensions[2] ?? 0) !== IMAGETYPE_PNG || ($dimensions[0] ?? 0) <= 0 || ($dimensions[1] ?? 0) <= 0) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 function hsd_employee_qr_svg_string_is_safe($svg) {
@@ -586,8 +712,25 @@ function hsd_employee_qr_svg_string_is_safe($svg) {
         return false;
     }
 
-    if (stripos($svg, '<script') !== false || stripos($svg, 'onload=') !== false || stripos($svg, 'javascript:') !== false) {
-        return false;
+    $blockedPatterns = [
+        '/<!DOCTYPE\b/i',
+        '/<!ENTITY\b/i',
+        '/<script\b/i',
+        '/<foreignObject\b/i',
+        '/<image\b/i',
+        '/<use\b/i',
+        '/<style\b/i',
+        '/\son[a-z0-9_-]+\s*=/i',
+        '/\s(?:href|xlink:href)\s*=/i',
+        '/javascript\s*:/i',
+        '/url\s*\(/i',
+        '/<\?xml-stylesheet\b/i',
+    ];
+
+    foreach ($blockedPatterns as $pattern) {
+        if (preg_match($pattern, $svg)) {
+            return false;
+        }
     }
 
     return (bool)preg_match('/<svg\b[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/i', $svg);
@@ -628,7 +771,11 @@ function hsd_employee_qr_metadata_matches($employee, $metadata) {
     $slug = hsd_employee_qr_trim($employee['public_slug'] ?? '');
     $canonicalUrl = hsd_employee_qr_canonical_url($slug);
 
-    return (int)($metadata['version'] ?? 0) === 1
+    $version = (int)($metadata['version'] ?? 0);
+    $versionIsValid = $version === 1
+        || ($version === 2 && hsd_employee_qr_trim($metadata['payload_type'] ?? '') === 'TOKEN_REDIRECT');
+
+    return $versionIsValid
         && hsd_employee_qr_trim($metadata['format'] ?? '') === 'hsd_employee_profile_qr'
         && (int)($metadata['employee_id'] ?? 0) === $employeeId
         && hsd_employee_qr_trim($metadata['public_slug'] ?? '') === $slug

@@ -7,6 +7,7 @@ $pageDescription = 'Hidayath Deccan Company delivers trading, manufacturing, con
 $currentPage = 'home';
 
 require_once __DIR__ . '/includes/database.php';
+require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
 {
@@ -20,17 +21,24 @@ function homepageTeamLocalValue(array $employee, string $field, string $language
     return $english !== '' ? $english : $arabic;
 }
 
-function homepageTeamSafeUrl($value): string
+function homepageTeamInitials(string $name): string
 {
-    $url = trim((string)$value);
+    $parts = preg_split('/\s+/u', trim($name));
+    $initials = '';
 
-    if ($url === '' || filter_var($url, FILTER_VALIDATE_URL) === false) {
-        return '';
+    foreach (is_array($parts) ? $parts : [] as $part) {
+        if ($part === '') {
+            continue;
+        }
+
+        $initials .= mb_substr($part, 0, 1);
+
+        if (mb_strlen($initials) >= 2) {
+            break;
+        }
     }
 
-    $scheme = strtolower((string)parse_url($url, PHP_URL_SCHEME));
-
-    return in_array($scheme, ['http', 'https'], true) ? $url : '';
+    return mb_strtoupper($initials !== '' ? $initials : 'HD');
 }
 
 $homepageTeamMembers = [];
@@ -39,13 +47,14 @@ try {
     $homepageTeamStatement = websiteDatabase()->prepare(
         <<<'SQL'
         SELECT
+            e.id,
             e.public_slug,
             e.display_name_en,
             e.display_name_ar,
-            e.linkedin_url,
-            e.facebook_url,
-            e.instagram_url,
-            e.x_url,
+            e.branch_name_en,
+            e.branch_name_ar,
+            e.photo_path,
+            e.updated_at,
             d.name_en AS department_name_en,
             d.name_ar AS department_name_ar,
             g.name_en AS designation_name_en,
@@ -61,7 +70,8 @@ try {
         ORDER BY
             e.homepage_display_order ASC,
             e.display_order ASC,
-            e.display_name_en ASC
+            e.display_name_en ASC,
+            e.id ASC
         SQL
     );
     $homepageTeamStatement->execute();
@@ -85,7 +95,7 @@ $homepageTeamContent = [
         'description' => 'Meet the professionals driving Hidayath Deccan forward through experience, commitment and service excellence.',
         'button' => 'View Profile',
         'photo_alt' => 'Portrait of %s',
-        'socials_label' => 'Social links for %s',
+        'showcase_label' => 'Team profiles. Pause the movement by hovering or focusing this area.',
     ],
     'ar' => [
         'kicker' => 'فريقنا',
@@ -93,7 +103,7 @@ $homepageTeamContent = [
         'description' => 'تعرّف على الكفاءات التي تقود مسيرة هداية ديكان بخبراتها والتزامها وتميزها في تقديم الخدمات.',
         'button' => 'عرض الملف الشخصي',
         'photo_alt' => 'صورة %s',
-        'socials_label' => 'روابط التواصل الخاصة بـ %s',
+        'showcase_label' => 'ملفات الفريق. تتوقف الحركة عند تمرير المؤشر أو التركيز داخل هذه المنطقة.',
     ],
 ];
 
@@ -956,115 +966,113 @@ $heroControls = $heroCarouselLabels[$languageCode]
                     <p><?= websiteEscape($homepageTeam['description']) ?></p>
                 </header>
 
-                <div class="homepage-team-grid">
-                    <?php foreach ($homepageTeamMembers as $employee): ?>
-                        <?php
-                        $employeeSlug = (string)$employee['public_slug'];
-                        $employeeName = homepageTeamLocalValue(
-                            $employee,
-                            'display_name',
-                            $languageCode
-                        );
-                        $employeeName = $employeeName !== ''
-                            ? $employeeName
-                            : ($languageCode === 'ar' ? 'عضو فريق هداية ديكان' : 'Hidayath Deccan Team Member');
-                        $employeeDesignation = homepageTeamLocalValue(
-                            $employee,
-                            'designation_name',
-                            $languageCode
-                        );
-                        $employeeDepartment = homepageTeamLocalValue(
-                            $employee,
-                            'department_name',
-                            $languageCode
-                        );
-                        $profileUrl = '/team/' . rawurlencode($employeeSlug)
-                            . '/?lang=' . rawurlencode($languageCode);
-                        $photoUrl = '/team/' . rawurlencode($employeeSlug) . '/photo.webp';
-                        $photoAlt = sprintf($homepageTeam['photo_alt'], $employeeName);
-                        $socialLinks = [
-                            [
-                                'label' => 'LinkedIn',
-                                'mark' => 'in',
-                                'url' => homepageTeamSafeUrl($employee['linkedin_url'] ?? ''),
-                            ],
-                            [
-                                'label' => 'Facebook',
-                                'mark' => 'f',
-                                'url' => homepageTeamSafeUrl($employee['facebook_url'] ?? ''),
-                            ],
-                            [
-                                'label' => 'Instagram',
-                                'mark' => '◎',
-                                'url' => homepageTeamSafeUrl($employee['instagram_url'] ?? ''),
-                            ],
-                            [
-                                'label' => 'X',
-                                'mark' => 'X',
-                                'url' => homepageTeamSafeUrl($employee['x_url'] ?? ''),
-                            ],
-                        ];
-                        $socialLinks = array_values(array_filter(
-                            $socialLinks,
-                            static fn(array $socialLink): bool => $socialLink['url'] !== ''
-                        ));
-                        ?>
-                        <article class="homepage-team-card">
-                            <div class="homepage-team-photo">
-                                <img
-                                    src="<?= websiteEscape($photoUrl) ?>"
-                                    alt="<?= websiteEscape($photoAlt) ?>"
-                                    width="600"
-                                    height="600"
-                                    loading="lazy"
-                                    decoding="async"
-                                >
-                            </div>
+                <?php
+                $homepageTeamCount = count($homepageTeamMembers);
+                $homepageTeamSpeed = $homepageTeamCount <= 4
+                    ? 45
+                    : ($homepageTeamCount <= 8 ? 52 : 60);
+                ?>
+                <div
+                    class="homepage-team-marquee homepage-team-marquee--speed-<?= $homepageTeamSpeed ?>"
+                    tabindex="0"
+                    role="region"
+                    aria-label="<?= websiteEscape($homepageTeam['showcase_label']) ?>"
+                >
+                    <div class="homepage-team-track">
+                        <?php foreach ([false, true] as $isDuplicate): ?>
+                            <div
+                                class="homepage-team-sequence"
+                                <?= $isDuplicate ? 'aria-hidden="true"' : '' ?>
+                            >
+                                <?php foreach ($homepageTeamMembers as $employee): ?>
+                                    <?php
+                                    $employeeSlug = (string)$employee['public_slug'];
+                                    $employeeName = homepageTeamLocalValue(
+                                        $employee,
+                                        'display_name',
+                                        $languageCode
+                                    );
+                                    $employeeName = $employeeName !== ''
+                                        ? $employeeName
+                                        : ($languageCode === 'ar' ? 'عضو فريق هداية ديكان' : 'Hidayath Deccan Team Member');
+                                    $employeeDesignation = homepageTeamLocalValue(
+                                        $employee,
+                                        'designation_name',
+                                        $languageCode
+                                    );
+                                    $employeeDepartment = homepageTeamLocalValue(
+                                        $employee,
+                                        'department_name',
+                                        $languageCode
+                                    );
+                                    $employeeBranch = homepageTeamLocalValue(
+                                        $employee,
+                                        'branch_name',
+                                        $languageCode
+                                    );
+                                    $profileUrl = '/team/' . rawurlencode($employeeSlug)
+                                        . '/?lang=' . rawurlencode($languageCode);
+                                    $photoAvailable = hsd_employee_vcard_photo_file($employee) !== '';
+                                    $photoUrl = '/team/' . rawurlencode($employeeSlug) . '/photo.webp';
+                                    $updatedAt = trim((string)($employee['updated_at'] ?? ''));
 
-                            <div class="homepage-team-card-body">
-                                <div class="homepage-team-card-copy">
-                                    <h3><?= websiteEscape($employeeName) ?></h3>
+                                    if ($updatedAt !== '') {
+                                        $photoUrl .= '?v=' . substr(hash('sha256', $updatedAt), 0, 12);
+                                    }
 
-                                    <?php if ($employeeDesignation !== ''): ?>
-                                        <p class="homepage-team-designation">
-                                            <?= websiteEscape($employeeDesignation) ?>
-                                        </p>
-                                    <?php endif; ?>
+                                    $photoAlt = sprintf($homepageTeam['photo_alt'], $employeeName);
+                                    ?>
+                                    <article class="homepage-team-card">
+                                        <div class="homepage-team-photo">
+                                            <?php if ($photoAvailable): ?>
+                                                <img
+                                                    src="<?= websiteEscape($photoUrl) ?>"
+                                                    alt="<?= $isDuplicate ? '' : websiteEscape($photoAlt) ?>"
+                                                    width="480"
+                                                    height="480"
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                >
+                                            <?php else: ?>
+                                                <span class="homepage-team-initials" aria-hidden="true">
+                                                    <?= websiteEscape(homepageTeamInitials($employeeName)) ?>
+                                                </span>
+                                            <?php endif; ?>
+                                        </div>
 
-                                    <?php if ($employeeDepartment !== ''): ?>
-                                        <p class="homepage-team-department">
-                                            <?= websiteEscape($employeeDepartment) ?>
-                                        </p>
-                                    <?php endif; ?>
-                                </div>
+                                        <div class="homepage-team-card-body">
+                                            <div class="homepage-team-card-copy">
+                                                <h3><?= websiteEscape($employeeName) ?></h3>
 
-                                <?php if (!empty($socialLinks)): ?>
-                                    <div
-                                        class="homepage-team-socials"
-                                        aria-label="<?= websiteEscape(sprintf($homepageTeam['socials_label'], $employeeName)) ?>"
-                                    >
-                                        <?php foreach ($socialLinks as $socialLink): ?>
+                                                <?php if ($employeeDesignation !== ''): ?>
+                                                    <p class="homepage-team-designation"><?= websiteEscape($employeeDesignation) ?></p>
+                                                <?php endif; ?>
+
+                                                <?php if ($employeeDepartment !== ''): ?>
+                                                    <p class="homepage-team-department"><?= websiteEscape($employeeDepartment) ?></p>
+                                                <?php endif; ?>
+
+                                                <?php if ($employeeBranch !== ''): ?>
+                                                    <p class="homepage-team-branch"><?= websiteEscape($employeeBranch) ?></p>
+                                                <?php endif; ?>
+                                            </div>
+
                                             <a
-                                                href="<?= websiteEscape($socialLink['url']) ?>"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                aria-label="<?= websiteEscape($socialLink['label'] . ' — ' . $employeeName) ?>"
+                                                class="homepage-team-profile-link"
+                                                href="<?= websiteEscape($profileUrl) ?>"
+                                                <?= $isDuplicate ? 'tabindex="-1"' : '' ?>
                                             >
-                                                <span aria-hidden="true"><?= websiteEscape($socialLink['mark']) ?></span>
+                                                <span><?= websiteEscape($homepageTeam['button']) ?></span>
+                                                <svg viewBox="0 0 20 20" aria-hidden="true">
+                                                    <path d="M4 10h12M11 5l5 5-5 5"></path>
+                                                </svg>
                                             </a>
-                                        <?php endforeach; ?>
-                                    </div>
-                                <?php endif; ?>
-
-                                <a class="homepage-team-profile-link" href="<?= websiteEscape($profileUrl) ?>">
-                                    <span><?= websiteEscape($homepageTeam['button']) ?></span>
-                                    <svg viewBox="0 0 20 20" aria-hidden="true">
-                                        <path d="M4 10h12M11 5l5 5-5 5"></path>
-                                    </svg>
-                                </a>
+                                        </div>
+                                    </article>
+                                <?php endforeach; ?>
                             </div>
-                        </article>
-                    <?php endforeach; ?>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
             </div>
         </section>

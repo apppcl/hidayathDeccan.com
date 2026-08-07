@@ -1724,22 +1724,69 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     line-height: 1.8;
 }
 
-.homepage-team-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 28px);
+.homepage-team-marquee {
+    --homepage-team-gap: clamp(16px, 2vw, 24px);
+    position: relative;
+    overflow: hidden;
+    padding: 12px 0 24px;
+    border-radius: 26px;
+    outline: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.homepage-team-marquee:focus-visible {
+    box-shadow: 0 0 0 3px rgba(47, 143, 70, 0.32);
+}
+
+.homepage-team-track {
+    display: flex;
+    width: max-content;
+    flex-wrap: nowrap;
+    direction: ltr;
+    animation: homepage-team-scroll 52s linear infinite;
+    will-change: transform;
+}
+
+.homepage-team-marquee--speed-45 .homepage-team-track {
+    animation-duration: 45s;
+}
+
+.homepage-team-marquee--speed-52 .homepage-team-track {
+    animation-duration: 52s;
+}
+
+.homepage-team-marquee--speed-60 .homepage-team-track {
+    animation-duration: 60s;
+}
+
+.homepage-team-section:hover .homepage-team-track,
+.homepage-team-section:focus-within .homepage-team-track,
+.homepage-team-marquee.is-dragging .homepage-team-track,
+.homepage-team-marquee.is-drag-settling .homepage-team-track {
+    animation-play-state: paused;
+}
+
+.homepage-team-sequence {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: var(--homepage-team-gap);
+    padding-inline-end: var(--homepage-team-gap);
 }
 
 .homepage-team-card {
     display: flex;
-    min-width: 0;
-    height: 100%;
+    width: clamp(250px, 22vw, 286px);
+    min-width: clamp(250px, 22vw, 286px);
+    min-height: 430px;
     overflow: hidden;
     flex-direction: column;
     border: 1px solid rgba(30, 37, 87, 0.12);
-    border-radius: 22px;
+    border-radius: 20px;
+    direction: ltr;
     background: var(--white);
-    box-shadow: 0 18px 42px rgba(20, 28, 70, 0.08);
+    box-shadow: 0 14px 34px rgba(20, 28, 70, 0.08);
     transition:
         border-color 220ms ease,
         box-shadow 220ms ease,
@@ -1748,16 +1795,18 @@ html[dir="rtl"] .why-showcase-tile figcaption {
 
 .homepage-team-photo {
     position: relative;
+    display: grid;
     overflow: hidden;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
+    place-items: center;
     background: linear-gradient(145deg, var(--navy), #2a356f);
 }
 
 .homepage-team-photo::after {
     position: absolute;
     inset: auto 0 0;
-    height: 34%;
-    background: linear-gradient(180deg, transparent, rgba(12, 19, 55, 0.3));
+    height: 38%;
+    background: linear-gradient(180deg, transparent, rgba(12, 19, 55, 0.26));
     content: "";
     pointer-events: none;
 }
@@ -1767,8 +1816,29 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center 22%;
+    -webkit-user-drag: none;
     transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+    .homepage-team-marquee {
+        cursor: grab;
+    }
+
+    .homepage-team-marquee.is-dragging,
+    .homepage-team-marquee.is-dragging * {
+        cursor: grabbing;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+}
+
+.homepage-team-initials {
+    color: rgba(255, 255, 255, 0.94);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 850;
+    letter-spacing: 0.04em;
 }
 
 .homepage-team-card-body {
@@ -1776,7 +1846,7 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     min-width: 0;
     flex: 1;
     flex-direction: column;
-    padding: 24px;
+    padding: 20px;
 }
 
 .homepage-team-card-copy {
@@ -1784,70 +1854,59 @@ html[dir="rtl"] .why-showcase-tile figcaption {
 }
 
 .homepage-team-card h3 {
-    margin: 0 0 10px;
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 8px;
     color: var(--navy);
-    font-size: clamp(1.22rem, 1.5vw, 1.48rem);
+    font-size: 1.22rem;
     font-weight: 820;
     letter-spacing: -0.025em;
     line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
 
 .homepage-team-designation,
-.homepage-team-department {
+.homepage-team-department,
+.homepage-team-branch {
+    overflow: hidden;
     margin: 0;
-    line-height: 1.55;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .homepage-team-designation {
     color: var(--green);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 800;
 }
 
-.homepage-team-department {
-    margin-block-start: 5px;
+.homepage-team-department,
+.homepage-team-branch {
+    margin-block-start: 4px;
     color: var(--muted);
-    font-size: 0.84rem;
+    font-size: 0.8rem;
     font-weight: 650;
 }
 
-.homepage-team-socials {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-block-start: 20px;
-}
-
-.homepage-team-socials a {
-    display: inline-grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border: 1px solid rgba(30, 37, 87, 0.16);
-    border-radius: 50%;
-    color: var(--navy);
-    background: var(--white);
-    font-size: 0.72rem;
-    font-weight: 900;
-    text-decoration: none;
-    transition:
-        border-color 180ms ease,
-        color 180ms ease,
-        background-color 180ms ease;
+.homepage-team-branch::before {
+    margin-inline-end: 5px;
+    color: var(--green);
+    content: "•";
 }
 
 .homepage-team-profile-link {
     display: inline-flex;
-    min-height: 46px;
+    min-height: 42px;
     align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    margin-block-start: 22px;
-    padding: 11px 15px;
-    border-radius: 12px;
+    gap: 16px;
+    margin-block-start: 18px;
+    padding: 9px 14px;
+    border-radius: 11px;
     color: var(--white);
     background: var(--navy);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 800;
     text-decoration: none;
     transition:
@@ -1856,8 +1915,8 @@ html[dir="rtl"] .why-showcase-tile figcaption {
 }
 
 .homepage-team-profile-link svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     flex: 0 0 auto;
     fill: none;
     stroke: currentColor;
@@ -1866,21 +1925,16 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     stroke-width: 1.7;
 }
 
-.homepage-team-card:hover {
-    border-color: rgba(47, 143, 70, 0.4);
-    box-shadow: 0 26px 58px rgba(20, 28, 70, 0.15);
-    transform: translateY(-7px);
+.homepage-team-card:hover,
+.homepage-team-card:focus-within {
+    border-color: rgba(47, 143, 70, 0.55);
+    box-shadow: 0 22px 46px rgba(20, 28, 70, 0.14);
+    transform: translateY(-5px);
 }
 
-.homepage-team-card:hover .homepage-team-photo img {
-    transform: scale(1.035);
-}
-
-.homepage-team-socials a:hover,
-.homepage-team-socials a:focus-visible {
-    border-color: var(--green);
-    color: var(--white);
-    background: var(--green);
+.homepage-team-card:hover .homepage-team-photo img,
+.homepage-team-card:focus-within .homepage-team-photo img {
+    transform: scale(1.045);
 }
 
 .homepage-team-profile-link:hover,
@@ -1889,13 +1943,34 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     background: var(--green);
 }
 
-.homepage-team-socials a:focus-visible,
 .homepage-team-profile-link:focus-visible {
     outline: 3px solid rgba(47, 143, 70, 0.32);
     outline-offset: 3px;
 }
 
+@keyframes homepage-team-scroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
 html[dir="rtl"] .homepage-team-header h2 {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .homepage-team-track {
+    animation-direction: reverse;
+}
+
+html[dir="rtl"] .homepage-team-card {
+    direction: rtl;
+}
+
+html[dir="rtl"] .homepage-team-card h3 {
     letter-spacing: 0;
 }
 
@@ -1903,46 +1978,81 @@ html[dir="rtl"] .homepage-team-profile-link svg {
     transform: scaleX(-1);
 }
 
-@media (max-width: 1180px) {
-    .homepage-team-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 900px) {
-    .homepage-team-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .homepage-team-section {
         padding: 78px 0;
+    }
+
+    .homepage-team-header {
+        margin-block-end: 30px;
     }
 
     .homepage-team-header h2 {
         font-size: clamp(2.15rem, 11vw, 3rem);
     }
 
-    .homepage-team-grid {
-        grid-template-columns: minmax(0, 1fr);
+    .homepage-team-marquee {
+        overflow-x: auto;
+        padding: 8px 0 20px;
+        scroll-padding-inline: 1px;
+        scroll-snap-type: inline proximity;
+        scrollbar-width: thin;
+        -webkit-mask-image: none;
+        mask-image: none;
+        overscroll-behavior-inline: contain;
+        touch-action: pan-x pan-y;
     }
 
-    .homepage-team-card-body {
-        padding: 22px;
+    .homepage-team-track {
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+
+    .homepage-team-sequence[aria-hidden="true"] {
+        display: none;
+    }
+
+    .homepage-team-card {
+        width: min(78vw, 272px);
+        min-width: min(78vw, 272px);
+        scroll-snap-align: start;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .homepage-team-card,
+    .homepage-team-marquee {
+        overflow-x: auto;
+        scroll-padding-inline: 1px;
+        scroll-snap-type: inline proximity;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .homepage-team-track {
+        animation: none;
+        transform: none;
+        will-change: auto;
+    }
+
+    .homepage-team-sequence[aria-hidden="true"] {
+        display: none;
+    }
+
+    .homepage-team-card {
+        scroll-snap-align: start;
+        transition: none;
+    }
+
     .homepage-team-photo img,
-    .homepage-team-socials a,
     .homepage-team-profile-link {
         transition: none;
     }
 
     .homepage-team-card:hover,
-    .homepage-team-card:hover .homepage-team-photo img {
+    .homepage-team-card:focus-within,
+    .homepage-team-card:hover .homepage-team-photo img,
+    .homepage-team-card:focus-within .homepage-team-photo img {
         transform: none;
     }
 }
@@ -1992,6 +2102,24 @@ html[dir="rtl"] .homepage-team-profile-link svg {
     padding: 0;
     color: rgba(255, 255, 255, 0.6);
     list-style: none;
+}
+
+.footer-contact-list li,
+.footer-contact-list a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.footer-contact-list svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
 }
 
 .footer-grid a:hover,

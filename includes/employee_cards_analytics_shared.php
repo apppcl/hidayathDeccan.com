@@ -45,18 +45,9 @@ function hsd_employee_cards_analytics_header($key, $limit = 500) {
 }
 
 function hsd_employee_cards_analytics_client_ip() {
-    foreach (['HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'HTTP_CLIENT_IP', 'REMOTE_ADDR'] as $key) {
-        if (empty($_SERVER[$key])) {
-            continue;
-        }
+    $ip = trim((string)($_SERVER['REMOTE_ADDR'] ?? ''));
 
-        $ip = trim(explode(',', (string)$_SERVER[$key])[0]);
-        if (filter_var($ip, FILTER_VALIDATE_IP)) {
-            return $ip;
-        }
-    }
-
-    return '';
+    return filter_var($ip, FILTER_VALIDATE_IP) ? $ip : '';
 }
 
 function hsd_employee_cards_analytics_ip_hash() {
@@ -190,6 +181,16 @@ function hsd_employee_cards_analytics_operating_system() {
     return 'Unknown';
 }
 
+function hsd_employee_cards_analytics_language_code($value) {
+    if (!is_string($value)) {
+        return null;
+    }
+
+    $language = strtolower(hsd_employee_cards_analytics_trim($value));
+
+    return in_array($language, ['en', 'ar'], true) ? $language : null;
+}
+
 function hsd_employee_cards_analytics_mark_once($event, $employeeId) {
     static $recorded = [];
 
@@ -214,41 +215,7 @@ function hsd_employee_cards_analytics_mark_once($event, $employeeId) {
     return true;
 }
 
-function hsd_employee_cards_analytics_active_qr_code_id($pdo, $employeeId) {
-    static $cache = [];
-
-    if (!($pdo instanceof PDO)) {
-        return null;
-    }
-
-    $employeeId = (int)$employeeId;
-    if ($employeeId <= 0) {
-        return null;
-    }
-
-    if (array_key_exists($employeeId, $cache)) {
-        return $cache[$employeeId];
-    }
-
-    try {
-        $stmt = $pdo->prepare("
-            SELECT id
-            FROM website_employee_qr_codes
-            WHERE employee_id = ? AND status = 'ACTIVE'
-            ORDER BY generated_at DESC, id DESC
-            LIMIT 1
-        ");
-        $stmt->execute([$employeeId]);
-        $id = (int)($stmt->fetchColumn() ?: 0);
-        $cache[$employeeId] = $id > 0 ? $id : null;
-    } catch (Throwable $e) {
-        $cache[$employeeId] = null;
-    }
-
-    return $cache[$employeeId];
-}
-
-function hsd_employee_cards_analytics_insert_profile_view($pdo, $employee, $event, $qrCodeId = null) {
+function hsd_employee_cards_analytics_insert_profile_view($pdo, $employee, $event, $languageCode = null) {
     if (!($pdo instanceof PDO) || !hsd_employee_cards_analytics_is_employee_trackable($employee)) {
         return false;
     }
@@ -261,13 +228,13 @@ function hsd_employee_cards_analytics_insert_profile_view($pdo, $employee, $even
     try {
         $stmt = $pdo->prepare('
             INSERT INTO website_employee_profile_views
-                (employee_id, qr_code_id, ip_hash, session_hash, user_agent, referrer, country_code, city, device_type, browser_name, operating_system, viewed_at)
+                (employee_id, qr_code_id, event_type, language_code, ip_hash, session_hash, user_agent, referrer, country_code, city, device_type, browser_name, operating_system, viewed_at)
             VALUES
-                (?, ?, ?, ?, ?, ?, NULL, NULL, ?, ?, ?, CURRENT_TIMESTAMP)
+                (?, NULL, \'PROFILE_VIEW\', ?, ?, ?, ?, ?, NULL, NULL, ?, ?, ?, CURRENT_TIMESTAMP)
         ');
         $stmt->execute([
             $employeeId,
-            $qrCodeId !== null && (int)$qrCodeId > 0 ? (int)$qrCodeId : null,
+            hsd_employee_cards_analytics_language_code($languageCode),
             hsd_employee_cards_analytics_ip_hash(),
             hsd_employee_cards_analytics_session_hash(),
             hsd_employee_cards_analytics_user_agent(),
@@ -283,58 +250,88 @@ function hsd_employee_cards_analytics_insert_profile_view($pdo, $employee, $even
     return true;
 }
 
-function hsd_employee_cards_analytics_touch_qr_code($pdo, $qrCodeId) {
-    if (!($pdo instanceof PDO) || (int)$qrCodeId <= 0) {
-        return;
+function hsd_employee_cards_analytics_record_profile_view($pdo, $employee, $languageCode = null) {
+    hsd_employee_cards_analytics_insert_profile_view(
+        $pdo,
+        $employee,
+        'profile_view',
+        $languageCode
+    );
+}
+
+function hsd_employee_cards_analytics_record_qr_scan($pdo, $qrRecord, $languageCode = null) {
+    if (!($pdo instanceof PDO) || !is_array($qrRecord) || !hsd_employee_cards_analytics_is_employee_trackable($qrRecord)) {
+        return false;
+    }
+
+    $employeeId = hsd_employee_cards_analytics_positive_id($qrRecord['id'] ?? 0);
+    $qrCodeId = hsd_employee_cards_analytics_positive_id($qrRecord['qr_code_id'] ?? 0);
+    if ($employeeId <= 0 || $qrCodeId <= 0 || !hsd_employee_cards_analytics_mark_once('qr_scan', $employeeId)) {
+        return false;
     }
 
     try {
-        $stmt = $pdo->prepare("
+        $pdo->beginTransaction();
+
+        $lock = $pdo->prepare("
+            SELECT id
+            FROM website_employee_qr_codes
+            WHERE id = ?
+              AND employee_id = ?
+              AND status = 'ACTIVE'
+            LIMIT 1
+            FOR UPDATE
+        ");
+        $lock->execute([$qrCodeId, $employeeId]);
+
+        if ((int)($lock->fetchColumn() ?: 0) !== $qrCodeId) {
+            $pdo->rollBack();
+            return false;
+        }
+
+        $event = $pdo->prepare("
+            INSERT INTO website_employee_profile_views
+                (employee_id, qr_code_id, event_type, language_code, ip_hash, session_hash, user_agent, referrer, country_code, city, device_type, browser_name, operating_system, viewed_at)
+            VALUES
+                (?, ?, 'QR_SCAN', ?, ?, ?, ?, ?, NULL, NULL, ?, ?, ?, CURRENT_TIMESTAMP)
+        ");
+        $event->execute([
+            $employeeId,
+            $qrCodeId,
+            hsd_employee_cards_analytics_language_code($languageCode),
+            hsd_employee_cards_analytics_ip_hash(),
+            hsd_employee_cards_analytics_session_hash(),
+            hsd_employee_cards_analytics_user_agent(),
+            hsd_employee_cards_analytics_referrer(),
+            hsd_employee_cards_analytics_device_type(),
+            hsd_employee_cards_analytics_browser_name(),
+            hsd_employee_cards_analytics_operating_system(),
+        ]);
+
+        $aggregate = $pdo->prepare("
             UPDATE website_employee_qr_codes
             SET scan_count = scan_count + 1,
                 last_scanned_at = CURRENT_TIMESTAMP,
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = ?
-            LIMIT 1
+              AND employee_id = ?
+              AND status = 'ACTIVE'
         ");
-        $stmt->execute([(int)$qrCodeId]);
-    } catch (Throwable $e) {
-        error_log('Employee Cards QR analytics tracking failed: ' . $e->getMessage());
-    }
-}
+        $aggregate->execute([$qrCodeId, $employeeId]);
 
-function hsd_employee_cards_analytics_record_profile_view($pdo, $employee) {
-    hsd_employee_cards_analytics_insert_profile_view($pdo, $employee, 'profile_view');
-}
+        if ($aggregate->rowCount() !== 1) {
+            throw new RuntimeException('The active QR record changed during scan tracking.');
+        }
 
-function hsd_employee_cards_analytics_record_qr_preview_view($pdo, $employee) {
-    if (!($pdo instanceof PDO) || !hsd_employee_cards_analytics_is_employee_trackable($employee)) {
-        return;
-    }
+        $pdo->commit();
+        return true;
+    } catch (Throwable $exception) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
 
-    $employeeId = (int)$employee['id'];
-    $qrCodeId = hsd_employee_cards_analytics_active_qr_code_id($pdo, $employeeId);
-
-    $tracked = hsd_employee_cards_analytics_insert_profile_view($pdo, $employee, 'qr_preview_view', $qrCodeId);
-    if ($tracked && $qrCodeId !== null) {
-        hsd_employee_cards_analytics_touch_qr_code($pdo, $qrCodeId);
-    }
-}
-
-function hsd_employee_cards_analytics_record_qr_asset_access($pdo, $employee, $format) {
-    $format = strtolower(hsd_employee_cards_analytics_trim($format));
-    if (!in_array($format, ['png', 'svg'], true) || !($pdo instanceof PDO) || !hsd_employee_cards_analytics_is_employee_trackable($employee)) {
-        return;
-    }
-
-    $employeeId = (int)$employee['id'];
-    if (!hsd_employee_cards_analytics_mark_once('qr_' . $format . '_access', $employeeId) || hsd_employee_cards_analytics_is_bot()) {
-        return;
-    }
-
-    $qrCodeId = hsd_employee_cards_analytics_active_qr_code_id($pdo, $employeeId);
-    if ($qrCodeId !== null) {
-        hsd_employee_cards_analytics_touch_qr_code($pdo, $qrCodeId);
+        error_log('Employee Cards QR scan tracking failed: ' . $exception->getMessage());
+        return false;
     }
 }
 
