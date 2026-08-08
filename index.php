@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-$pageTitle = 'Building Saudi Arabia’s Future with Excellence';
+$pageTitle = 'Building Saudi ArabiaΓÇÖs Future with Excellence';
 $pageDescription = 'Hidayath Deccan Company delivers trading, manufacturing, contracting, general supplies and enterprise IT solutions across Saudi Arabia.';
 $currentPage = 'home';
 
 require_once __DIR__ . '/includes/database.php';
+require_once __DIR__ . '/includes/home.statistics.public.php';
 require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
@@ -98,12 +99,12 @@ $homepageTeamContent = [
         'showcase_label' => 'Team profiles. Pause the movement by hovering or focusing this area.',
     ],
     'ar' => [
-        'kicker' => 'فريقنا',
-        'heading' => 'تعرّف على فريقنا',
-        'description' => 'تعرّف على الكفاءات التي تقود مسيرة هداية ديكان بخبراتها والتزامها وتميزها في تقديم الخدمات.',
-        'button' => 'عرض الملف الشخصي',
-        'photo_alt' => 'صورة %s',
-        'showcase_label' => 'ملفات الفريق. تتوقف الحركة عند تمرير المؤشر أو التركيز داخل هذه المنطقة.',
+        'kicker' => '┘ü╪▒┘è┘é┘å╪º',
+        'heading' => '╪¬╪╣╪▒┘æ┘ü ╪╣┘ä┘ë ┘ü╪▒┘è┘é┘å╪º',
+        'description' => '╪¬╪╣╪▒┘æ┘ü ╪╣┘ä┘ë ╪º┘ä┘â┘ü╪º╪í╪º╪¬ ╪º┘ä╪¬┘è ╪¬┘é┘ê╪» ┘à╪│┘è╪▒╪⌐ ┘ç╪»╪º┘è╪⌐ ╪»┘è┘â╪º┘å ╪¿╪«╪¿╪▒╪º╪¬┘ç╪º ┘ê╪º┘ä╪¬╪▓╪º┘à┘ç╪º ┘ê╪¬┘à┘è╪▓┘ç╪º ┘ü┘è ╪¬┘é╪»┘è┘à ╪º┘ä╪«╪»┘à╪º╪¬.',
+        'button' => '╪╣╪▒╪╢ ╪º┘ä┘à┘ä┘ü ╪º┘ä╪┤╪«╪╡┘è',
+        'photo_alt' => '╪╡┘ê╪▒╪⌐ %s',
+        'showcase_label' => '┘à┘ä┘ü╪º╪¬ ╪º┘ä┘ü╪▒┘è┘é. ╪¬╪¬┘ê┘é┘ü ╪º┘ä╪¡╪▒┘â╪⌐ ╪╣┘å╪» ╪¬┘à╪▒┘è╪▒ ╪º┘ä┘à╪ñ╪┤╪▒ ╪ú┘ê ╪º┘ä╪¬╪▒┘â┘è╪▓ ╪»╪º╪«┘ä ┘ç╪░┘ç ╪º┘ä┘à┘å╪╖┘é╪⌐.',
     ],
 ];
 
@@ -172,10 +173,10 @@ $businessDivisions = [
 
 $heroScenes = [
     [
-        'title' => ['en' => 'Industrial Delivery', 'ar' => 'التنفيذ الصناعي'],
+        'title' => ['en' => 'Industrial Delivery', 'ar' => '╪º┘ä╪¬┘å┘ü┘è╪░ ╪º┘ä╪╡┘å╪º╪╣┘è'],
         'description' => [
             'en' => 'Integrated contracting, manufacturing and trading capabilities.',
-            'ar' => 'قدرات متكاملة في المقاولات والتصنيع والتجارة.',
+            'ar' => '┘é╪»╪▒╪º╪¬ ┘à╪¬┘â╪º┘à┘ä╪⌐ ┘ü┘è ╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬ ┘ê╪º┘ä╪¬╪╡┘å┘è╪╣ ┘ê╪º┘ä╪¬╪¼╪º╪▒╪⌐.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-01-contracting-main.webp',
@@ -183,32 +184,32 @@ $heroScenes = [
             'height' => 798,
             'alt' => [
                 'en' => 'Contracting team delivering a major industrial project',
-                'ar' => 'فريق مقاولات ينفذ مشروعًا صناعيًا كبيرًا',
+                'ar' => '┘ü╪▒┘è┘é ┘à┘é╪º┘ê┘ä╪º╪¬ ┘è┘å┘ü╪░ ┘à╪┤╪▒┘ê╪╣┘ï╪º ╪╡┘å╪º╪╣┘è┘ï╪º ┘â╪¿┘è╪▒┘ï╪º',
             ],
-            'label' => ['en' => 'Contracting', 'ar' => 'المقاولات'],
+            'label' => ['en' => 'Contracting', 'ar' => '╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-01-manufacturing-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Modern manufacturing operations', 'ar' => 'عمليات تصنيع حديثة'],
-                'label' => ['en' => 'Manufacturing', 'ar' => 'التصنيع'],
+                'alt' => ['en' => 'Modern manufacturing operations', 'ar' => '╪╣┘à┘ä┘è╪º╪¬ ╪¬╪╡┘å┘è╪╣ ╪¡╪»┘è╪½╪⌐'],
+                'label' => ['en' => 'Manufacturing', 'ar' => '╪º┘ä╪¬╪╡┘å┘è╪╣'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-01-trading-support.webp',
                 'width' => 1200,
                 'height' => 750,
-                'alt' => ['en' => 'International trading and logistics operations', 'ar' => 'عمليات التجارة والخدمات اللوجستية الدولية'],
-                'label' => ['en' => 'Trading', 'ar' => 'التجارة'],
+                'alt' => ['en' => 'International trading and logistics operations', 'ar' => '╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪¬╪¼╪º╪▒╪⌐ ┘ê╪º┘ä╪«╪»┘à╪º╪¬ ╪º┘ä┘ä┘ê╪¼╪│╪¬┘è╪⌐ ╪º┘ä╪»┘ê┘ä┘è╪⌐'],
+                'label' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Saudi Business Enablement', 'ar' => 'تمكين الأعمال في المملكة'],
+        'title' => ['en' => 'Saudi Business Enablement', 'ar' => '╪¬┘à┘â┘è┘å ╪º┘ä╪ú╪╣┘à╪º┘ä ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐'],
         'description' => [
             'en' => 'Practical support for establishing and operating businesses in Saudi Arabia.',
-            'ar' => 'دعم عملي لتأسيس الأعمال وتشغيلها في المملكة العربية السعودية.',
+            'ar' => '╪»╪╣┘à ╪╣┘à┘ä┘è ┘ä╪¬╪ú╪│┘è╪│ ╪º┘ä╪ú╪╣┘à╪º┘ä ┘ê╪¬╪┤╪║┘è┘ä┘ç╪º ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-02-business-setup-main.webp',
@@ -216,32 +217,32 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Business professionals planning a Saudi market launch',
-                'ar' => 'متخصصون يخططون لإطلاق أعمال في السوق السعودي',
+                'ar' => '┘à╪¬╪«╪╡╪╡┘ê┘å ┘è╪«╪╖╪╖┘ê┘å ┘ä╪Ñ╪╖┘ä╪º┘é ╪ú╪╣┘à╪º┘ä ┘ü┘è ╪º┘ä╪│┘ê┘é ╪º┘ä╪│╪╣┘ê╪»┘è',
             ],
-            'label' => ['en' => 'Business Setup', 'ar' => 'تأسيس الأعمال'],
+            'label' => ['en' => 'Business Setup', 'ar' => '╪¬╪ú╪│┘è╪│ ╪º┘ä╪ú╪╣┘à╪º┘ä'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-02-government-relations-support.webp',
                 'width' => 1200,
                 'height' => 768,
-                'alt' => ['en' => 'Government relations support in Saudi Arabia', 'ar' => 'دعم العلاقات الحكومية في المملكة العربية السعودية'],
-                'label' => ['en' => 'Government Relations', 'ar' => 'العلاقات الحكومية'],
+                'alt' => ['en' => 'Government relations support in Saudi Arabia', 'ar' => '╪»╪╣┘à ╪º┘ä╪╣┘ä╪º┘é╪º╪¬ ╪º┘ä╪¡┘â┘ê┘à┘è╪⌐ ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐'],
+                'label' => ['en' => 'Government Relations', 'ar' => '╪º┘ä╪╣┘ä╪º┘é╪º╪¬ ╪º┘ä╪¡┘â┘ê┘à┘è╪⌐'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-02-visa-services-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Professional visa services coordination', 'ar' => 'تنسيق مهني لخدمات التأشيرات'],
-                'label' => ['en' => 'Visa Services', 'ar' => 'خدمات التأشيرات'],
+                'alt' => ['en' => 'Professional visa services coordination', 'ar' => '╪¬┘å╪│┘è┘é ┘à┘ç┘å┘è ┘ä╪«╪»┘à╪º╪¬ ╪º┘ä╪¬╪ú╪┤┘è╪▒╪º╪¬'],
+                'label' => ['en' => 'Visa Services', 'ar' => '╪«╪»┘à╪º╪¬ ╪º┘ä╪¬╪ú╪┤┘è╪▒╪º╪¬'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Technology & Commerce', 'ar' => 'التقنية والتجارة'],
+        'title' => ['en' => 'Technology & Commerce', 'ar' => '╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ê╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
         'description' => [
             'en' => 'Modern technology, sourcing and supply solutions for growing organizations.',
-            'ar' => 'حلول حديثة في التقنية والتوريد والإمداد لدعم نمو المنشآت.',
+            'ar' => '╪¡┘ä┘ê┘ä ╪¡╪»┘è╪½╪⌐ ┘ü┘è ╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ê╪º┘ä╪¬┘ê╪▒┘è╪» ┘ê╪º┘ä╪Ñ┘à╪»╪º╪» ┘ä╪»╪╣┘à ┘å┘à┘ê ╪º┘ä┘à┘å╪┤╪ó╪¬.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-03-technology-main.webp',
@@ -249,32 +250,32 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Technology specialists supporting modern commerce',
-                'ar' => 'متخصصون في التقنية يدعمون التجارة الحديثة',
+                'ar' => '┘à╪¬╪«╪╡╪╡┘ê┘å ┘ü┘è ╪º┘ä╪¬┘é┘å┘è╪⌐ ┘è╪»╪╣┘à┘ê┘å ╪º┘ä╪¬╪¼╪º╪▒╪⌐ ╪º┘ä╪¡╪»┘è╪½╪⌐',
             ],
-            'label' => ['en' => 'Technology Solutions', 'ar' => 'الحلول التقنية'],
+            'label' => ['en' => 'Technology Solutions', 'ar' => '╪º┘ä╪¡┘ä┘ê┘ä ╪º┘ä╪¬┘é┘å┘è╪⌐'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-03-trading-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Coordinated commercial trading activity', 'ar' => 'نشاط تجاري منسق'],
-                'label' => ['en' => 'Trading', 'ar' => 'التجارة'],
+                'alt' => ['en' => 'Coordinated commercial trading activity', 'ar' => '┘å╪┤╪º╪╖ ╪¬╪¼╪º╪▒┘è ┘à┘å╪│┘é'],
+                'label' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-03-general-supplies-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Organized general supplies operation', 'ar' => 'عمليات منظمة للتوريدات العامة'],
-                'label' => ['en' => 'General Supplies', 'ar' => 'التوريدات العامة'],
+                'alt' => ['en' => 'Organized general supplies operation', 'ar' => '╪╣┘à┘ä┘è╪º╪¬ ┘à┘å╪╕┘à╪⌐ ┘ä┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪╣╪º┘à╪⌐'],
+                'label' => ['en' => 'General Supplies', 'ar' => '╪º┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪╣╪º┘à╪⌐'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Workforce & Operations', 'ar' => 'القوى العاملة والعمليات'],
+        'title' => ['en' => 'Workforce & Operations', 'ar' => '╪º┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐ ┘ê╪º┘ä╪╣┘à┘ä┘è╪º╪¬'],
         'description' => [
             'en' => 'Reliable workforce and operational support for projects and organizations.',
-            'ar' => 'دعم موثوق للقوى العاملة والعمليات للمشاريع والمنشآت.',
+            'ar' => '╪»╪╣┘à ┘à┘ê╪½┘ê┘é ┘ä┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐ ┘ê╪º┘ä╪╣┘à┘ä┘è╪º╪¬ ┘ä┘ä┘à╪┤╪º╪▒┘è╪╣ ┘ê╪º┘ä┘à┘å╪┤╪ó╪¬.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-04-manpower-main.webp',
@@ -282,32 +283,32 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Skilled workforce supporting industrial operations',
-                'ar' => 'قوى عاملة ماهرة تدعم العمليات الصناعية',
+                'ar' => '┘é┘ê┘ë ╪╣╪º┘à┘ä╪⌐ ┘à╪º┘ç╪▒╪⌐ ╪¬╪»╪╣┘à ╪º┘ä╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪╡┘å╪º╪╣┘è╪⌐',
             ],
-            'label' => ['en' => 'Manpower Supply', 'ar' => 'توريد القوى العاملة'],
+            'label' => ['en' => 'Manpower Supply', 'ar' => '╪¬┘ê╪▒┘è╪» ╪º┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-04-manpower-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Workforce professionals prepared for project delivery', 'ar' => 'كوادر مهنية مستعدة لتنفيذ المشاريع'],
-                'label' => ['en' => 'Workforce Solutions', 'ar' => 'حلول القوى العاملة'],
+                'alt' => ['en' => 'Workforce professionals prepared for project delivery', 'ar' => '┘â┘ê╪º╪»╪▒ ┘à┘ç┘å┘è╪⌐ ┘à╪│╪¬╪╣╪»╪⌐ ┘ä╪¬┘å┘ü┘è╪░ ╪º┘ä┘à╪┤╪º╪▒┘è╪╣'],
+                'label' => ['en' => 'Workforce Solutions', 'ar' => '╪¡┘ä┘ê┘ä ╪º┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-04-supplies-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Operational supplies prepared for delivery', 'ar' => 'توريدات تشغيلية مجهزة للتسليم'],
-                'label' => ['en' => 'Operational Supplies', 'ar' => 'التوريدات التشغيلية'],
+                'alt' => ['en' => 'Operational supplies prepared for delivery', 'ar' => '╪¬┘ê╪▒┘è╪»╪º╪¬ ╪¬╪┤╪║┘è┘ä┘è╪⌐ ┘à╪¼┘ç╪▓╪⌐ ┘ä┘ä╪¬╪│┘ä┘è┘à'],
+                'label' => ['en' => 'Operational Supplies', 'ar' => '╪º┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪¬╪┤╪║┘è┘ä┘è╪⌐'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Supply Chain & Infrastructure', 'ar' => 'سلاسل الإمداد والبنية التحتية'],
+        'title' => ['en' => 'Supply Chain & Infrastructure', 'ar' => '╪│┘ä╪º╪│┘ä ╪º┘ä╪Ñ┘à╪»╪º╪» ┘ê╪º┘ä╪¿┘å┘è╪⌐ ╪º┘ä╪¬╪¡╪¬┘è╪⌐'],
         'description' => [
             'en' => 'Coordinated supply, trading and technology capabilities for business continuity.',
-            'ar' => 'قدرات مترابطة في الإمداد والتجارة والتقنية لدعم استمرارية الأعمال.',
+            'ar' => '┘é╪»╪▒╪º╪¬ ┘à╪¬╪▒╪º╪¿╪╖╪⌐ ┘ü┘è ╪º┘ä╪Ñ┘à╪»╪º╪» ┘ê╪º┘ä╪¬╪¼╪º╪▒╪⌐ ┘ê╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ä╪»╪╣┘à ╪º╪│╪¬┘à╪▒╪º╪▒┘è╪⌐ ╪º┘ä╪ú╪╣┘à╪º┘ä.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-05-supply-chain-main.webp',
@@ -315,24 +316,24 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Integrated logistics and supply chain operations',
-                'ar' => 'عمليات متكاملة للخدمات اللوجستية وسلاسل الإمداد',
+                'ar' => '╪╣┘à┘ä┘è╪º╪¬ ┘à╪¬┘â╪º┘à┘ä╪⌐ ┘ä┘ä╪«╪»┘à╪º╪¬ ╪º┘ä┘ä┘ê╪¼╪│╪¬┘è╪⌐ ┘ê╪│┘ä╪º╪│┘ä ╪º┘ä╪Ñ┘à╪»╪º╪»',
             ],
-            'label' => ['en' => 'Supply Chain', 'ar' => 'سلاسل الإمداد'],
+            'label' => ['en' => 'Supply Chain', 'ar' => '╪│┘ä╪º╪│┘ä ╪º┘ä╪Ñ┘à╪»╪º╪»'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-05-trading-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Trading network supporting business continuity', 'ar' => 'شبكة تجارية تدعم استمرارية الأعمال'],
-                'label' => ['en' => 'Trading', 'ar' => 'التجارة'],
+                'alt' => ['en' => 'Trading network supporting business continuity', 'ar' => '╪┤╪¿┘â╪⌐ ╪¬╪¼╪º╪▒┘è╪⌐ ╪¬╪»╪╣┘à ╪º╪│╪¬┘à╪▒╪º╪▒┘è╪⌐ ╪º┘ä╪ú╪╣┘à╪º┘ä'],
+                'label' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-05-technology-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Technology infrastructure supporting connected operations', 'ar' => 'بنية تقنية تدعم العمليات المترابطة'],
-                'label' => ['en' => 'Technology', 'ar' => 'التقنية'],
+                'alt' => ['en' => 'Technology infrastructure supporting connected operations', 'ar' => '╪¿┘å┘è╪⌐ ╪¬┘é┘å┘è╪⌐ ╪¬╪»╪╣┘à ╪º┘ä╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä┘à╪¬╪▒╪º╪¿╪╖╪⌐'],
+                'label' => ['en' => 'Technology', 'ar' => '╪º┘ä╪¬┘é┘å┘è╪⌐'],
             ],
         ],
     ],
@@ -348,12 +349,12 @@ $heroCarouselLabels = [
         'resume' => 'Resume capability rotation',
     ],
     'ar' => [
-        'region' => 'قدرات شركة هداية الدكن',
-        'previous' => 'الإمكانية السابقة',
-        'next' => 'الإمكانية التالية',
-        'show' => 'عرض الإمكانية',
-        'pause' => 'إيقاف التبديل التلقائي',
-        'resume' => 'استئناف التبديل التلقائي',
+        'region' => '┘é╪»╪▒╪º╪¬ ╪┤╪▒┘â╪⌐ ┘ç╪»╪º┘è╪⌐ ╪º┘ä╪»┘â┘å',
+        'previous' => '╪º┘ä╪Ñ┘à┘â╪º┘å┘è╪⌐ ╪º┘ä╪│╪º╪¿┘é╪⌐',
+        'next' => '╪º┘ä╪Ñ┘à┘â╪º┘å┘è╪⌐ ╪º┘ä╪¬╪º┘ä┘è╪⌐',
+        'show' => '╪╣╪▒╪╢ ╪º┘ä╪Ñ┘à┘â╪º┘å┘è╪⌐',
+        'pause' => '╪Ñ┘è┘é╪º┘ü ╪º┘ä╪¬╪¿╪»┘è┘ä ╪º┘ä╪¬┘ä┘é╪º╪ª┘è',
+        'resume' => '╪º╪│╪¬╪ª┘å╪º┘ü ╪º┘ä╪¬╪¿╪»┘è┘ä ╪º┘ä╪¬┘ä┘é╪º╪ª┘è',
     ],
 ];
 
@@ -368,7 +369,7 @@ $whyHidayathContent = [
             [
                 'key' => 'saudi-market',
                 'title' => 'Saudi Market Expertise',
-                'description' => 'Practical understanding of the Kingdom’s business environment, regulations and market requirements.',
+                'description' => 'Practical understanding of the KingdomΓÇÖs business environment, regulations and market requirements.',
             ],
             [
                 'key' => 'integrated-solutions',
@@ -398,41 +399,41 @@ $whyHidayathContent = [
         ],
     ],
     'ar' => [
-        'kicker' => 'لماذا هداية الدكن',
-        'headline' => 'شريك موثوق لنمو الأعمال المتكامل',
-        'introduction' => 'تجمع شركة هداية الدكن بين المعرفة بالسوق والقدرات التشغيلية والحلول المدعومة بالتقنية لمساعدة المنشآت على التأسيس والتشغيل والنمو بثقة في المملكة العربية السعودية.',
-        'visual_eyebrow' => 'قدرات متعددة القطاعات',
-        'visual_label' => 'قدرات متكاملة. شريك واحد موثوق.',
+        'kicker' => '┘ä┘à╪º╪░╪º ┘ç╪»╪º┘è╪⌐ ╪º┘ä╪»┘â┘å',
+        'headline' => '╪┤╪▒┘è┘â ┘à┘ê╪½┘ê┘é ┘ä┘å┘à┘ê ╪º┘ä╪ú╪╣┘à╪º┘ä ╪º┘ä┘à╪¬┘â╪º┘à┘ä',
+        'introduction' => '╪¬╪¼┘à╪╣ ╪┤╪▒┘â╪⌐ ┘ç╪»╪º┘è╪⌐ ╪º┘ä╪»┘â┘å ╪¿┘è┘å ╪º┘ä┘à╪╣╪▒┘ü╪⌐ ╪¿╪º┘ä╪│┘ê┘é ┘ê╪º┘ä┘é╪»╪▒╪º╪¬ ╪º┘ä╪¬╪┤╪║┘è┘ä┘è╪⌐ ┘ê╪º┘ä╪¡┘ä┘ê┘ä ╪º┘ä┘à╪»╪╣┘ê┘à╪⌐ ╪¿╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ä┘à╪│╪º╪╣╪»╪⌐ ╪º┘ä┘à┘å╪┤╪ó╪¬ ╪╣┘ä┘ë ╪º┘ä╪¬╪ú╪│┘è╪│ ┘ê╪º┘ä╪¬╪┤╪║┘è┘ä ┘ê╪º┘ä┘å┘à┘ê ╪¿╪½┘é╪⌐ ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐.',
+        'visual_eyebrow' => '┘é╪»╪▒╪º╪¬ ┘à╪¬╪╣╪»╪»╪⌐ ╪º┘ä┘é╪╖╪º╪╣╪º╪¬',
+        'visual_label' => '┘é╪»╪▒╪º╪¬ ┘à╪¬┘â╪º┘à┘ä╪⌐. ╪┤╪▒┘è┘â ┘ê╪º╪¡╪» ┘à┘ê╪½┘ê┘é.',
         'strengths' => [
             [
                 'key' => 'saudi-market',
-                'title' => 'خبرة بالسوق السعودي',
-                'description' => 'فهم عملي لبيئة الأعمال في المملكة ومتطلباتها التنظيمية واحتياجات السوق.',
+                'title' => '╪«╪¿╪▒╪⌐ ╪¿╪º┘ä╪│┘ê┘é ╪º┘ä╪│╪╣┘ê╪»┘è',
+                'description' => '┘ü┘ç┘à ╪╣┘à┘ä┘è ┘ä╪¿┘è╪ª╪⌐ ╪º┘ä╪ú╪╣┘à╪º┘ä ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ┘ê┘à╪¬╪╖┘ä╪¿╪º╪¬┘ç╪º ╪º┘ä╪¬┘å╪╕┘è┘à┘è╪⌐ ┘ê╪º╪¡╪¬┘è╪º╪¼╪º╪¬ ╪º┘ä╪│┘ê┘é.',
             ],
             [
                 'key' => 'integrated-solutions',
-                'title' => 'حلول أعمال متكاملة',
-                'description' => 'خدمات مترابطة تشمل التجارة والتصنيع والمقاولات والتقنية ودعم الأعمال.',
+                'title' => '╪¡┘ä┘ê┘ä ╪ú╪╣┘à╪º┘ä ┘à╪¬┘â╪º┘à┘ä╪⌐',
+                'description' => '╪«╪»┘à╪º╪¬ ┘à╪¬╪▒╪º╪¿╪╖╪⌐ ╪¬╪┤┘à┘ä ╪º┘ä╪¬╪¼╪º╪▒╪⌐ ┘ê╪º┘ä╪¬╪╡┘å┘è╪╣ ┘ê╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬ ┘ê╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ê╪»╪╣┘à ╪º┘ä╪ú╪╣┘à╪º┘ä.',
             ],
             [
                 'key' => 'quality-compliance',
-                'title' => 'الجودة والامتثال',
-                'description' => 'تنفيذ مسؤول يراعي المعايير المهنية والمتطلبات التنظيمية واحتياجات العملاء.',
+                'title' => '╪º┘ä╪¼┘ê╪»╪⌐ ┘ê╪º┘ä╪º┘à╪¬╪½╪º┘ä',
+                'description' => '╪¬┘å┘ü┘è╪░ ┘à╪│╪ñ┘ê┘ä ┘è╪▒╪º╪╣┘è ╪º┘ä┘à╪╣╪º┘è┘è╪▒ ╪º┘ä┘à┘ç┘å┘è╪⌐ ┘ê╪º┘ä┘à╪¬╪╖┘ä╪¿╪º╪¬ ╪º┘ä╪¬┘å╪╕┘è┘à┘è╪⌐ ┘ê╪º╪¡╪¬┘è╪º╪¼╪º╪¬ ╪º┘ä╪╣┘à┘ä╪º╪í.',
             ],
             [
                 'key' => 'technology-delivery',
-                'title' => 'تنفيذ مدعوم بالتقنية',
-                'description' => 'أنظمة حديثة وأدوات رقمية وابتكار عملي يعزز الكفاءة والوضوح والتحكم.',
+                'title' => '╪¬┘å┘ü┘è╪░ ┘à╪»╪╣┘ê┘à ╪¿╪º┘ä╪¬┘é┘å┘è╪⌐',
+                'description' => '╪ú┘å╪╕┘à╪⌐ ╪¡╪»┘è╪½╪⌐ ┘ê╪ú╪»┘ê╪º╪¬ ╪▒┘é┘à┘è╪⌐ ┘ê╪º╪¿╪¬┘â╪º╪▒ ╪╣┘à┘ä┘è ┘è╪╣╪▓╪▓ ╪º┘ä┘â┘ü╪º╪í╪⌐ ┘ê╪º┘ä┘ê╪╢┘ê╪¡ ┘ê╪º┘ä╪¬╪¡┘â┘à.',
             ],
             [
                 'key' => 'reliable-execution',
-                'title' => 'تنفيذ موثوق',
-                'description' => 'تخطيط منظم وتنسيق مسؤول وتنفيذ منضبط في مختلف مراحل العمل.',
+                'title' => '╪¬┘å┘ü┘è╪░ ┘à┘ê╪½┘ê┘é',
+                'description' => '╪¬╪«╪╖┘è╪╖ ┘à┘å╪╕┘à ┘ê╪¬┘å╪│┘è┘é ┘à╪│╪ñ┘ê┘ä ┘ê╪¬┘å┘ü┘è╪░ ┘à┘å╪╢╪¿╪╖ ┘ü┘è ┘à╪«╪¬┘ä┘ü ┘à╪▒╪º╪¡┘ä ╪º┘ä╪╣┘à┘ä.',
             ],
             [
                 'key' => 'partnership',
-                'title' => 'شراكة طويلة الأمد',
-                'description' => 'نهج يركز على بناء علاقات مستدامة قائمة على الثقة والاستجابة ونجاح العملاء.',
+                'title' => '╪┤╪▒╪º┘â╪⌐ ╪╖┘ê┘è┘ä╪⌐ ╪º┘ä╪ú┘à╪»',
+                'description' => '┘å┘ç╪¼ ┘è╪▒┘â╪▓ ╪╣┘ä┘ë ╪¿┘å╪º╪í ╪╣┘ä╪º┘é╪º╪¬ ┘à╪│╪¬╪»╪º┘à╪⌐ ┘é╪º╪ª┘à╪⌐ ╪╣┘ä┘ë ╪º┘ä╪½┘é╪⌐ ┘ê╪º┘ä╪º╪│╪¬╪¼╪º╪¿╪⌐ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.',
             ],
         ],
     ],
@@ -440,40 +441,56 @@ $whyHidayathContent = [
 
 $whyHidayathShowcase = [
     [
-        'labels' => ['en' => 'Trading', 'ar' => 'التجارة'],
+        'labels' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
         'image' => '/assets/images/divisions/trading.webp',
     ],
     [
-        'labels' => ['en' => 'Manufacturing', 'ar' => 'التصنيع'],
+        'labels' => ['en' => 'Manufacturing', 'ar' => '╪º┘ä╪¬╪╡┘å┘è╪╣'],
         'image' => '/assets/images/divisions/manufacturing.webp',
     ],
     [
-        'labels' => ['en' => 'Contracting', 'ar' => 'المقاولات'],
+        'labels' => ['en' => 'Contracting', 'ar' => '╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬'],
         'image' => '/assets/images/divisions/contracting.webp',
     ],
     [
-        'labels' => ['en' => 'General Supplies', 'ar' => 'التوريدات العامة'],
+        'labels' => ['en' => 'General Supplies', 'ar' => '╪º┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪╣╪º┘à╪⌐'],
         'image' => '/assets/images/divisions/general-supplies.webp',
     ],
     [
-        'labels' => ['en' => 'Business Setup', 'ar' => 'تأسيس الأعمال'],
+        'labels' => ['en' => 'Business Setup', 'ar' => '╪¬╪ú╪│┘è╪│ ╪º┘ä╪ú╪╣┘à╪º┘ä'],
         'image' => '/assets/images/divisions/business-setup.webp',
     ],
     [
-        'labels' => ['en' => 'Government Relations', 'ar' => 'العلاقات الحكومية'],
+        'labels' => ['en' => 'Government Relations', 'ar' => '╪º┘ä╪╣┘ä╪º┘é╪º╪¬ ╪º┘ä╪¡┘â┘ê┘à┘è╪⌐'],
         'image' => '/assets/images/divisions/government-relations.webp',
     ],
     [
-        'labels' => ['en' => 'Visa Services', 'ar' => 'خدمات التأشيرات'],
+        'labels' => ['en' => 'Visa Services', 'ar' => '╪«╪»┘à╪º╪¬ ╪º┘ä╪¬╪ú╪┤┘è╪▒╪º╪¬'],
         'image' => '/assets/images/divisions/visa-services.webp',
     ],
     [
-        'labels' => ['en' => 'Technology Solutions', 'ar' => 'الحلول التقنية'],
+        'labels' => ['en' => 'Technology Solutions', 'ar' => '╪º┘ä╪¡┘ä┘ê┘ä ╪º┘ä╪¬┘é┘å┘è╪⌐'],
         'image' => '/assets/images/divisions/technology-solutions.webp',
     ],
 ];
 
 require __DIR__ . '/includes/header.php';
+
+$homepageStatistics = [];
+
+try {
+    $homepageStatistics = homepageStatisticsLoad(
+        websiteDatabase(),
+        $languageCode
+    );
+} catch (Throwable $exception) {
+    error_log(
+        'Homepage Statistics section could not be loaded: '
+        . $exception->getMessage()
+    );
+
+    $homepageStatistics = [];
+}
 
 $whyHidayath = $whyHidayathContent[$languageCode]
     ?? $whyHidayathContent['en'];
@@ -495,7 +512,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                 <p class="hero-kicker">Hidayath Deccan Company</p>
 
                 <h1 id="hero-title">
-                    Building Saudi Arabia’s
+                    Building Saudi ArabiaΓÇÖs
                     <span>Future with Excellence</span>
                 </h1>
 
@@ -667,60 +684,45 @@ $heroControls = $heroCarouselLabels[$languageCode]
             </a>
         </div>
     </section>
+    <?php if ($homepageStatistics !== []): ?>
+        <section
+            class="statistics-strip"
+            id="business-statistics"
+            aria-label="<?= websiteEscape(
+                $languageCode === 'ar'
+                    ? 'إحصائيات الشركة'
+                    : 'Company statistics'
+            ) ?>"
+        >
+            <div class="container statistics-grid">
+                <?php foreach ($homepageStatistics as $statistic): ?>
+                    <article
+                        class="statistic-item"
+                        data-statistic-key="<?= websiteEscape(
+                            $statistic['item_key']
+                        ) ?>"
+                    >
+                        <?php
+                        homepageStatisticRenderIcon(
+                            $statistic['icon_key']
+                        );
+                        ?>
 
-    <!-- PROVISIONAL FIGURES: Verify every statistic before final production approval. -->
-    <section class="statistics-strip" id="business-statistics" aria-label="Company statistics">
-        <div class="container statistics-grid">
-            <article class="statistic-item">
-                <svg class="statistic-icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="24" cy="24" r="19"/>
-                    <path d="M24 13v12l8 5M16 7l-3-3M32 7l3-3"/>
-                </svg>
-                <div><strong>15+</strong><span>Years Experience</span></div>
-            </article>
+                        <div>
+                            <strong><?= websiteEscape(
+                                $statistic['value']
+                                . $statistic['suffix']
+                            ) ?></strong>
 
-            <article class="statistic-item">
-                <svg class="statistic-icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <path d="M10 13h28v27H10zM17 13V8h14v5M17 22h14M17 30h9"/>
-                    <path d="m30 34 3 3 6-7"/>
-                </svg>
-                <div><strong>500+</strong><span>Completed Projects</span></div>
-            </article>
-
-            <article class="statistic-item">
-                <svg class="statistic-icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <path d="M8 40V17h32v23M15 17V9h18v8M17 25h4M27 25h4M17 32h4M27 32h4M22 40v-5h4v5"/>
-                </svg>
-                <div><strong>100+</strong><span>Corporate Clients</span></div>
-            </article>
-
-            <article class="statistic-item">
-                <svg class="statistic-icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <circle cx="18" cy="17" r="6"/><circle cx="33" cy="19" r="5"/>
-                    <path d="M7 39c0-7 4.5-12 11-12s11 5 11 12M28 29c1.4-.8 3.1-1.2 5-1.2 5.4 0 9 4.2 9 10.2"/>
-                </svg>
-                <div><strong>50+</strong><span>Employees</span></div>
-            </article>
-
-            <article class="statistic-item">
-                <svg class="statistic-icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <path d="M24 5v12M24 31v12M5 24h12M31 24h12"/>
-                    <circle cx="24" cy="24" r="7"/>
-                    <circle cx="24" cy="5" r="3"/><circle cx="24" cy="43" r="3"/>
-                    <circle cx="5" cy="24" r="3"/><circle cx="43" cy="24" r="3"/>
-                </svg>
-                <div><strong>10</strong><span>Business Divisions</span></div>
-            </article>
-
-            <article class="statistic-item">
-                <svg class="statistic-icon" viewBox="0 0 48 48" aria-hidden="true">
-                    <path d="M8 27v-5a16 16 0 0 1 32 0v5M8 27h7v12H8zM33 27h7v12h-7zM33 39c-2 3-5 4-9 4"/>
-                    <circle cx="22" cy="43" r="2"/>
-                </svg>
-                <div><strong>24/7</strong><span>Customer Support</span></div>
-            </article>
-        </div>
-    </section>
+                            <span><?= websiteEscape(
+                                $statistic['label']
+                            ) ?></span>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
 
     <section class="divisions-section" id="divisions" aria-labelledby="divisions-title">
         <svg class="division-icon-library" aria-hidden="true">
@@ -903,7 +905,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                                 $sectorLabel = $sector['labels'][$languageCode]
                                                     ?? $sector['labels']['en'];
                                                 $sectorAlt = $languageCode === 'ar'
-                                                    ? 'قطاع ' . $sectorLabel
+                                                    ? '┘é╪╖╪º╪╣ ' . $sectorLabel
                                                     : $sectorLabel . ' division';
                                                 ?>
                                                 <figure class="why-showcase-tile">
@@ -994,7 +996,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                     );
                                     $employeeName = $employeeName !== ''
                                         ? $employeeName
-                                        : ($languageCode === 'ar' ? 'عضو فريق هداية ديكان' : 'Hidayath Deccan Team Member');
+                                        : ($languageCode === 'ar' ? '╪╣╪╢┘ê ┘ü╪▒┘è┘é ┘ç╪»╪º┘è╪⌐ ╪»┘è┘â╪º┘å' : 'Hidayath Deccan Team Member');
                                     $employeeDesignation = homepageTeamLocalValue(
                                         $employee,
                                         'designation_name',

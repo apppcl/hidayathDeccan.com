@@ -5446,3 +5446,381 @@ button {
         justify-content: center;
     }
 }
+
+/* ==========================================================
+   M10.2B3 — Statistics Manager
+   ========================================================== */
+
+.statistics-admin {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.statistics-admin__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.4rem;
+    border: 1px solid #e5ece7;
+    border-radius: 1rem;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30, 37, 87, 0.035),
+            rgba(47, 143, 70, 0.04)
+        ),
+        #fff;
+    box-shadow: 0 0.6rem 1.8rem rgba(19, 33, 55, 0.045);
+}
+
+.statistics-admin__header h2 {
+    margin: 0.35rem 0 0;
+    color: var(--color-navy);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    line-height: 1.2;
+}
+
+.statistics-admin__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--color-green);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.statistics-admin__eyebrow svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.statistics-admin__intro {
+    max-width: 42rem;
+    margin: 0.55rem 0 0;
+    color: #6f7e91;
+    font-size: 0.78rem;
+    line-height: 1.65;
+}
+
+.statistics-admin__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.65rem;
+}
+
+.statistics-admin__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e5ece7;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: #728095;
+    font-size: 0.68rem;
+}
+
+.statistics-admin__summary span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.statistics-admin__summary strong {
+    color: var(--color-navy);
+}
+
+.statistics-admin__grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.statistics-editor {
+    overflow: hidden;
+    border: 1px solid #e1e9e4;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 0.5rem 1.5rem rgba(19, 33, 55, 0.045);
+}
+
+.statistics-editor:target {
+    border-color: rgba(47, 143, 70, 0.5);
+    box-shadow:
+        0 0 0 0.18rem rgba(47, 143, 70, 0.08),
+        0 0.6rem 1.8rem rgba(19, 33, 55, 0.055);
+}
+
+.statistics-editor__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #e8eee9;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(30, 37, 87, 0.035),
+            rgba(47, 143, 70, 0.035)
+        ),
+        #fff;
+}
+
+.statistics-editor__preview {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.statistics-editor__preview-value {
+    color: var(--color-navy);
+    font-size: 1.55rem;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -0.035em;
+}
+
+.statistics-editor__preview-label {
+    overflow: hidden;
+    color: #627187;
+    font-size: 0.7rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.statistics-editor__meta {
+    display: grid;
+    justify-items: end;
+    gap: 0.35rem;
+    text-align: end;
+}
+
+.statistics-editor__meta code,
+.statistics-editor__footer code {
+    padding: 0.25rem 0.4rem;
+    border-radius: 0.35rem;
+    background: #f3f6f4;
+    color: #627187;
+    font-size: 0.57rem;
+}
+
+.statistics-editor__meta span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid rgba(47, 143, 70, 0.15);
+    border-radius: 999px;
+    background: rgba(47, 143, 70, 0.07);
+    color: var(--color-green);
+    font-size: 0.57rem;
+    font-weight: 750;
+}
+
+.statistics-editor__validation,
+.statistics-editor__form-error {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.8rem 1rem 0;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #f2caca;
+    border-radius: 0.55rem;
+    background: #fff7f7;
+    color: #a53d3d;
+    font-size: 0.64rem;
+}
+
+.statistics-editor__validation svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: 0 0 auto;
+}
+
+.statistics-editor__form {
+    display: grid;
+}
+
+.statistics-editor__fields {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding: 1rem;
+}
+
+.statistics-editor__fields > div,
+.statistics-editor__translations > div {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+}
+
+.statistics-editor__fields label:not(.statistics-editor__toggle),
+.statistics-editor__translations label {
+    color: #536278;
+    font-size: 0.62rem;
+    font-weight: 750;
+}
+
+.statistics-editor__fields input[type="text"],
+.statistics-editor__fields input[type="number"],
+.statistics-editor__fields select,
+.statistics-editor__translations input {
+    width: 100%;
+    min-height: 2.45rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #dce5df;
+    border-radius: 0.55rem;
+    outline: none;
+    background: #fff;
+    color: #263449;
+    font: inherit;
+    font-size: 0.7rem;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease,
+        background 150ms ease;
+}
+
+.statistics-editor__fields input:focus,
+.statistics-editor__fields select:focus,
+.statistics-editor__translations input:focus {
+    border-color: rgba(47, 143, 70, 0.65);
+    box-shadow: 0 0 0 0.18rem rgba(47, 143, 70, 0.09);
+}
+
+.statistics-editor__fields input:disabled,
+.statistics-editor__fields select:disabled,
+.statistics-editor__translations input:disabled {
+    cursor: not-allowed;
+    background: #f5f7f6;
+    color: #8b96a5;
+}
+
+.statistics-editor__toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    align-self: end;
+    min-height: 2.45rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid #dfe7e2;
+    border-radius: 0.55rem;
+    background: #f8faf9;
+    color: #536278;
+    font-size: 0.65rem;
+    font-weight: 750;
+}
+
+.statistics-editor__toggle input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-green);
+}
+
+.statistics-editor__translations {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    padding: 1rem;
+    border-top: 1px solid #edf1ee;
+    background: #fbfcfb;
+}
+
+.statistics-editor__translations input[dir="rtl"] {
+    text-align: right;
+}
+
+.statistics-editor__error {
+    color: #b34444;
+    font-size: 0.57rem;
+    line-height: 1.4;
+}
+
+.statistics-editor__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid #e8eee9;
+    background: #fff;
+}
+
+.statistics-editor__footer > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    color: #78879a;
+    font-size: 0.58rem;
+}
+
+html[dir="rtl"] .statistics-admin__actions {
+    justify-content: flex-start;
+}
+
+html[dir="rtl"] .statistics-editor__meta {
+    justify-items: start;
+    text-align: start;
+}
+
+@media (max-width: 70rem) {
+    .statistics-admin__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 52rem) {
+    .statistics-admin__header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .statistics-admin__actions {
+        justify-content: flex-start;
+    }
+
+    .statistics-editor__fields,
+    .statistics-editor__translations {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 38rem) {
+    .statistics-admin__header,
+    .statistics-editor__header,
+    .statistics-editor__footer,
+    .statistics-admin__summary {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .statistics-admin__actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-admin__actions .admin-button,
+    .statistics-editor__footer .admin-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .statistics-editor__meta {
+        justify-items: start;
+        text-align: start;
+    }
+}

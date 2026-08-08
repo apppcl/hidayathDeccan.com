@@ -530,16 +530,41 @@ function adminHomeRenderView(
                         </div>
 
                         <div class="home-cms-section-row__future">
-                            <?php if (
-                                (string)$section['section_key'] === 'hero'
-                            ): ?>
+                            <?php
+                            $sectionKey =
+                                (string)($section['section_key'] ?? '');
+
+                            $manager = match ($sectionKey) {
+                                'hero' => [
+                                    'url' => '/admin/home/hero/',
+                                    'icon' => 'sparkles',
+                                    'label' => $text['hero'],
+                                ],
+                                'statistics' => [
+                                    'url' => '/admin/home/statistics/',
+                                    'icon' => 'reports',
+                                    'label' => $text['statistics'],
+                                ],
+                                default => null,
+                            };
+                            ?>
+
+                            <?php if ($manager !== null): ?>
                                 <a
                                     class="home-cms-section-manage-link"
-                                    href="/admin/home/hero/?lang=<?= adminEscape($language) ?>"
+                                    href="<?= adminEscape(
+                                        $manager['url']
+                                        . '?lang='
+                                        . rawurlencode($language)
+                                    ) ?>"
                                 >
-                                    <?= adminIcon('sparkles') ?>
+                                    <?= adminIcon(
+                                        (string)$manager['icon']
+                                    ) ?>
                                     <span>
-                                        <?= adminEscape($text['hero']) ?>
+                                        <?= adminEscape(
+                                            (string)$manager['label']
+                                        ) ?>
                                     </span>
                                 </a>
                             <?php else: ?>
