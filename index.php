@@ -9,6 +9,7 @@ $currentPage = 'home';
 require_once __DIR__ . '/includes/database.php';
 require_once __DIR__ . '/includes/home.statistics.public.php';
 require_once __DIR__ . '/includes/home.business-divisions.public.php';
+require_once __DIR__ . '/includes/home.why-hidayath.public.php';
 require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
@@ -520,8 +521,49 @@ try {
         $businessDivisionsFallback;
 }
 
-$whyHidayath = $whyHidayathContent[$languageCode]
-    ?? $whyHidayathContent['en'];
+$whyFallbackContent = homepageWhyHidayathFallbackContent();
+$whyHidayath = $whyFallbackContent[$languageCode]
+    ?? $whyFallbackContent['en'];
+$whyHidayathShowcase = homepageWhyHidayathFallbackShowcase();
+$whyHidayathVisible = true;
+
+try {
+    $loadedWhyHidayath = homepageWhyHidayathLoad(
+        websiteDatabase(),
+        $languageCode
+    );
+
+    $whyHidayathVisible =
+        (bool)($loadedWhyHidayath['visible'] ?? false);
+
+    if (
+        $whyHidayathVisible
+        && ($loadedWhyHidayath['content_available'] ?? false) === true
+        && is_array($loadedWhyHidayath['content'] ?? null)
+    ) {
+        $whyHidayath = $loadedWhyHidayath['content'];
+    }
+
+    if (
+        $whyHidayathVisible
+        && is_array($loadedWhyHidayath['showcase'] ?? null)
+        && $loadedWhyHidayath['showcase'] !== []
+    ) {
+        $whyHidayathShowcase = $loadedWhyHidayath['showcase'];
+    }
+
+    if (($loadedWhyHidayath['failure'] ?? null) !== null) {
+        error_log('Homepage Why Hidayath section used controlled fallback data.');
+    }
+} catch (Throwable $exception) {
+    error_log(
+        'Homepage Why Hidayath section could not be loaded: '
+        . $exception->getMessage()
+    );
+
+    $whyHidayathVisible = true;
+}
+
 $whyHidayathShowcaseRows = array_chunk($whyHidayathShowcase, 4);
 $homepageTeam = $homepageTeamContent[$languageCode]
     ?? $homepageTeamContent['en'];
@@ -913,6 +955,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
         </div>
     </section>
 
+    <?php if ($whyHidayathVisible): ?>
     <section class="why-section" id="why-hidayath" aria-labelledby="why-hidayath-title">
         <svg class="why-icon-library" aria-hidden="true">
             <defs>
@@ -1030,6 +1073,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
             </div>
         </div>
     </section>
+    <?php endif; ?>
 
     <?php if (!empty($homepageTeamMembers)): ?>
         <section class="homepage-team-section" id="team" aria-labelledby="homepage-team-title">

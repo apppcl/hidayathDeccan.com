@@ -550,6 +550,11 @@ function adminHomeRenderView(
                                     'icon' => 'website',
                                     'label' => $text['business_divisions'],
                                 ],
+                                'why_hidayath' => [
+                                    'url' => '/admin/home/why-hidayath/',
+                                    'icon' => 'shield',
+                                    'label' => $text['why_hidayath'],
+                                ],
                                 default => null,
                             };
                             ?>
