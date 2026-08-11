@@ -545,6 +545,11 @@ function adminHomeRenderView(
                                     'icon' => 'reports',
                                     'label' => $text['statistics'],
                                 ],
+                                'business_divisions' => [
+                                    'url' => '/admin/home/business-divisions/',
+                                    'icon' => 'website',
+                                    'label' => $text['business_divisions'],
+                                ],
                                 default => null,
                             };
                             ?>

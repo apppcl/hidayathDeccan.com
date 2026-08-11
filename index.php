@@ -8,6 +8,7 @@ $currentPage = 'home';
 
 require_once __DIR__ . '/includes/database.php';
 require_once __DIR__ . '/includes/home.statistics.public.php';
+require_once __DIR__ . '/includes/home.business-divisions.public.php';
 require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
@@ -108,7 +109,7 @@ $homepageTeamContent = [
     ],
 ];
 
-$businessDivisions = [
+$businessDivisionsFallback = [
     [
         'slug' => 'trading',
         'title' => 'Trading',
@@ -492,6 +493,33 @@ try {
     $homepageStatistics = [];
 }
 
+$businessDivisions = $businessDivisionsFallback;
+
+try {
+    $loadedBusinessDivisions =
+        homepageBusinessDivisionsLoad(
+            websiteDatabase(),
+            $languageCode
+        );
+
+    if ($loadedBusinessDivisions !== []) {
+        $businessDivisions =
+            $loadedBusinessDivisions;
+    }
+} catch (Throwable $exception) {
+    error_log(
+        'Homepage Business Divisions section could not be loaded: '
+        . $exception->getMessage()
+    );
+
+    /*
+     * Keep the existing ten hard-coded divisions as the
+     * emergency public fallback.
+     */
+    $businessDivisions =
+        $businessDivisionsFallback;
+}
+
 $whyHidayath = $whyHidayathContent[$languageCode]
     ?? $whyHidayathContent['en'];
 $whyHidayathShowcaseRows = array_chunk($whyHidayathShowcase, 4);
@@ -776,16 +804,61 @@ $heroControls = $heroCarouselLabels[$languageCode]
 
             <div class="divisions-grid" id="divisions-grid">
                 <?php foreach ($businessDivisions as $divisionIndex => $division): ?>
+                    <?php
+                    $divisionSlug =
+                        trim((string)($division['slug'] ?? ''));
+
+                    $divisionTitle =
+                        trim((string)($division['title'] ?? ''));
+
+                    $divisionDescription =
+                        trim((string)($division['description'] ?? ''));
+
+                    $divisionImage =
+                        trim((string)($division['image'] ?? ''));
+
+                    $divisionAltText =
+                        trim((string)($division['alt_text'] ?? ''));
+
+                    $divisionButtonLabel =
+                        trim((string)($division['button_label'] ?? ''));
+
+                    if ($divisionButtonLabel === '') {
+                        $divisionButtonLabel =
+                            $languageCode === 'ar'
+                                ? 'استكشف القسم'
+                                : 'Explore Division';
+                    }
+
+                    $divisionButtonUrl =
+                        trim((string)($division['button_url'] ?? ''));
+
+                    if (
+                        $divisionButtonUrl === ''
+                        || !str_starts_with($divisionButtonUrl, '/')
+                        || str_starts_with($divisionButtonUrl, '//')
+                    ) {
+                        $divisionButtonUrl =
+                            '/businesses/' .
+                            rawurlencode($divisionSlug);
+                    }
+
+                    $divisionImageAvailable =
+                        $divisionImage !== ''
+                        && str_starts_with($divisionImage, '/')
+                        && !str_contains($divisionImage, '..')
+                        && is_file(__DIR__ . $divisionImage);
+                    ?>
                     <article
-                        class="division-card division-card-<?= htmlspecialchars($division['slug'], ENT_QUOTES, 'UTF-8') ?>"
-                        id="division-<?= htmlspecialchars($division['slug'], ENT_QUOTES, 'UTF-8') ?>"
+                        class="division-card division-card-<?= htmlspecialchars($divisionSlug, ENT_QUOTES, 'UTF-8') ?>"
+                        id="division-<?= htmlspecialchars($divisionSlug, ENT_QUOTES, 'UTF-8') ?>"
                     >
                         <div class="division-card-media" aria-hidden="true">
                             <span class="division-card-image">
-                                <?php if (is_file(__DIR__ . $division['image'])): ?>
+                                <?php if ($divisionImageAvailable): ?>
                                     <img
-                                        src="<?= htmlspecialchars($division['image'], ENT_QUOTES, 'UTF-8') ?>"
-                                        alt=""
+                                        src="<?= htmlspecialchars($divisionImage, ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars($divisionAltText, ENT_QUOTES, 'UTF-8') ?>"
                                         width="720"
                                         height="440"
                                         loading="lazy"
@@ -801,20 +874,28 @@ $heroControls = $heroCarouselLabels[$languageCode]
                         <div class="division-card-content">
                             <span class="division-card-icon" aria-hidden="true">
                                 <svg viewBox="0 0 32 32">
-                                    <use href="#division-icon-<?= htmlspecialchars($division['slug'], ENT_QUOTES, 'UTF-8') ?>"></use>
+                                    <use href="#division-icon-<?= htmlspecialchars($divisionSlug, ENT_QUOTES, 'UTF-8') ?>"></use>
                                 </svg>
                             </span>
 
-                            <h3><?= htmlspecialchars($division['title'], ENT_QUOTES, 'UTF-8') ?></h3>
+                            <h3><?= htmlspecialchars($divisionTitle, ENT_QUOTES, 'UTF-8') ?></h3>
 
-                            <p><?= htmlspecialchars($division['description'], ENT_QUOTES, 'UTF-8') ?></p>
+                            <p><?= htmlspecialchars($divisionDescription, ENT_QUOTES, 'UTF-8') ?></p>
 
                             <a
                                 class="division-card-link"
-                                href="/businesses/<?= rawurlencode($division['slug']) ?>"
-                                aria-label="Explore <?= htmlspecialchars($division['title'], ENT_QUOTES, 'UTF-8') ?> division"
+                                href="<?= htmlspecialchars($divisionButtonUrl, ENT_QUOTES, 'UTF-8') ?>"
+                                aria-label="<?= htmlspecialchars(
+                                    $divisionButtonLabel . ' - ' . $divisionTitle,
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>"
                             >
-                                Explore Division
+                                <?= htmlspecialchars(
+                                    $divisionButtonLabel,
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>
                                 <svg viewBox="0 0 20 20" aria-hidden="true">
                                     <path d="M4 10h12M11 5l5 5-5 5"/>
                                 </svg>
