@@ -6893,3 +6893,178 @@ html[dir="rtl"] .team-admin-form-footer {
         grid-template-columns: 1fr;
     }
 }
+.location-reviews-admin {
+    display: grid;
+    gap: 24px;
+}
+
+.location-reviews-admin__hero,
+.location-reviews-admin__panel-header,
+.location-reviews-admin__actions,
+.location-reviews-admin__panel footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.location-reviews-admin__actions {
+    flex-wrap: wrap;
+}
+
+.location-reviews-admin__summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.location-reviews-admin__summary article,
+.location-reviews-admin__panel,
+.location-reviews-admin__language,
+.location-reviews-admin__configuration,
+.location-reviews-admin__display {
+    border: 1px solid var(--admin-border, #dfe4ea);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.location-reviews-admin__summary article {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+}
+
+.location-reviews-admin__summary span,
+.location-reviews-admin__panel-header span,
+.location-reviews-admin__field small {
+    color: var(--admin-muted, #667085);
+    font-size: 0.82rem;
+}
+
+.location-reviews-admin__summary strong {
+    color: var(--admin-heading, #1e2557);
+    font-size: 1.15rem;
+}
+
+.location-reviews-admin__panel {
+    overflow: hidden;
+}
+
+.location-reviews-admin__panel-header,
+.location-reviews-admin__panel footer {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--admin-border, #dfe4ea);
+}
+
+.location-reviews-admin__panel-header h3,
+.location-reviews-admin__configuration h3,
+.location-reviews-admin__display h3 {
+    margin: 5px 0 0;
+}
+
+.location-reviews-admin__language-grid,
+.location-reviews-admin__field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.location-reviews-admin__language-grid,
+.location-reviews-admin__configuration,
+.location-reviews-admin__display {
+    margin: 22px;
+}
+
+.location-reviews-admin__language,
+.location-reviews-admin__configuration,
+.location-reviews-admin__display {
+    padding: 20px;
+}
+
+.location-reviews-admin__language > header {
+    display: flex;
+    justify-content: space-between;
+    margin-block-end: 14px;
+}
+
+.location-reviews-admin__field {
+    display: grid;
+    gap: 7px;
+    margin-block-start: 14px;
+}
+
+.location-reviews-admin__field-grid .location-reviews-admin__field {
+    margin-block-start: 0;
+}
+
+.location-reviews-admin__field label,
+.location-reviews-admin__enabled {
+    color: var(--admin-heading, #1e2557);
+    font-weight: 750;
+}
+
+.location-reviews-admin__field input,
+.location-reviews-admin__field textarea,
+.location-reviews-admin__field select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--admin-border, #cfd6df);
+    border-radius: 10px;
+    color: #182230;
+    background: #fff;
+    font: inherit;
+}
+
+.location-reviews-admin__field--rtl input {
+    direction: rtl;
+}
+
+.location-reviews-admin__enabled {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+}
+
+.location-reviews-admin__note {
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    border-inline-start: 4px solid #2f8f46;
+    border-radius: 8px;
+    color: var(--admin-muted, #667085);
+    background: #f3f8f4;
+}
+
+.location-reviews-admin__error {
+    margin: 4px 0 0;
+    color: #b42318;
+    font-size: 0.82rem;
+}
+
+.location-reviews-admin__panel footer {
+    justify-content: flex-end;
+    border-block-start: 1px solid var(--admin-border, #dfe4ea);
+    border-block-end: 0;
+}
+
+@media (max-width: 1000px) {
+    .location-reviews-admin__summary,
+    .location-reviews-admin__language-grid,
+    .location-reviews-admin__field-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .location-reviews-admin__hero,
+    .location-reviews-admin__panel-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .location-reviews-admin__summary,
+    .location-reviews-admin__language-grid,
+    .location-reviews-admin__field-grid {
+        grid-template-columns: 1fr;
+    }
+}

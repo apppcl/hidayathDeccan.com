@@ -21,6 +21,7 @@ function adminHomeSectionIcon(string $sectionKey): string
         'business_divisions' => 'website',
         'why_hidayath' => 'shield',
         'team' => 'employees',
+        'location_reviews' => 'website',
         'cta' => 'external',
         default => 'content',
     };
@@ -559,6 +560,11 @@ function adminHomeRenderView(
                                     'url' => '/admin/home/team/',
                                     'icon' => 'employees',
                                     'label' => $text['team'],
+                                ],
+                                'location_reviews' => [
+                                    'url' => '/admin/home/location-reviews/',
+                                    'icon' => 'website',
+                                    'label' => $text['location_reviews'],
                                 ],
                                 default => null,
                             };

@@ -11,6 +11,7 @@ require_once __DIR__ . '/includes/home.statistics.public.php';
 require_once __DIR__ . '/includes/home.business-divisions.public.php';
 require_once __DIR__ . '/includes/home.why-hidayath.public.php';
 require_once __DIR__ . '/includes/home.team.public.php';
+require_once __DIR__ . '/includes/home.location-reviews.public.php';
 require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
@@ -65,6 +66,27 @@ $homepageTeamContent = [
         'next_label' => 'أعضاء الفريق التاليون',
         'photo_alt' => 'صورة %s',
         'showcase_label' => 'ملفات الفريق. تتوقف الحركة عند تمرير المؤشر أو التركيز داخل هذه المنطقة.',
+    ],
+];
+
+$homepageLocationReviewsText = [
+    'en' => [
+        'reviews_heading' => 'Google Reviews',
+        'rating_label' => 'Rated %s out of 5 on Google',
+        'review_count' => '%s Google reviews',
+        'no_reviews' => 'Google review details are temporarily unavailable. You can still find our location or open Google Maps.',
+        'map_title' => 'Map showing the Hidayath Deccan location',
+        'location_heading' => 'Our Location',
+        'out_of_five' => '%s out of 5',
+    ],
+    'ar' => [
+        'reviews_heading' => 'تقييمات Google',
+        'rating_label' => 'التقييم %s من 5 على Google',
+        'review_count' => '%s من تقييمات Google',
+        'no_reviews' => 'تفاصيل تقييمات Google غير متاحة مؤقتًا. لا يزال بإمكانك معرفة موقعنا أو فتح خرائط Google.',
+        'map_title' => 'خريطة توضح موقع هيدايث ديكان',
+        'location_heading' => 'موقعنا',
+        'out_of_five' => '%s من 5',
     ],
 ];
 
@@ -555,6 +577,26 @@ try {
 } catch (Throwable $exception) {
     error_log('Homepage Team section could not be loaded.');
 }
+$locationReviewFallbacks = homepageLocationReviewsFallbackContent();
+$homepageLocationReviews = [
+    'visible' => false,
+    'content' => $locationReviewFallbacks[$languageCode]
+        ?? $locationReviewFallbacks['en'],
+    'location' => [],
+    'google' => [],
+    'reviews' => [],
+];
+
+try {
+    $homepageLocationReviews = homepageLocationReviewsLoad(
+        websiteDatabase(),
+        $languageCode
+    );
+} catch (Throwable $exception) {
+    error_log('Homepage Location Reviews section could not be loaded.');
+}
+$locationReviewsText = $homepageLocationReviewsText[$languageCode]
+    ?? $homepageLocationReviewsText['en'];
 $heroControls = $heroCarouselLabels[$languageCode]
     ?? $heroCarouselLabels['en'];
 ?>
@@ -1211,6 +1253,127 @@ $heroControls = $heroCarouselLabels[$languageCode]
                             </div>
                         <?php endforeach; ?>
                     </div>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php if (($homepageLocationReviews['visible'] ?? false) === true): ?>
+        <?php
+        $locationReviewsContent = is_array($homepageLocationReviews['content'] ?? null)
+            ? $homepageLocationReviews['content']
+            : [];
+        $locationReviewsLocation = is_array($homepageLocationReviews['location'] ?? null)
+            ? $homepageLocationReviews['location']
+            : [];
+        $locationReviewsGoogle = is_array($homepageLocationReviews['google'] ?? null)
+            ? $homepageLocationReviews['google']
+            : [];
+        $locationReviews = is_array($homepageLocationReviews['reviews'] ?? null)
+            ? $homepageLocationReviews['reviews']
+            : [];
+        $googleRating = is_numeric($locationReviewsGoogle['rating'] ?? null)
+            ? (float)$locationReviewsGoogle['rating']
+            : null;
+        $googleReviewCount = is_int($locationReviewsGoogle['user_rating_count'] ?? null)
+            ? $locationReviewsGoogle['user_rating_count']
+            : null;
+        $readReviewsUrl = googlePlacesSafeGoogleUri($locationReviewsGoogle['google_maps_uri'] ?? null);
+        ?>
+        <section class="homepage-location-reviews" id="location-reviews" aria-labelledby="location-reviews-title">
+            <div class="container">
+                <header class="homepage-location-reviews__header">
+                    <span class="section-kicker"><?= websiteEscape((string)($locationReviewsContent['kicker'] ?? '')) ?></span>
+                    <h2 id="location-reviews-title"><?= websiteEscape((string)($locationReviewsContent['heading'] ?? '')) ?></h2>
+                    <p><?= websiteEscape((string)($locationReviewsContent['description'] ?? '')) ?></p>
+                </header>
+
+                <div class="homepage-location-reviews__grid">
+                    <article class="homepage-location-reviews__reviews">
+                        <div class="homepage-location-reviews__reviews-heading">
+                            <div>
+                                <span class="homepage-location-reviews__google-mark" aria-hidden="true">G</span>
+                                <h3><?= websiteEscape($locationReviewsText['reviews_heading']) ?></h3>
+                            </div>
+                            <?php if ($googleRating !== null): ?>
+                                <div class="homepage-location-reviews__rating">
+                                    <strong><?= websiteEscape(number_format($googleRating, 1)) ?></strong>
+                                    <span class="homepage-location-reviews__stars" role="img" aria-label="<?= websiteEscape(sprintf($locationReviewsText['rating_label'], number_format($googleRating, 1))) ?>">
+                                        <?php for ($star = 1; $star <= 5; $star++): ?>
+                                            <span class="<?= $googleRating >= ($star - 0.25) ? 'is-filled' : '' ?>" aria-hidden="true">★</span>
+                                        <?php endfor; ?>
+                                    </span>
+                                    <?php if ($googleReviewCount !== null): ?>
+                                        <small><?= websiteEscape(sprintf($locationReviewsText['review_count'], number_format($googleReviewCount))) ?></small>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+
+                        <?php if ($locationReviews !== []): ?>
+                            <div class="homepage-location-reviews__review-list">
+                                <?php foreach ($locationReviews as $review): ?>
+                                    <article class="homepage-location-reviews__review-card">
+                                        <header>
+                                            <?php if (is_string($review['author_photo_uri'] ?? null)): ?>
+                                                <img src="<?= websiteEscape($review['author_photo_uri']) ?>" alt="" width="42" height="42" loading="lazy" referrerpolicy="no-referrer">
+                                            <?php endif; ?>
+                                            <div>
+                                                <?php if (is_string($review['author_uri'] ?? null)): ?>
+                                                    <a href="<?= websiteEscape($review['author_uri']) ?>" target="_blank" rel="noopener noreferrer nofollow"><?= websiteEscape((string)($review['author_name'] ?? '')) ?></a>
+                                                <?php else: ?>
+                                                    <strong><?= websiteEscape((string)($review['author_name'] ?? '')) ?></strong>
+                                                <?php endif; ?>
+                                                <?php if (trim((string)($review['relative_publish_time'] ?? '')) !== ''): ?>
+                                                    <small><?= websiteEscape((string)$review['relative_publish_time']) ?></small>
+                                                <?php endif; ?>
+                                            </div>
+                                            <?php if (is_numeric($review['rating'] ?? null)): ?>
+                                                <span class="homepage-location-reviews__review-score" aria-label="<?= websiteEscape(sprintf($locationReviewsText['out_of_five'], number_format((float)$review['rating'], 1))) ?>">★ <?= websiteEscape(number_format((float)$review['rating'], 1)) ?></span>
+                                            <?php endif; ?>
+                                        </header>
+                                        <?php if (trim((string)($review['text'] ?? '')) !== ''): ?>
+                                            <p><?= websiteEscape((string)$review['text']) ?></p>
+                                        <?php endif; ?>
+                                    </article>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php else: ?>
+                            <p class="homepage-location-reviews__empty"><?= websiteEscape($locationReviewsText['no_reviews']) ?></p>
+                        <?php endif; ?>
+
+                        <?php if ($readReviewsUrl !== null): ?>
+                            <a class="homepage-location-reviews__button homepage-location-reviews__button--secondary" href="<?= websiteEscape($readReviewsUrl) ?>" target="_blank" rel="noopener noreferrer nofollow">
+                                <?= websiteEscape((string)($locationReviewsLocation['read_reviews_label'] ?? '')) ?>
+                            </a>
+                        <?php endif; ?>
+                    </article>
+
+                    <article class="homepage-location-reviews__map">
+                        <?php if (is_string($locationReviewsLocation['embed_url'] ?? null)): ?>
+                            <iframe
+                                src="<?= websiteEscape($locationReviewsLocation['embed_url']) ?>"
+                                title="<?= websiteEscape($locationReviewsText['map_title']) ?>"
+                                loading="lazy"
+                                allowfullscreen
+                                referrerpolicy="strict-origin-when-cross-origin"
+                            ></iframe>
+                        <?php endif; ?>
+                        <div class="homepage-location-reviews__location-card">
+                            <span><?= websiteEscape($locationReviewsText['location_heading']) ?></span>
+                            <?php if (trim((string)($locationReviewsLocation['name'] ?? '')) !== ''): ?>
+                                <h3><?= websiteEscape((string)$locationReviewsLocation['name']) ?></h3>
+                            <?php endif; ?>
+                            <?php if (trim((string)($locationReviewsLocation['address'] ?? '')) !== ''): ?>
+                                <address><?= websiteEscape((string)$locationReviewsLocation['address']) ?></address>
+                            <?php endif; ?>
+                            <?php if (is_string($locationReviewsLocation['directions_url'] ?? null)): ?>
+                                <a class="homepage-location-reviews__button" href="<?= websiteEscape($locationReviewsLocation['directions_url']) ?>" target="_blank" rel="noopener noreferrer">
+                                    <?= websiteEscape((string)($locationReviewsLocation['get_directions_label'] ?? '')) ?>
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
