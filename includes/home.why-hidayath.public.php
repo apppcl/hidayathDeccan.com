@@ -48,7 +48,7 @@ function homepageWhyHidayathFallbackShowcase(): array
         ['key' => 'business-setup', 'labels' => ['en' => 'Business Setup', 'ar' => 'تأسيس الأعمال'], 'image' => '/assets/images/divisions/business-setup.webp'],
         ['key' => 'government-relations', 'labels' => ['en' => 'Government Relations', 'ar' => 'العلاقات الحكومية'], 'image' => '/assets/images/divisions/government-relations.webp'],
         ['key' => 'visa-services', 'labels' => ['en' => 'Visa Services', 'ar' => 'خدمات التأشيرات'], 'image' => '/assets/images/divisions/visa-services.webp'],
-        ['key' => 'technology-solutions', 'labels' => ['en' => 'Technology Solutions', 'ar' => 'الحلول التقنية'], 'image' => '/assets/images/divisions/technology-solutions.webp'],
+        ['key' => 'technology-solutions', 'labels' => ['en' => 'Professional Services', 'ar' => 'الخدمات المهنية'], 'image' => '/assets/images/divisions/technology-solutions.webp'],
     ];
 }
 

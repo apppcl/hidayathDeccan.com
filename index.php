@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-$pageTitle = 'Building Saudi ArabiaΓÇÖs Future with Excellence';
-$pageDescription = 'Hidayath Deccan Company delivers trading, manufacturing, contracting, general supplies and enterprise IT solutions across Saudi Arabia.';
+$pageTitle = "Building Saudi Arabia's Future with Excellence";
+$pageDescription = 'Hidayath Deccan Company delivers trading, manufacturing, contracting, general supplies and professional services across Saudi Arabia.';
 $currentPage = 'home';
 
 require_once __DIR__ . '/includes/database.php';
@@ -12,6 +12,7 @@ require_once __DIR__ . '/includes/home.business-divisions.public.php';
 require_once __DIR__ . '/includes/home.why-hidayath.public.php';
 require_once __DIR__ . '/includes/home.team.public.php';
 require_once __DIR__ . '/includes/home.location-reviews.public.php';
+require_once __DIR__ . '/includes/home.cta.public.php';
 require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
@@ -58,14 +59,14 @@ $homepageTeamContent = [
         'showcase_label' => 'Team profiles. Pause the movement by hovering or focusing this area.',
     ],
     'ar' => [
-        'kicker' => 'فريقنا',
-        'heading' => 'تعرّف على فريقنا',
-        'description' => 'تعرّف على الخبرات التي تقود هداية الدكن إلى الأمام من خلال الخبرة والالتزام والتميّز في الخدمة.',
-        'button' => 'عرض الملف الشخصي',
-        'previous_label' => 'أعضاء الفريق السابقون',
-        'next_label' => 'أعضاء الفريق التاليون',
-        'photo_alt' => 'صورة %s',
-        'showcase_label' => 'ملفات الفريق. تتوقف الحركة عند تمرير المؤشر أو التركيز داخل هذه المنطقة.',
+        'kicker' => 'ÙØ±ÙŠÙ‚Ù†Ø§',
+        'heading' => 'ØªØ¹Ø±Ù‘Ù Ø¹Ù„Ù‰ ÙØ±ÙŠÙ‚Ù†Ø§',
+        'description' => 'ØªØ¹Ø±Ù‘Ù Ø¹Ù„Ù‰ Ø§Ù„Ø®Ø¨Ø±Ø§Øª Ø§Ù„ØªÙŠ ØªÙ‚ÙˆØ¯ Ù‡Ø¯Ø§ÙŠØ© Ø§Ù„Ø¯ÙƒÙ† Ø¥Ù„Ù‰ Ø§Ù„Ø£Ù…Ø§Ù… Ù…Ù† Ø®Ù„Ø§Ù„ Ø§Ù„Ø®Ø¨Ø±Ø© ÙˆØ§Ù„Ø§Ù„ØªØ²Ø§Ù… ÙˆØ§Ù„ØªÙ…ÙŠÙ‘Ø² ÙÙŠ Ø§Ù„Ø®Ø¯Ù…Ø©.',
+        'button' => 'Ø¹Ø±Ø¶ Ø§Ù„Ù…Ù„Ù Ø§Ù„Ø´Ø®ØµÙŠ',
+        'previous_label' => 'Ø£Ø¹Ø¶Ø§Ø¡ Ø§Ù„ÙØ±ÙŠÙ‚ Ø§Ù„Ø³Ø§Ø¨Ù‚ÙˆÙ†',
+        'next_label' => 'Ø£Ø¹Ø¶Ø§Ø¡ Ø§Ù„ÙØ±ÙŠÙ‚ Ø§Ù„ØªØ§Ù„ÙŠÙˆÙ†',
+        'photo_alt' => 'ØµÙˆØ±Ø© %s',
+        'showcase_label' => 'Ù…Ù„ÙØ§Øª Ø§Ù„ÙØ±ÙŠÙ‚. ØªØªÙˆÙ‚Ù Ø§Ù„Ø­Ø±ÙƒØ© Ø¹Ù†Ø¯ ØªÙ…Ø±ÙŠØ± Ø§Ù„Ù…Ø¤Ø´Ø± Ø£Ùˆ Ø§Ù„ØªØ±ÙƒÙŠØ² Ø¯Ø§Ø®Ù„ Ù‡Ø°Ù‡ Ø§Ù„Ù…Ù†Ø·Ù‚Ø©.',
     ],
 ];
 
@@ -80,13 +81,13 @@ $homepageLocationReviewsText = [
         'out_of_five' => '%s out of 5',
     ],
     'ar' => [
-        'reviews_heading' => 'تقييمات Google',
-        'rating_label' => 'التقييم %s من 5 على Google',
-        'review_count' => '%s من تقييمات Google',
-        'no_reviews' => 'تفاصيل تقييمات Google غير متاحة مؤقتًا. لا يزال بإمكانك معرفة موقعنا أو فتح خرائط Google.',
-        'map_title' => 'خريطة توضح موقع هيدايث ديكان',
-        'location_heading' => 'موقعنا',
-        'out_of_five' => '%s من 5',
+        'reviews_heading' => 'ØªÙ‚ÙŠÙŠÙ…Ø§Øª Google',
+        'rating_label' => 'Ø§Ù„ØªÙ‚ÙŠÙŠÙ… %s Ù…Ù† 5 Ø¹Ù„Ù‰ Google',
+        'review_count' => '%s Ù…Ù† ØªÙ‚ÙŠÙŠÙ…Ø§Øª Google',
+        'no_reviews' => 'ØªÙØ§ØµÙŠÙ„ ØªÙ‚ÙŠÙŠÙ…Ø§Øª Google ØºÙŠØ± Ù…ØªØ§Ø­Ø© Ù…Ø¤Ù‚ØªÙ‹Ø§. Ù„Ø§ ÙŠØ²Ø§Ù„ Ø¨Ø¥Ù…ÙƒØ§Ù†Ùƒ Ù…Ø¹Ø±ÙØ© Ù…ÙˆÙ‚Ø¹Ù†Ø§ Ø£Ùˆ ÙØªØ­ Ø®Ø±Ø§Ø¦Ø· Google.',
+        'map_title' => 'Ø®Ø±ÙŠØ·Ø© ØªÙˆØ¶Ø­ Ù…ÙˆÙ‚Ø¹ Ù‡ÙŠØ¯Ø§ÙŠØ« Ø¯ÙŠÙƒØ§Ù†',
+        'location_heading' => 'Ù…ÙˆÙ‚Ø¹Ù†Ø§',
+        'out_of_five' => '%s Ù…Ù† 5',
     ],
 ];
 
@@ -135,8 +136,8 @@ $businessDivisionsFallback = [
     ],
     [
         'slug' => 'technology-solutions',
-        'title' => 'Technology Solutions',
-        'description' => 'Integrated ERP, cloud and infrastructure solutions that strengthen modern business operations.',
+        'title' => 'Professional Services',
+        'description' => 'Integrated services and business solutions that support efficient and sustainable operations.',
         'image' => '/assets/images/divisions/technology-solutions.webp',
     ],
     [
@@ -155,10 +156,10 @@ $businessDivisionsFallback = [
 
 $heroScenes = [
     [
-        'title' => ['en' => 'Industrial Delivery', 'ar' => '╪º┘ä╪¬┘å┘ü┘è╪░ ╪º┘ä╪╡┘å╪º╪╣┘è'],
+        'title' => ['en' => 'Industrial Delivery', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã¥â”˜Ã¼â”˜Ã¨â•ªâ–‘ â•ªÂºâ”˜Ã¤â•ªâ•¡â”˜Ã¥â•ªÂºâ•ªâ•£â”˜Ã¨'],
         'description' => [
             'en' => 'Integrated contracting, manufacturing and trading capabilities.',
-            'ar' => '┘é╪»╪▒╪º╪¬ ┘à╪¬┘â╪º┘à┘ä╪⌐ ┘ü┘è ╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬ ┘ê╪º┘ä╪¬╪╡┘å┘è╪╣ ┘ê╪º┘ä╪¬╪¼╪º╪▒╪⌐.',
+            'ar' => 'â”˜Ã©â•ªÂ»â•ªâ–’â•ªÂºâ•ªÂ¬ â”˜Ã â•ªÂ¬â”˜Ã¢â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã©â•ªÂºâ”˜Ãªâ”˜Ã¤â•ªÂºâ•ªÂ¬ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ•¡â”˜Ã¥â”˜Ã¨â•ªâ•£ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-01-contracting-main.webp',
@@ -166,32 +167,32 @@ $heroScenes = [
             'height' => 798,
             'alt' => [
                 'en' => 'Contracting team delivering a major industrial project',
-                'ar' => '┘ü╪▒┘è┘é ┘à┘é╪º┘ê┘ä╪º╪¬ ┘è┘å┘ü╪░ ┘à╪┤╪▒┘ê╪╣┘ï╪º ╪╡┘å╪º╪╣┘è┘ï╪º ┘â╪¿┘è╪▒┘ï╪º',
+                'ar' => 'â”˜Ã¼â•ªâ–’â”˜Ã¨â”˜Ã© â”˜Ã â”˜Ã©â•ªÂºâ”˜Ãªâ”˜Ã¤â•ªÂºâ•ªÂ¬ â”˜Ã¨â”˜Ã¥â”˜Ã¼â•ªâ–‘ â”˜Ã â•ªâ”¤â•ªâ–’â”˜Ãªâ•ªâ•£â”˜Ã¯â•ªÂº â•ªâ•¡â”˜Ã¥â•ªÂºâ•ªâ•£â”˜Ã¨â”˜Ã¯â•ªÂº â”˜Ã¢â•ªÂ¿â”˜Ã¨â•ªâ–’â”˜Ã¯â•ªÂº',
             ],
-            'label' => ['en' => 'Contracting', 'ar' => '╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬'],
+            'label' => ['en' => 'Contracting', 'ar' => 'â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã©â•ªÂºâ”˜Ãªâ”˜Ã¤â•ªÂºâ•ªÂ¬'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-01-manufacturing-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Modern manufacturing operations', 'ar' => '╪╣┘à┘ä┘è╪º╪¬ ╪¬╪╡┘å┘è╪╣ ╪¡╪»┘è╪½╪⌐'],
-                'label' => ['en' => 'Manufacturing', 'ar' => '╪º┘ä╪¬╪╡┘å┘è╪╣'],
+                'alt' => ['en' => 'Modern manufacturing operations', 'ar' => 'â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â•ªÂ¬â•ªâ•¡â”˜Ã¥â”˜Ã¨â•ªâ•£ â•ªÂ¡â•ªÂ»â”˜Ã¨â•ªÂ½â•ªâŒ'],
+                'label' => ['en' => 'Manufacturing', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ•¡â”˜Ã¥â”˜Ã¨â•ªâ•£'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-01-trading-support.webp',
                 'width' => 1200,
                 'height' => 750,
-                'alt' => ['en' => 'International trading and logistics operations', 'ar' => '╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪¬╪¼╪º╪▒╪⌐ ┘ê╪º┘ä╪«╪»┘à╪º╪¬ ╪º┘ä┘ä┘ê╪¼╪│╪¬┘è╪⌐ ╪º┘ä╪»┘ê┘ä┘è╪⌐'],
-                'label' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
+                'alt' => ['en' => 'International trading and logistics operations', 'ar' => 'â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ«â•ªÂ»â”˜Ã â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â”˜Ã¤â”˜Ãªâ•ªÂ¼â•ªâ”‚â•ªÂ¬â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ»â”˜Ãªâ”˜Ã¤â”˜Ã¨â•ªâŒ'],
+                'label' => ['en' => 'Trading', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Saudi Business Enablement', 'ar' => '╪¬┘à┘â┘è┘å ╪º┘ä╪ú╪╣┘à╪º┘ä ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐'],
+        'title' => ['en' => 'Saudi Business Enablement', 'ar' => 'â•ªÂ¬â”˜Ã â”˜Ã¢â”˜Ã¨â”˜Ã¥ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã â”˜Ã¤â”˜Ã¢â•ªâŒ'],
         'description' => [
             'en' => 'Practical support for establishing and operating businesses in Saudi Arabia.',
-            'ar' => '╪»╪╣┘à ╪╣┘à┘ä┘è ┘ä╪¬╪ú╪│┘è╪│ ╪º┘ä╪ú╪╣┘à╪º┘ä ┘ê╪¬╪┤╪║┘è┘ä┘ç╪º ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐.',
+            'ar' => 'â•ªÂ»â•ªâ•£â”˜Ã  â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨ â”˜Ã¤â•ªÂ¬â•ªÃºâ•ªâ”‚â”˜Ã¨â•ªâ”‚ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤ â”˜Ãªâ•ªÂ¬â•ªâ”¤â•ªâ•‘â”˜Ã¨â”˜Ã¤â”˜Ã§â•ªÂº â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã â”˜Ã¤â”˜Ã¢â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ•£â•ªâ–’â•ªÂ¿â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ”‚â•ªâ•£â”˜Ãªâ•ªÂ»â”˜Ã¨â•ªâŒ.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-02-business-setup-main.webp',
@@ -199,32 +200,32 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Business professionals planning a Saudi market launch',
-                'ar' => '┘à╪¬╪«╪╡╪╡┘ê┘å ┘è╪«╪╖╪╖┘ê┘å ┘ä╪Ñ╪╖┘ä╪º┘é ╪ú╪╣┘à╪º┘ä ┘ü┘è ╪º┘ä╪│┘ê┘é ╪º┘ä╪│╪╣┘ê╪»┘è',
+                'ar' => 'â”˜Ã â•ªÂ¬â•ªÂ«â•ªâ•¡â•ªâ•¡â”˜Ãªâ”˜Ã¥ â”˜Ã¨â•ªÂ«â•ªâ•–â•ªâ•–â”˜Ãªâ”˜Ã¥ â”˜Ã¤â•ªÃ‘â•ªâ•–â”˜Ã¤â•ªÂºâ”˜Ã© â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â•ªâ”‚â”˜Ãªâ”˜Ã© â•ªÂºâ”˜Ã¤â•ªâ”‚â•ªâ•£â”˜Ãªâ•ªÂ»â”˜Ã¨',
             ],
-            'label' => ['en' => 'Business Setup', 'ar' => '╪¬╪ú╪│┘è╪│ ╪º┘ä╪ú╪╣┘à╪º┘ä'],
+            'label' => ['en' => 'Business Setup', 'ar' => 'â•ªÂ¬â•ªÃºâ•ªâ”‚â”˜Ã¨â•ªâ”‚ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-02-government-relations-support.webp',
                 'width' => 1200,
                 'height' => 768,
-                'alt' => ['en' => 'Government relations support in Saudi Arabia', 'ar' => '╪»╪╣┘à ╪º┘ä╪╣┘ä╪º┘é╪º╪¬ ╪º┘ä╪¡┘â┘ê┘à┘è╪⌐ ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐'],
-                'label' => ['en' => 'Government Relations', 'ar' => '╪º┘ä╪╣┘ä╪º┘é╪º╪¬ ╪º┘ä╪¡┘â┘ê┘à┘è╪⌐'],
+                'alt' => ['en' => 'Government relations support in Saudi Arabia', 'ar' => 'â•ªÂ»â•ªâ•£â”˜Ã  â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã¤â•ªÂºâ”˜Ã©â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¡â”˜Ã¢â”˜Ãªâ”˜Ã â”˜Ã¨â•ªâŒ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã â”˜Ã¤â”˜Ã¢â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ•£â•ªâ–’â•ªÂ¿â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ”‚â•ªâ•£â”˜Ãªâ•ªÂ»â”˜Ã¨â•ªâŒ'],
+                'label' => ['en' => 'Government Relations', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã¤â•ªÂºâ”˜Ã©â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¡â”˜Ã¢â”˜Ãªâ”˜Ã â”˜Ã¨â•ªâŒ'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-02-visa-services-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Professional visa services coordination', 'ar' => '╪¬┘å╪│┘è┘é ┘à┘ç┘å┘è ┘ä╪«╪»┘à╪º╪¬ ╪º┘ä╪¬╪ú╪┤┘è╪▒╪º╪¬'],
-                'label' => ['en' => 'Visa Services', 'ar' => '╪«╪»┘à╪º╪¬ ╪º┘ä╪¬╪ú╪┤┘è╪▒╪º╪¬'],
+                'alt' => ['en' => 'Professional visa services coordination', 'ar' => 'â•ªÂ¬â”˜Ã¥â•ªâ”‚â”˜Ã¨â”˜Ã© â”˜Ã â”˜Ã§â”˜Ã¥â”˜Ã¨ â”˜Ã¤â•ªÂ«â•ªÂ»â”˜Ã â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÃºâ•ªâ”¤â”˜Ã¨â•ªâ–’â•ªÂºâ•ªÂ¬'],
+                'label' => ['en' => 'Visa Services', 'ar' => 'â•ªÂ«â•ªÂ»â”˜Ã â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÃºâ•ªâ”¤â”˜Ã¨â•ªâ–’â•ªÂºâ•ªÂ¬'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Technology & Commerce', 'ar' => '╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ê╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
+        'title' => ['en' => 'Professional Services & Commerce', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ'],
         'description' => [
             'en' => 'Modern technology, sourcing and supply solutions for growing organizations.',
-            'ar' => '╪¡┘ä┘ê┘ä ╪¡╪»┘è╪½╪⌐ ┘ü┘è ╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ê╪º┘ä╪¬┘ê╪▒┘è╪» ┘ê╪º┘ä╪Ñ┘à╪»╪º╪» ┘ä╪»╪╣┘à ┘å┘à┘ê ╪º┘ä┘à┘å╪┤╪ó╪¬.',
+            'ar' => 'â•ªÂ¡â”˜Ã¤â”˜Ãªâ”˜Ã¤ â•ªÂ¡â•ªÂ»â”˜Ã¨â•ªÂ½â•ªâŒ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ» â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â•ªÂ»â•ªÂºâ•ªÂ» â”˜Ã¤â•ªÂ»â•ªâ•£â”˜Ã  â”˜Ã¥â”˜Ã â”˜Ãª â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã¥â•ªâ”¤â•ªÃ³â•ªÂ¬.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-03-technology-main.webp',
@@ -232,32 +233,32 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Technology specialists supporting modern commerce',
-                'ar' => '┘à╪¬╪«╪╡╪╡┘ê┘å ┘ü┘è ╪º┘ä╪¬┘é┘å┘è╪⌐ ┘è╪»╪╣┘à┘ê┘å ╪º┘ä╪¬╪¼╪º╪▒╪⌐ ╪º┘ä╪¡╪»┘è╪½╪⌐',
+                'ar' => 'â”˜Ã â•ªÂ¬â•ªÂ«â•ªâ•¡â•ªâ•¡â”˜Ãªâ”˜Ã¥ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ã¨â•ªÂ»â•ªâ•£â”˜Ã â”˜Ãªâ”˜Ã¥ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ¡â•ªÂ»â”˜Ã¨â•ªÂ½â•ªâŒ',
             ],
-            'label' => ['en' => 'Technology Solutions', 'ar' => '╪º┘ä╪¡┘ä┘ê┘ä ╪º┘ä╪¬┘é┘å┘è╪⌐'],
+            'label' => ['en' => 'Professional Services', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¡â”˜Ã¤â”˜Ãªâ”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-03-trading-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Coordinated commercial trading activity', 'ar' => '┘å╪┤╪º╪╖ ╪¬╪¼╪º╪▒┘è ┘à┘å╪│┘é'],
-                'label' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
+                'alt' => ['en' => 'Coordinated commercial trading activity', 'ar' => 'â”˜Ã¥â•ªâ”¤â•ªÂºâ•ªâ•– â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â”˜Ã¨ â”˜Ã â”˜Ã¥â•ªâ”‚â”˜Ã©'],
+                'label' => ['en' => 'Trading', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-03-general-supplies-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Organized general supplies operation', 'ar' => '╪╣┘à┘ä┘è╪º╪¬ ┘à┘å╪╕┘à╪⌐ ┘ä┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪╣╪º┘à╪⌐'],
-                'label' => ['en' => 'General Supplies', 'ar' => '╪º┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪╣╪º┘à╪⌐'],
+                'alt' => ['en' => 'Organized general supplies operation', 'ar' => 'â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â”˜Ã â”˜Ã¥â•ªâ••â”˜Ã â•ªâŒ â”˜Ã¤â”˜Ã¤â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ»â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â•ªâŒ'],
+                'label' => ['en' => 'General Supplies', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ»â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â•ªâŒ'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Workforce & Operations', 'ar' => '╪º┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐ ┘ê╪º┘ä╪╣┘à┘ä┘è╪º╪¬'],
+        'title' => ['en' => 'Workforce & Operations', 'ar' => 'â•ªÂºâ”˜Ã¤â”˜Ã©â”˜Ãªâ”˜Ã« â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬'],
         'description' => [
             'en' => 'Reliable workforce and operational support for projects and organizations.',
-            'ar' => '╪»╪╣┘à ┘à┘ê╪½┘ê┘é ┘ä┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐ ┘ê╪º┘ä╪╣┘à┘ä┘è╪º╪¬ ┘ä┘ä┘à╪┤╪º╪▒┘è╪╣ ┘ê╪º┘ä┘à┘å╪┤╪ó╪¬.',
+            'ar' => 'â•ªÂ»â•ªâ•£â”˜Ã  â”˜Ã â”˜Ãªâ•ªÂ½â”˜Ãªâ”˜Ã© â”˜Ã¤â”˜Ã¤â”˜Ã©â”˜Ãªâ”˜Ã« â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â”˜Ã¤â”˜Ã¤â”˜Ã â•ªâ”¤â•ªÂºâ•ªâ–’â”˜Ã¨â•ªâ•£ â”˜Ãªâ•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã¥â•ªâ”¤â•ªÃ³â•ªÂ¬.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-04-manpower-main.webp',
@@ -265,32 +266,32 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Skilled workforce supporting industrial operations',
-                'ar' => '┘é┘ê┘ë ╪╣╪º┘à┘ä╪⌐ ┘à╪º┘ç╪▒╪⌐ ╪¬╪»╪╣┘à ╪º┘ä╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪╡┘å╪º╪╣┘è╪⌐',
+                'ar' => 'â”˜Ã©â”˜Ãªâ”˜Ã« â•ªâ•£â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ â”˜Ã â•ªÂºâ”˜Ã§â•ªâ–’â•ªâŒ â•ªÂ¬â•ªÂ»â•ªâ•£â”˜Ã  â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªâ•¡â”˜Ã¥â•ªÂºâ•ªâ•£â”˜Ã¨â•ªâŒ',
             ],
-            'label' => ['en' => 'Manpower Supply', 'ar' => '╪¬┘ê╪▒┘è╪» ╪º┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐'],
+            'label' => ['en' => 'Manpower Supply', 'ar' => 'â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ» â•ªÂºâ”˜Ã¤â”˜Ã©â”˜Ãªâ”˜Ã« â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-04-manpower-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Workforce professionals prepared for project delivery', 'ar' => '┘â┘ê╪º╪»╪▒ ┘à┘ç┘å┘è╪⌐ ┘à╪│╪¬╪╣╪»╪⌐ ┘ä╪¬┘å┘ü┘è╪░ ╪º┘ä┘à╪┤╪º╪▒┘è╪╣'],
-                'label' => ['en' => 'Workforce Solutions', 'ar' => '╪¡┘ä┘ê┘ä ╪º┘ä┘é┘ê┘ë ╪º┘ä╪╣╪º┘à┘ä╪⌐'],
+                'alt' => ['en' => 'Workforce professionals prepared for project delivery', 'ar' => 'â”˜Ã¢â”˜Ãªâ•ªÂºâ•ªÂ»â•ªâ–’ â”˜Ã â”˜Ã§â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ã â•ªâ”‚â•ªÂ¬â•ªâ•£â•ªÂ»â•ªâŒ â”˜Ã¤â•ªÂ¬â”˜Ã¥â”˜Ã¼â”˜Ã¨â•ªâ–‘ â•ªÂºâ”˜Ã¤â”˜Ã â•ªâ”¤â•ªÂºâ•ªâ–’â”˜Ã¨â•ªâ•£'],
+                'label' => ['en' => 'Workforce Solutions', 'ar' => 'â•ªÂ¡â”˜Ã¤â”˜Ãªâ”˜Ã¤ â•ªÂºâ”˜Ã¤â”˜Ã©â”˜Ãªâ”˜Ã« â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-04-supplies-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Operational supplies prepared for delivery', 'ar' => '╪¬┘ê╪▒┘è╪»╪º╪¬ ╪¬╪┤╪║┘è┘ä┘è╪⌐ ┘à╪¼┘ç╪▓╪⌐ ┘ä┘ä╪¬╪│┘ä┘è┘à'],
-                'label' => ['en' => 'Operational Supplies', 'ar' => '╪º┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪¬╪┤╪║┘è┘ä┘è╪⌐'],
+                'alt' => ['en' => 'Operational supplies prepared for delivery', 'ar' => 'â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ»â•ªÂºâ•ªÂ¬ â•ªÂ¬â•ªâ”¤â•ªâ•‘â”˜Ã¨â”˜Ã¤â”˜Ã¨â•ªâŒ â”˜Ã â•ªÂ¼â”˜Ã§â•ªâ–“â•ªâŒ â”˜Ã¤â”˜Ã¤â•ªÂ¬â•ªâ”‚â”˜Ã¤â”˜Ã¨â”˜Ã '],
+                'label' => ['en' => 'Operational Supplies', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ»â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ”¤â•ªâ•‘â”˜Ã¨â”˜Ã¤â”˜Ã¨â•ªâŒ'],
             ],
         ],
     ],
     [
-        'title' => ['en' => 'Supply Chain & Infrastructure', 'ar' => '╪│┘ä╪º╪│┘ä ╪º┘ä╪Ñ┘à╪»╪º╪» ┘ê╪º┘ä╪¿┘å┘è╪⌐ ╪º┘ä╪¬╪¡╪¬┘è╪⌐'],
+        'title' => ['en' => 'Supply Chain & Infrastructure', 'ar' => 'â•ªâ”‚â”˜Ã¤â•ªÂºâ•ªâ”‚â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â•ªÂ»â•ªÂºâ•ªÂ» â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¿â”˜Ã¥â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¡â•ªÂ¬â”˜Ã¨â•ªâŒ'],
         'description' => [
             'en' => 'Coordinated supply, trading and technology capabilities for business continuity.',
-            'ar' => '┘é╪»╪▒╪º╪¬ ┘à╪¬╪▒╪º╪¿╪╖╪⌐ ┘ü┘è ╪º┘ä╪Ñ┘à╪»╪º╪» ┘ê╪º┘ä╪¬╪¼╪º╪▒╪⌐ ┘ê╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ä╪»╪╣┘à ╪º╪│╪¬┘à╪▒╪º╪▒┘è╪⌐ ╪º┘ä╪ú╪╣┘à╪º┘ä.',
+            'ar' => 'â”˜Ã©â•ªÂ»â•ªâ–’â•ªÂºâ•ªÂ¬ â”˜Ã â•ªÂ¬â•ªâ–’â•ªÂºâ•ªÂ¿â•ªâ•–â•ªâŒ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â•ªÂ»â•ªÂºâ•ªÂ» â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ã¤â•ªÂ»â•ªâ•£â”˜Ã  â•ªÂºâ•ªâ”‚â•ªÂ¬â”˜Ã â•ªâ–’â•ªÂºâ•ªâ–’â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤.',
         ],
         'main' => [
             'image' => '/assets/images/hero-slides-webp/scene-05-supply-chain-main.webp',
@@ -298,24 +299,24 @@ $heroScenes = [
             'height' => 800,
             'alt' => [
                 'en' => 'Integrated logistics and supply chain operations',
-                'ar' => '╪╣┘à┘ä┘è╪º╪¬ ┘à╪¬┘â╪º┘à┘ä╪⌐ ┘ä┘ä╪«╪»┘à╪º╪¬ ╪º┘ä┘ä┘ê╪¼╪│╪¬┘è╪⌐ ┘ê╪│┘ä╪º╪│┘ä ╪º┘ä╪Ñ┘à╪»╪º╪»',
+                'ar' => 'â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â”˜Ã â•ªÂ¬â”˜Ã¢â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ â”˜Ã¤â”˜Ã¤â•ªÂ«â•ªÂ»â”˜Ã â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â”˜Ã¤â”˜Ãªâ•ªÂ¼â•ªâ”‚â•ªÂ¬â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªâ”‚â”˜Ã¤â•ªÂºâ•ªâ”‚â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â•ªÂ»â•ªÂºâ•ªÂ»',
             ],
-            'label' => ['en' => 'Supply Chain', 'ar' => '╪│┘ä╪º╪│┘ä ╪º┘ä╪Ñ┘à╪»╪º╪»'],
+            'label' => ['en' => 'Supply Chain', 'ar' => 'â•ªâ”‚â”˜Ã¤â•ªÂºâ•ªâ”‚â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â•ªÂ»â•ªÂºâ•ªÂ»'],
         ],
         'supporting' => [
             [
                 'image' => '/assets/images/hero-slides-webp/scene-05-trading-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Trading network supporting business continuity', 'ar' => '╪┤╪¿┘â╪⌐ ╪¬╪¼╪º╪▒┘è╪⌐ ╪¬╪»╪╣┘à ╪º╪│╪¬┘à╪▒╪º╪▒┘è╪⌐ ╪º┘ä╪ú╪╣┘à╪º┘ä'],
-                'label' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
+                'alt' => ['en' => 'Trading network supporting business continuity', 'ar' => 'â•ªâ”¤â•ªÂ¿â”˜Ã¢â•ªâŒ â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â”˜Ã¨â•ªâŒ â•ªÂ¬â•ªÂ»â•ªâ•£â”˜Ã  â•ªÂºâ•ªâ”‚â•ªÂ¬â”˜Ã â•ªâ–’â•ªÂºâ•ªâ–’â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤'],
+                'label' => ['en' => 'Trading', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ'],
             ],
             [
                 'image' => '/assets/images/hero-slides-webp/scene-05-technology-support.webp',
                 'width' => 1200,
                 'height' => 800,
-                'alt' => ['en' => 'Technology infrastructure supporting connected operations', 'ar' => '╪¿┘å┘è╪⌐ ╪¬┘é┘å┘è╪⌐ ╪¬╪»╪╣┘à ╪º┘ä╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä┘à╪¬╪▒╪º╪¿╪╖╪⌐'],
-                'label' => ['en' => 'Technology', 'ar' => '╪º┘ä╪¬┘é┘å┘è╪⌐'],
+                'alt' => ['en' => 'Technology infrastructure supporting connected operations', 'ar' => 'â•ªÂ¿â”˜Ã¥â”˜Ã¨â•ªâŒ â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â•ªÂ¬â•ªÂ»â•ªâ•£â”˜Ã  â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â”˜Ã â•ªÂ¬â•ªâ–’â•ªÂºâ•ªÂ¿â•ªâ•–â•ªâŒ'],
+                'label' => ['en' => 'Technology', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ'],
             ],
         ],
     ],
@@ -331,12 +332,12 @@ $heroCarouselLabels = [
         'resume' => 'Resume capability rotation',
     ],
     'ar' => [
-        'region' => '┘é╪»╪▒╪º╪¬ ╪┤╪▒┘â╪⌐ ┘ç╪»╪º┘è╪⌐ ╪º┘ä╪»┘â┘å',
-        'previous' => '╪º┘ä╪Ñ┘à┘â╪º┘å┘è╪⌐ ╪º┘ä╪│╪º╪¿┘é╪⌐',
-        'next' => '╪º┘ä╪Ñ┘à┘â╪º┘å┘è╪⌐ ╪º┘ä╪¬╪º┘ä┘è╪⌐',
-        'show' => '╪╣╪▒╪╢ ╪º┘ä╪Ñ┘à┘â╪º┘å┘è╪⌐',
-        'pause' => '╪Ñ┘è┘é╪º┘ü ╪º┘ä╪¬╪¿╪»┘è┘ä ╪º┘ä╪¬┘ä┘é╪º╪ª┘è',
-        'resume' => '╪º╪│╪¬╪ª┘å╪º┘ü ╪º┘ä╪¬╪¿╪»┘è┘ä ╪º┘ä╪¬┘ä┘é╪º╪ª┘è',
+        'region' => 'â”˜Ã©â•ªÂ»â•ªâ–’â•ªÂºâ•ªÂ¬ â•ªâ”¤â•ªâ–’â”˜Ã¢â•ªâŒ â”˜Ã§â•ªÂ»â•ªÂºâ”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ»â”˜Ã¢â”˜Ã¥',
+        'previous' => 'â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â”˜Ã¢â•ªÂºâ”˜Ã¥â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ”‚â•ªÂºâ•ªÂ¿â”˜Ã©â•ªâŒ',
+        'next' => 'â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â”˜Ã¢â•ªÂºâ”˜Ã¥â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂºâ”˜Ã¤â”˜Ã¨â•ªâŒ',
+        'show' => 'â•ªâ•£â•ªâ–’â•ªâ•¢ â•ªÂºâ”˜Ã¤â•ªÃ‘â”˜Ã â”˜Ã¢â•ªÂºâ”˜Ã¥â”˜Ã¨â•ªâŒ',
+        'pause' => 'â•ªÃ‘â”˜Ã¨â”˜Ã©â•ªÂºâ”˜Ã¼ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¿â•ªÂ»â”˜Ã¨â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã¤â”˜Ã©â•ªÂºâ•ªÂªâ”˜Ã¨',
+        'resume' => 'â•ªÂºâ•ªâ”‚â•ªÂ¬â•ªÂªâ”˜Ã¥â•ªÂºâ”˜Ã¼ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¿â•ªÂ»â”˜Ã¨â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã¤â”˜Ã©â•ªÂºâ•ªÂªâ”˜Ã¨',
     ],
 ];
 
@@ -351,7 +352,7 @@ $whyHidayathContent = [
             [
                 'key' => 'saudi-market',
                 'title' => 'Saudi Market Expertise',
-                'description' => 'Practical understanding of the KingdomΓÇÖs business environment, regulations and market requirements.',
+                'description' => "Practical understanding of the Kingdom's business environment, regulations and market requirements.",
             ],
             [
                 'key' => 'integrated-solutions',
@@ -381,41 +382,41 @@ $whyHidayathContent = [
         ],
     ],
     'ar' => [
-        'kicker' => '┘ä┘à╪º╪░╪º ┘ç╪»╪º┘è╪⌐ ╪º┘ä╪»┘â┘å',
-        'headline' => '╪┤╪▒┘è┘â ┘à┘ê╪½┘ê┘é ┘ä┘å┘à┘ê ╪º┘ä╪ú╪╣┘à╪º┘ä ╪º┘ä┘à╪¬┘â╪º┘à┘ä',
-        'introduction' => '╪¬╪¼┘à╪╣ ╪┤╪▒┘â╪⌐ ┘ç╪»╪º┘è╪⌐ ╪º┘ä╪»┘â┘å ╪¿┘è┘å ╪º┘ä┘à╪╣╪▒┘ü╪⌐ ╪¿╪º┘ä╪│┘ê┘é ┘ê╪º┘ä┘é╪»╪▒╪º╪¬ ╪º┘ä╪¬╪┤╪║┘è┘ä┘è╪⌐ ┘ê╪º┘ä╪¡┘ä┘ê┘ä ╪º┘ä┘à╪»╪╣┘ê┘à╪⌐ ╪¿╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ä┘à╪│╪º╪╣╪»╪⌐ ╪º┘ä┘à┘å╪┤╪ó╪¬ ╪╣┘ä┘ë ╪º┘ä╪¬╪ú╪│┘è╪│ ┘ê╪º┘ä╪¬╪┤╪║┘è┘ä ┘ê╪º┘ä┘å┘à┘ê ╪¿╪½┘é╪⌐ ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ ╪º┘ä╪│╪╣┘ê╪»┘è╪⌐.',
-        'visual_eyebrow' => '┘é╪»╪▒╪º╪¬ ┘à╪¬╪╣╪»╪»╪⌐ ╪º┘ä┘é╪╖╪º╪╣╪º╪¬',
-        'visual_label' => '┘é╪»╪▒╪º╪¬ ┘à╪¬┘â╪º┘à┘ä╪⌐. ╪┤╪▒┘è┘â ┘ê╪º╪¡╪» ┘à┘ê╪½┘ê┘é.',
+        'kicker' => 'â”˜Ã¤â”˜Ã â•ªÂºâ•ªâ–‘â•ªÂº â”˜Ã§â•ªÂ»â•ªÂºâ”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ»â”˜Ã¢â”˜Ã¥',
+        'headline' => 'â•ªâ”¤â•ªâ–’â”˜Ã¨â”˜Ã¢ â”˜Ã â”˜Ãªâ•ªÂ½â”˜Ãªâ”˜Ã© â”˜Ã¤â”˜Ã¥â”˜Ã â”˜Ãª â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤ â•ªÂºâ”˜Ã¤â”˜Ã â•ªÂ¬â”˜Ã¢â•ªÂºâ”˜Ã â”˜Ã¤',
+        'introduction' => 'â•ªÂ¬â•ªÂ¼â”˜Ã â•ªâ•£ â•ªâ”¤â•ªâ–’â”˜Ã¢â•ªâŒ â”˜Ã§â•ªÂ»â•ªÂºâ”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÂ»â”˜Ã¢â”˜Ã¥ â•ªÂ¿â”˜Ã¨â”˜Ã¥ â•ªÂºâ”˜Ã¤â”˜Ã â•ªâ•£â•ªâ–’â”˜Ã¼â•ªâŒ â•ªÂ¿â•ªÂºâ”˜Ã¤â•ªâ”‚â”˜Ãªâ”˜Ã© â”˜Ãªâ•ªÂºâ”˜Ã¤â”˜Ã©â•ªÂ»â•ªâ–’â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ”¤â•ªâ•‘â”˜Ã¨â”˜Ã¤â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¡â”˜Ã¤â”˜Ãªâ”˜Ã¤ â•ªÂºâ”˜Ã¤â”˜Ã â•ªÂ»â•ªâ•£â”˜Ãªâ”˜Ã â•ªâŒ â•ªÂ¿â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ã¤â”˜Ã â•ªâ”‚â•ªÂºâ•ªâ•£â•ªÂ»â•ªâŒ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã¥â•ªâ”¤â•ªÃ³â•ªÂ¬ â•ªâ•£â”˜Ã¤â”˜Ã« â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÃºâ•ªâ”‚â”˜Ã¨â•ªâ”‚ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ”¤â•ªâ•‘â”˜Ã¨â”˜Ã¤ â”˜Ãªâ•ªÂºâ”˜Ã¤â”˜Ã¥â”˜Ã â”˜Ãª â•ªÂ¿â•ªÂ½â”˜Ã©â•ªâŒ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã â”˜Ã¤â”˜Ã¢â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ•£â•ªâ–’â•ªÂ¿â”˜Ã¨â•ªâŒ â•ªÂºâ”˜Ã¤â•ªâ”‚â•ªâ•£â”˜Ãªâ•ªÂ»â”˜Ã¨â•ªâŒ.',
+        'visual_eyebrow' => 'â”˜Ã©â•ªÂ»â•ªâ–’â•ªÂºâ•ªÂ¬ â”˜Ã â•ªÂ¬â•ªâ•£â•ªÂ»â•ªÂ»â•ªâŒ â•ªÂºâ”˜Ã¤â”˜Ã©â•ªâ•–â•ªÂºâ•ªâ•£â•ªÂºâ•ªÂ¬',
+        'visual_label' => 'â”˜Ã©â•ªÂ»â•ªâ–’â•ªÂºâ•ªÂ¬ â”˜Ã â•ªÂ¬â”˜Ã¢â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ. â•ªâ”¤â•ªâ–’â”˜Ã¨â”˜Ã¢ â”˜Ãªâ•ªÂºâ•ªÂ¡â•ªÂ» â”˜Ã â”˜Ãªâ•ªÂ½â”˜Ãªâ”˜Ã©.',
         'strengths' => [
             [
                 'key' => 'saudi-market',
-                'title' => '╪«╪¿╪▒╪⌐ ╪¿╪º┘ä╪│┘ê┘é ╪º┘ä╪│╪╣┘ê╪»┘è',
-                'description' => '┘ü┘ç┘à ╪╣┘à┘ä┘è ┘ä╪¿┘è╪ª╪⌐ ╪º┘ä╪ú╪╣┘à╪º┘ä ┘ü┘è ╪º┘ä┘à┘à┘ä┘â╪⌐ ┘ê┘à╪¬╪╖┘ä╪¿╪º╪¬┘ç╪º ╪º┘ä╪¬┘å╪╕┘è┘à┘è╪⌐ ┘ê╪º╪¡╪¬┘è╪º╪¼╪º╪¬ ╪º┘ä╪│┘ê┘é.',
+                'title' => 'â•ªÂ«â•ªÂ¿â•ªâ–’â•ªâŒ â•ªÂ¿â•ªÂºâ”˜Ã¤â•ªâ”‚â”˜Ãªâ”˜Ã© â•ªÂºâ”˜Ã¤â•ªâ”‚â•ªâ•£â”˜Ãªâ•ªÂ»â”˜Ã¨',
+                'description' => 'â”˜Ã¼â”˜Ã§â”˜Ã  â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨ â”˜Ã¤â•ªÂ¿â”˜Ã¨â•ªÂªâ•ªâŒ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤ â”˜Ã¼â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã â”˜Ã¤â”˜Ã¢â•ªâŒ â”˜Ãªâ”˜Ã â•ªÂ¬â•ªâ•–â”˜Ã¤â•ªÂ¿â•ªÂºâ•ªÂ¬â”˜Ã§â•ªÂº â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã¥â•ªâ••â”˜Ã¨â”˜Ã â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ•ªÂ¡â•ªÂ¬â”˜Ã¨â•ªÂºâ•ªÂ¼â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªâ”‚â”˜Ãªâ”˜Ã©.',
             ],
             [
                 'key' => 'integrated-solutions',
-                'title' => '╪¡┘ä┘ê┘ä ╪ú╪╣┘à╪º┘ä ┘à╪¬┘â╪º┘à┘ä╪⌐',
-                'description' => '╪«╪»┘à╪º╪¬ ┘à╪¬╪▒╪º╪¿╪╖╪⌐ ╪¬╪┤┘à┘ä ╪º┘ä╪¬╪¼╪º╪▒╪⌐ ┘ê╪º┘ä╪¬╪╡┘å┘è╪╣ ┘ê╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬ ┘ê╪º┘ä╪¬┘é┘å┘è╪⌐ ┘ê╪»╪╣┘à ╪º┘ä╪ú╪╣┘à╪º┘ä.',
+                'title' => 'â•ªÂ¡â”˜Ã¤â”˜Ãªâ”˜Ã¤ â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤ â”˜Ã â•ªÂ¬â”˜Ã¢â•ªÂºâ”˜Ã â”˜Ã¤â•ªâŒ',
+                'description' => 'â•ªÂ«â•ªÂ»â”˜Ã â•ªÂºâ•ªÂ¬ â”˜Ã â•ªÂ¬â•ªâ–’â•ªÂºâ•ªÂ¿â•ªâ•–â•ªâŒ â•ªÂ¬â•ªâ”¤â”˜Ã â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ•¡â”˜Ã¥â”˜Ã¨â•ªâ•£ â”˜Ãªâ•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã©â•ªÂºâ”˜Ãªâ”˜Ã¤â•ªÂºâ•ªÂ¬ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂ»â•ªâ•£â”˜Ã  â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤.',
             ],
             [
                 'key' => 'quality-compliance',
-                'title' => '╪º┘ä╪¼┘ê╪»╪⌐ ┘ê╪º┘ä╪º┘à╪¬╪½╪º┘ä',
-                'description' => '╪¬┘å┘ü┘è╪░ ┘à╪│╪ñ┘ê┘ä ┘è╪▒╪º╪╣┘è ╪º┘ä┘à╪╣╪º┘è┘è╪▒ ╪º┘ä┘à┘ç┘å┘è╪⌐ ┘ê╪º┘ä┘à╪¬╪╖┘ä╪¿╪º╪¬ ╪º┘ä╪¬┘å╪╕┘è┘à┘è╪⌐ ┘ê╪º╪¡╪¬┘è╪º╪¼╪º╪¬ ╪º┘ä╪╣┘à┘ä╪º╪í.',
+                'title' => 'â•ªÂºâ”˜Ã¤â•ªÂ¼â”˜Ãªâ•ªÂ»â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂºâ”˜Ã â•ªÂ¬â•ªÂ½â•ªÂºâ”˜Ã¤',
+                'description' => 'â•ªÂ¬â”˜Ã¥â”˜Ã¼â”˜Ã¨â•ªâ–‘ â”˜Ã â•ªâ”‚â•ªÃ±â”˜Ãªâ”˜Ã¤ â”˜Ã¨â•ªâ–’â•ªÂºâ•ªâ•£â”˜Ã¨ â•ªÂºâ”˜Ã¤â”˜Ã â•ªâ•£â•ªÂºâ”˜Ã¨â”˜Ã¨â•ªâ–’ â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã§â”˜Ã¥â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â”˜Ã â•ªÂ¬â•ªâ•–â”˜Ã¤â•ªÂ¿â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã¥â•ªâ••â”˜Ã¨â”˜Ã â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ•ªÂ¡â•ªÂ¬â”˜Ã¨â•ªÂºâ•ªÂ¼â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤â•ªÂºâ•ªÃ­.',
             ],
             [
                 'key' => 'technology-delivery',
-                'title' => '╪¬┘å┘ü┘è╪░ ┘à╪»╪╣┘ê┘à ╪¿╪º┘ä╪¬┘é┘å┘è╪⌐',
-                'description' => '╪ú┘å╪╕┘à╪⌐ ╪¡╪»┘è╪½╪⌐ ┘ê╪ú╪»┘ê╪º╪¬ ╪▒┘é┘à┘è╪⌐ ┘ê╪º╪¿╪¬┘â╪º╪▒ ╪╣┘à┘ä┘è ┘è╪╣╪▓╪▓ ╪º┘ä┘â┘ü╪º╪í╪⌐ ┘ê╪º┘ä┘ê╪╢┘ê╪¡ ┘ê╪º┘ä╪¬╪¡┘â┘à.',
+                'title' => 'â•ªÂ¬â”˜Ã¥â”˜Ã¼â”˜Ã¨â•ªâ–‘ â”˜Ã â•ªÂ»â•ªâ•£â”˜Ãªâ”˜Ã  â•ªÂ¿â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ',
+                'description' => 'â•ªÃºâ”˜Ã¥â•ªâ••â”˜Ã â•ªâŒ â•ªÂ¡â•ªÂ»â”˜Ã¨â•ªÂ½â•ªâŒ â”˜Ãªâ•ªÃºâ•ªÂ»â”˜Ãªâ•ªÂºâ•ªÂ¬ â•ªâ–’â”˜Ã©â”˜Ã â”˜Ã¨â•ªâŒ â”˜Ãªâ•ªÂºâ•ªÂ¿â•ªÂ¬â”˜Ã¢â•ªÂºâ•ªâ–’ â•ªâ•£â”˜Ã â”˜Ã¤â”˜Ã¨ â”˜Ã¨â•ªâ•£â•ªâ–“â•ªâ–“ â•ªÂºâ”˜Ã¤â”˜Ã¢â”˜Ã¼â•ªÂºâ•ªÃ­â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â”˜Ãªâ•ªâ•¢â”˜Ãªâ•ªÂ¡ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¡â”˜Ã¢â”˜Ã .',
             ],
             [
                 'key' => 'reliable-execution',
-                'title' => '╪¬┘å┘ü┘è╪░ ┘à┘ê╪½┘ê┘é',
-                'description' => '╪¬╪«╪╖┘è╪╖ ┘à┘å╪╕┘à ┘ê╪¬┘å╪│┘è┘é ┘à╪│╪ñ┘ê┘ä ┘ê╪¬┘å┘ü┘è╪░ ┘à┘å╪╢╪¿╪╖ ┘ü┘è ┘à╪«╪¬┘ä┘ü ┘à╪▒╪º╪¡┘ä ╪º┘ä╪╣┘à┘ä.',
+                'title' => 'â•ªÂ¬â”˜Ã¥â”˜Ã¼â”˜Ã¨â•ªâ–‘ â”˜Ã â”˜Ãªâ•ªÂ½â”˜Ãªâ”˜Ã©',
+                'description' => 'â•ªÂ¬â•ªÂ«â•ªâ•–â”˜Ã¨â•ªâ•– â”˜Ã â”˜Ã¥â•ªâ••â”˜Ã  â”˜Ãªâ•ªÂ¬â”˜Ã¥â•ªâ”‚â”˜Ã¨â”˜Ã© â”˜Ã â•ªâ”‚â•ªÃ±â”˜Ãªâ”˜Ã¤ â”˜Ãªâ•ªÂ¬â”˜Ã¥â”˜Ã¼â”˜Ã¨â•ªâ–‘ â”˜Ã â”˜Ã¥â•ªâ•¢â•ªÂ¿â•ªâ•– â”˜Ã¼â”˜Ã¨ â”˜Ã â•ªÂ«â•ªÂ¬â”˜Ã¤â”˜Ã¼ â”˜Ã â•ªâ–’â•ªÂºâ•ªÂ¡â”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤.',
             ],
             [
                 'key' => 'partnership',
-                'title' => '╪┤╪▒╪º┘â╪⌐ ╪╖┘ê┘è┘ä╪⌐ ╪º┘ä╪ú┘à╪»',
-                'description' => '┘å┘ç╪¼ ┘è╪▒┘â╪▓ ╪╣┘ä┘ë ╪¿┘å╪º╪í ╪╣┘ä╪º┘é╪º╪¬ ┘à╪│╪¬╪»╪º┘à╪⌐ ┘é╪º╪ª┘à╪⌐ ╪╣┘ä┘ë ╪º┘ä╪½┘é╪⌐ ┘ê╪º┘ä╪º╪│╪¬╪¼╪º╪¿╪⌐ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.',
+                'title' => 'â•ªâ”¤â•ªâ–’â•ªÂºâ”˜Ã¢â•ªâŒ â•ªâ•–â”˜Ãªâ”˜Ã¨â”˜Ã¤â•ªâŒ â•ªÂºâ”˜Ã¤â•ªÃºâ”˜Ã â•ªÂ»',
+                'description' => 'â”˜Ã¥â”˜Ã§â•ªÂ¼ â”˜Ã¨â•ªâ–’â”˜Ã¢â•ªâ–“ â•ªâ•£â”˜Ã¤â”˜Ã« â•ªÂ¿â”˜Ã¥â•ªÂºâ•ªÃ­ â•ªâ•£â”˜Ã¤â•ªÂºâ”˜Ã©â•ªÂºâ•ªÂ¬ â”˜Ã â•ªâ”‚â•ªÂ¬â•ªÂ»â•ªÂºâ”˜Ã â•ªâŒ â”˜Ã©â•ªÂºâ•ªÂªâ”˜Ã â•ªâŒ â•ªâ•£â”˜Ã¤â”˜Ã« â•ªÂºâ”˜Ã¤â•ªÂ½â”˜Ã©â•ªâŒ â”˜Ãªâ•ªÂºâ”˜Ã¤â•ªÂºâ•ªâ”‚â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªÂ¿â•ªâŒ â”˜Ãªâ”˜Ã¥â•ªÂ¼â•ªÂºâ•ªÂ¡ â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã â”˜Ã¤â•ªÂºâ•ªÃ­.',
             ],
         ],
     ],
@@ -423,35 +424,35 @@ $whyHidayathContent = [
 
 $whyHidayathShowcase = [
     [
-        'labels' => ['en' => 'Trading', 'ar' => '╪º┘ä╪¬╪¼╪º╪▒╪⌐'],
+        'labels' => ['en' => 'Trading', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÂ¼â•ªÂºâ•ªâ–’â•ªâŒ'],
         'image' => '/assets/images/divisions/trading.webp',
     ],
     [
-        'labels' => ['en' => 'Manufacturing', 'ar' => '╪º┘ä╪¬╪╡┘å┘è╪╣'],
+        'labels' => ['en' => 'Manufacturing', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªâ•¡â”˜Ã¥â”˜Ã¨â•ªâ•£'],
         'image' => '/assets/images/divisions/manufacturing.webp',
     ],
     [
-        'labels' => ['en' => 'Contracting', 'ar' => '╪º┘ä┘à┘é╪º┘ê┘ä╪º╪¬'],
+        'labels' => ['en' => 'Contracting', 'ar' => 'â•ªÂºâ”˜Ã¤â”˜Ã â”˜Ã©â•ªÂºâ”˜Ãªâ”˜Ã¤â•ªÂºâ•ªÂ¬'],
         'image' => '/assets/images/divisions/contracting.webp',
     ],
     [
-        'labels' => ['en' => 'General Supplies', 'ar' => '╪º┘ä╪¬┘ê╪▒┘è╪»╪º╪¬ ╪º┘ä╪╣╪º┘à╪⌐'],
+        'labels' => ['en' => 'General Supplies', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ãªâ•ªâ–’â”˜Ã¨â•ªÂ»â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªâ•£â•ªÂºâ”˜Ã â•ªâŒ'],
         'image' => '/assets/images/divisions/general-supplies.webp',
     ],
     [
-        'labels' => ['en' => 'Business Setup', 'ar' => '╪¬╪ú╪│┘è╪│ ╪º┘ä╪ú╪╣┘à╪º┘ä'],
+        'labels' => ['en' => 'Business Setup', 'ar' => 'â•ªÂ¬â•ªÃºâ•ªâ”‚â”˜Ã¨â•ªâ”‚ â•ªÂºâ”˜Ã¤â•ªÃºâ•ªâ•£â”˜Ã â•ªÂºâ”˜Ã¤'],
         'image' => '/assets/images/divisions/business-setup.webp',
     ],
     [
-        'labels' => ['en' => 'Government Relations', 'ar' => '╪º┘ä╪╣┘ä╪º┘é╪º╪¬ ╪º┘ä╪¡┘â┘ê┘à┘è╪⌐'],
+        'labels' => ['en' => 'Government Relations', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªâ•£â”˜Ã¤â•ªÂºâ”˜Ã©â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¡â”˜Ã¢â”˜Ãªâ”˜Ã â”˜Ã¨â•ªâŒ'],
         'image' => '/assets/images/divisions/government-relations.webp',
     ],
     [
-        'labels' => ['en' => 'Visa Services', 'ar' => '╪«╪»┘à╪º╪¬ ╪º┘ä╪¬╪ú╪┤┘è╪▒╪º╪¬'],
+        'labels' => ['en' => 'Visa Services', 'ar' => 'â•ªÂ«â•ªÂ»â”˜Ã â•ªÂºâ•ªÂ¬ â•ªÂºâ”˜Ã¤â•ªÂ¬â•ªÃºâ•ªâ”¤â”˜Ã¨â•ªâ–’â•ªÂºâ•ªÂ¬'],
         'image' => '/assets/images/divisions/visa-services.webp',
     ],
     [
-        'labels' => ['en' => 'Technology Solutions', 'ar' => '╪º┘ä╪¡┘ä┘ê┘ä ╪º┘ä╪¬┘é┘å┘è╪⌐'],
+        'labels' => ['en' => 'Professional Services', 'ar' => 'â•ªÂºâ”˜Ã¤â•ªÂ¡â”˜Ã¤â”˜Ãªâ”˜Ã¤ â•ªÂºâ”˜Ã¤â•ªÂ¬â”˜Ã©â”˜Ã¥â”˜Ã¨â•ªâŒ'],
         'image' => '/assets/images/divisions/technology-solutions.webp',
     ],
 ];
@@ -597,6 +598,18 @@ try {
 }
 $locationReviewsText = $homepageLocationReviewsText[$languageCode]
     ?? $homepageLocationReviewsText['en'];
+
+$homepageCta = null;
+
+try {
+    $homepageCta = websiteLoadHomeCta(
+        websiteDatabase(),
+        $languageCode
+    );
+} catch (Throwable $exception) {
+    error_log('Homepage Call to Action section could not be loaded.');
+}
+
 $heroControls = $heroCarouselLabels[$languageCode]
     ?? $heroCarouselLabels['en'];
 ?>
@@ -612,7 +625,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                 <p class="hero-kicker">Hidayath Deccan Company</p>
 
                 <h1 id="hero-title">
-                    Building Saudi ArabiaΓÇÖs
+                    Building Saudi Arabia's
                     <span>Future with Excellence</span>
                 </h1>
 
@@ -624,12 +637,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                         <span>General Supplies</span>
                     </p>
 
-                    <p id="it-solutions">
-                        <span>IT Solutions</span>
-                        <span>ERP</span>
-                        <span>Cloud</span>
-                        <span>Infrastructure</span>
-                    </p>
+
                 </div>
 
                 <div class="hero-actions">
@@ -790,7 +798,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
             id="business-statistics"
             aria-label="<?= websiteEscape(
                 $languageCode === 'ar'
-                    ? 'إحصائيات الشركة'
+                    ? 'Ø¥Ø­ØµØ§Ø¦ÙŠØ§Øª Ø§Ù„Ø´Ø±ÙƒØ©'
                     : 'Company statistics'
             ) ?>"
         >
@@ -898,7 +906,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                     if ($divisionButtonLabel === '') {
                         $divisionButtonLabel =
                             $languageCode === 'ar'
-                                ? 'استكشف القسم'
+                                ? 'Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ù‚Ø³Ù…'
                                 : 'Explore Division';
                     }
 
@@ -1059,7 +1067,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                                 $sectorLabel = $sector['labels'][$languageCode]
                                                     ?? $sector['labels']['en'];
                                                 $sectorAlt = $languageCode === 'ar'
-                                                    ? '┘é╪╖╪º╪╣ ' . $sectorLabel
+                                                    ? 'â”˜Ã©â•ªâ•–â•ªÂºâ•ªâ•£ ' . $sectorLabel
                                                     : $sectorLabel . ' division';
                                                 ?>
                                                 <figure class="why-showcase-tile">
@@ -1174,7 +1182,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                     );
                                     $employeeName = $employeeName !== ''
                                         ? $employeeName
-                                        : ($languageCode === 'ar' ? 'عضو فريق هداية الدكن' : 'Hidayath Deccan Team Member');
+                                        : ($languageCode === 'ar' ? 'Ø¹Ø¶Ùˆ ÙØ±ÙŠÙ‚ Ù‡Ø¯Ø§ÙŠØ© Ø§Ù„Ø¯ÙƒÙ†' : 'Hidayath Deccan Team Member');
                                     $employeeDesignation = homepageTeamLocalValue(
                                         $employee,
                                         'designation_name',
@@ -1300,7 +1308,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                     <strong><?= websiteEscape(number_format($googleRating, 1)) ?></strong>
                                     <span class="homepage-location-reviews__stars" role="img" aria-label="<?= websiteEscape(sprintf($locationReviewsText['rating_label'], number_format($googleRating, 1))) ?>">
                                         <?php for ($star = 1; $star <= 5; $star++): ?>
-                                            <span class="<?= $googleRating >= ($star - 0.25) ? 'is-filled' : '' ?>" aria-hidden="true">★</span>
+                                            <span class="<?= $googleRating >= ($star - 0.25) ? 'is-filled' : '' ?>" aria-hidden="true">â˜…</span>
                                         <?php endfor; ?>
                                     </span>
                                     <?php if ($googleReviewCount !== null): ?>
@@ -1329,7 +1337,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                                 <?php endif; ?>
                                             </div>
                                             <?php if (is_numeric($review['rating'] ?? null)): ?>
-                                                <span class="homepage-location-reviews__review-score" aria-label="<?= websiteEscape(sprintf($locationReviewsText['out_of_five'], number_format((float)$review['rating'], 1))) ?>">★ <?= websiteEscape(number_format((float)$review['rating'], 1)) ?></span>
+                                                <span class="homepage-location-reviews__review-score" aria-label="<?= websiteEscape(sprintf($locationReviewsText['out_of_five'], number_format((float)$review['rating'], 1))) ?>">â˜… <?= websiteEscape(number_format((float)$review['rating'], 1)) ?></span>
                                             <?php endif; ?>
                                         </header>
                                         <?php if (trim((string)($review['text'] ?? '')) !== ''): ?>
@@ -1375,6 +1383,153 @@ $heroControls = $heroCarouselLabels[$languageCode]
                         </div>
                     </article>
                 </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php if (is_array($homepageCta)): ?>
+        <?php
+        $ctaPrimary = is_array($homepageCta['primary'] ?? null)
+            ? $homepageCta['primary']
+            : [];
+
+        $ctaSecondary = is_array($homepageCta['secondary'] ?? null)
+            ? $homepageCta['secondary']
+            : [];
+
+        $ctaPhone = is_array($homepageCta['phone'] ?? null)
+            ? $homepageCta['phone']
+            : [];
+
+        $ctaWhatsapp = is_array($homepageCta['whatsapp'] ?? null)
+            ? $homepageCta['whatsapp']
+            : [];
+
+        $ctaSocials = is_array($homepageCta['socials'] ?? null)
+            ? $homepageCta['socials']
+            : [];
+
+        $ctaLabels = $languageCode === 'ar'
+            ? [
+                'call' => 'اتصل بنا',
+                'whatsapp' => 'واتساب',
+                'social' => 'تابعونا',
+                'linkedin' => 'LinkedIn',
+                'x' => 'X',
+                'instagram' => 'Instagram',
+                'facebook' => 'Facebook',
+                'youtube' => 'YouTube',
+            ]
+            : [
+                'call' => 'Call Us',
+                'whatsapp' => 'WhatsApp',
+                'social' => 'Follow Us',
+                'linkedin' => 'LinkedIn',
+                'x' => 'X',
+                'instagram' => 'Instagram',
+                'facebook' => 'Facebook',
+                'youtube' => 'YouTube',
+            ];
+        ?>
+
+        <section class="homepage-cta" id="contact-cta" aria-labelledby="homepage-cta-title">
+            <div class="homepage-cta__pattern" aria-hidden="true"></div>
+
+            <div class="container homepage-cta__container">
+                <div class="homepage-cta__content">
+                    <?php if (($homepageCta['kicker'] ?? '') !== ''): ?>
+                        <span class="homepage-cta__kicker">
+                            <?= websiteEscape((string)$homepageCta['kicker']) ?>
+                        </span>
+                    <?php endif; ?>
+
+                    <h2 id="homepage-cta-title">
+                        <?= websiteEscape((string)($homepageCta['heading'] ?? '')) ?>
+                    </h2>
+
+                    <?php if (($homepageCta['body'] ?? '') !== ''): ?>
+                        <p class="homepage-cta__description">
+                            <?= websiteEscape((string)$homepageCta['body']) ?>
+                        </p>
+                    <?php endif; ?>
+
+                    <div class="homepage-cta__actions">
+                        <?php if (($ctaPrimary['label'] ?? '') !== '' && ($ctaPrimary['url'] ?? '') !== ''): ?>
+                            <a class="homepage-cta__button homepage-cta__button--primary"
+                               href="<?= websiteEscape((string)$ctaPrimary['url']) ?>">
+                                <span><?= websiteEscape((string)$ctaPrimary['label']) ?></span>
+                                <svg viewBox="0 0 20 20" aria-hidden="true">
+                                    <path d="M4 10h12M11 5l5 5-5 5"></path>
+                                </svg>
+                            </a>
+                        <?php endif; ?>
+
+                        <?php if (($ctaSecondary['label'] ?? '') !== '' && ($ctaSecondary['url'] ?? '') !== ''): ?>
+                            <a class="homepage-cta__button homepage-cta__button--secondary"
+                               href="<?= websiteEscape((string)$ctaSecondary['url']) ?>">
+                                <?= websiteEscape((string)$ctaSecondary['label']) ?>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+
+                <aside class="homepage-cta__connect" aria-label="<?= websiteEscape($ctaLabels['social']) ?>">
+                    <div class="homepage-cta__contact-grid">
+                        <?php if (($ctaPhone['href'] ?? '') !== ''): ?>
+                            <a class="homepage-cta__contact"
+                               href="<?= websiteEscape((string)$ctaPhone['href']) ?>">
+                                <span class="homepage-cta__contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7.2 3.5 4.7 5.1c-.7.5-.9 1.4-.5 2.2 2.8 5.6 6.1 8.9 11.7 11.7.8.4 1.7.2 2.2-.5l1.6-2.5c.4-.7.3-1.5-.3-2l-2.8-2.1c-.6-.4-1.3-.4-1.9 0l-1.3.9a14.7 14.7 0 0 1-2.2-1.8 14.7 14.7 0 0 1-1.8-2.2l.9-1.3c.4-.6.4-1.3 0-1.9L9.2 3.8c-.5-.6-1.3-.7-2-.3Z"></path>
+                                    </svg>
+                                </span>
+
+                                <span>
+                                    <small><?= websiteEscape($ctaLabels['call']) ?></small>
+                                    <strong dir="ltr"><?= websiteEscape((string)($ctaPhone['display'] ?? '')) ?></strong>
+                                </span>
+                            </a>
+                        <?php endif; ?>
+
+                        <?php if (($ctaWhatsapp['href'] ?? '') !== ''): ?>
+                            <a class="homepage-cta__contact"
+                               href="<?= websiteEscape((string)$ctaWhatsapp['href']) ?>"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <span class="homepage-cta__contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3a8.5 8.5 0 1 1 15.6-4.5Z"></path>
+                                        <path d="M8.5 7.9c.3-.3.6-.3.9-.1l1.1 1.7c.2.3.1.6-.1.8l-.7.7c.7 1.5 1.8 2.6 3.3 3.3l.7-.7c.2-.2.5-.3.8-.1l1.7 1.1c.3.2.3.6.1.9-.5.8-1.3 1.2-2.2 1.1-3.5-.5-6.2-3.2-6.7-6.7-.1-.8.3-1.6 1.1-2Z"></path>
+                                    </svg>
+                                </span>
+
+                                <span>
+                                    <small><?= websiteEscape($ctaLabels['whatsapp']) ?></small>
+                                    <strong dir="ltr"><?= websiteEscape((string)($ctaWhatsapp['display'] ?? '')) ?></strong>
+                                </span>
+                            </a>
+                        <?php endif; ?>
+                    </div>
+
+                    <?php if ($ctaSocials !== []): ?>
+                        <div class="homepage-cta__social">
+                            <span><?= websiteEscape($ctaLabels['social']) ?></span>
+
+                            <div class="homepage-cta__social-links">
+                                <?php foreach ($ctaSocials as $network => $url): ?>
+                                    <a
+                                        href="<?= websiteEscape((string)$url) ?>"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label="<?= websiteEscape((string)($ctaLabels[$network] ?? ucfirst((string)$network))) ?>"
+                                    >
+                                        <span><?= websiteEscape((string)($ctaLabels[$network] ?? ucfirst((string)$network))) ?></span>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                </aside>
             </div>
         </section>
     <?php endif; ?>

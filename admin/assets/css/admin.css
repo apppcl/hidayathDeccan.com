@@ -3223,7 +3223,7 @@ button {
 }
 
 /* ==========================================================
-   M10.1B — Home CMS
+   M10.1B â€” Home CMS
    ========================================================== */
 
 .home-cms-header {
@@ -3454,7 +3454,7 @@ button {
 }
 
 /* ==========================================================
-   M10.1C — Premium Home CMS Dashboard
+   M10.1C â€” Premium Home CMS Dashboard
    ========================================================== */
 
 .home-cms-dashboard {
@@ -4034,7 +4034,7 @@ button {
 }
 
 /* ==========================================================
-   M10.1C.1 — Final Home CMS Dashboard Polish
+   M10.1C.1 â€” Final Home CMS Dashboard Polish
    ========================================================== */
 
 .home-cms-dashboard {
@@ -4397,7 +4397,7 @@ button {
 }
 
 /* ==========================================================
-   M10.2A2 — Hero Admin Manager
+   M10.2A2 â€” Hero Admin Manager
    ========================================================== */
 
 .hero-admin {
@@ -4966,7 +4966,7 @@ button {
 }
 
 /* ==========================================================
-   M10.2A3 — Hero Content Editor
+   M10.2A3 â€” Hero Content Editor
    ========================================================== */
 
 .hero-editor-panel {
@@ -5178,7 +5178,7 @@ button {
 }
 
 /* ==========================================================
-   M10.2A3.4 — Hero Scene Editor
+   M10.2A3.4 â€” Hero Scene Editor
    ========================================================== */
 
 .hero-scene-editor {
@@ -5448,7 +5448,7 @@ button {
 }
 
 /* ==========================================================
-   M10.2B3 — Statistics Manager
+   M10.2B3 â€” Statistics Manager
    ========================================================== */
 
 .statistics-admin {
@@ -7066,5 +7066,322 @@ html[dir="rtl"] .team-admin-form-footer {
     .location-reviews-admin__language-grid,
     .location-reviews-admin__field-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   M10.2F — Home CTA CMS
+   ========================================================= */
+
+.cta-admin {
+    display: grid;
+    gap: 22px;
+}
+
+.cta-admin__hero {
+    align-items: flex-end;
+}
+
+.cta-admin__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cta-admin__summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cta-admin__summary article {
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid #e2e7ee;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.cta-admin__summary span {
+    display: block;
+    margin-bottom: 7px;
+    color: #6b7280;
+    font-size: .76rem;
+    font-weight: 750;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.cta-admin__summary strong {
+    display: block;
+    color: #1e2557;
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+.cta-admin__panel {
+    overflow: hidden;
+    border: 1px solid #e2e7ee;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.cta-admin__panel-header,
+.cta-admin__section-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.cta-admin__panel-header {
+    padding: 24px;
+    border-bottom: 1px solid #e8ebf0;
+}
+
+.cta-admin__panel-header > div,
+.cta-admin__section-heading {
+    min-width: 0;
+}
+
+.cta-admin__panel-header span,
+.cta-admin__section-heading > span {
+    display: block;
+    margin-bottom: 6px;
+    color: #2f8f46;
+    font-size: .72rem;
+    font-weight: 850;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.cta-admin__panel-header h3,
+.cta-admin__section-heading h3 {
+    margin: 0;
+    color: #1e2557;
+}
+
+.cta-admin__panel-header p,
+.cta-admin__section-heading p {
+    max-width: 760px;
+    margin: 7px 0 0;
+    color: #6b7280;
+    line-height: 1.65;
+}
+
+.cta-admin__readonly {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    color: #7c5a08;
+    border: 1px solid #f0d88b;
+    border-radius: 999px;
+    background: #fff8dc;
+    font-size: .75rem;
+}
+
+.cta-admin__language-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+}
+
+.cta-admin__language {
+    min-width: 0;
+    padding: 24px;
+}
+
+.cta-admin__language + .cta-admin__language {
+    border-inline-start: 1px solid #e8ebf0;
+}
+
+.cta-admin__language-header {
+    margin-bottom: 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cta-admin__language-header > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.cta-admin__language-header strong {
+    color: #1e2557;
+    font-size: 1rem;
+}
+
+.cta-admin__language-header span {
+    padding: 4px 8px;
+    color: #2f8f46;
+    border-radius: 999px;
+    background: rgba(47, 143, 70, .09);
+    font-size: .68rem;
+    font-weight: 850;
+}
+
+.cta-admin__field {
+    min-width: 0;
+    margin-bottom: 17px;
+}
+
+.cta-admin__field:last-child {
+    margin-bottom: 0;
+}
+
+.cta-admin__field > label,
+.cta-admin__field-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: .82rem;
+    font-weight: 750;
+}
+
+.cta-admin__field input,
+.cta-admin__field textarea,
+.cta-admin__field select {
+    width: 100%;
+}
+
+.cta-admin__field textarea {
+    min-height: 118px;
+    resize: vertical;
+}
+
+.cta-admin__field small {
+    display: block;
+    margin-top: 6px;
+    color: #7b8494;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+.cta-admin__field [aria-invalid="true"] {
+    border-color: #c63b3b;
+}
+
+.cta-admin__error {
+    margin: 6px 0 0;
+    color: #b42318;
+    font-size: .76rem;
+    font-weight: 650;
+}
+
+.cta-admin__configuration {
+    padding: 24px;
+    border-top: 1px solid #e8ebf0;
+}
+
+.cta-admin__section-heading {
+    display: block;
+    margin-bottom: 20px;
+}
+
+.cta-admin__field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cta-admin__field-grid .cta-admin__field {
+    margin-bottom: 0;
+}
+
+.cta-admin__switch {
+    min-height: 42px;
+}
+
+.cta-admin__note {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    color: #765d17;
+    border: 1px solid #f0dfaa;
+    border-radius: 10px;
+    background: #fffaf0;
+    font-size: .8rem;
+    line-height: 1.55;
+}
+
+.cta-admin__form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 20px 24px;
+    border-top: 1px solid #dce9df;
+    background: rgba(47, 143, 70, .055);
+}
+
+.cta-admin__form-footer > div {
+    min-width: 0;
+}
+
+.cta-admin__form-footer strong,
+.cta-admin__form-footer span {
+    display: block;
+}
+
+.cta-admin__form-footer strong {
+    color: #1e2557;
+}
+
+.cta-admin__form-footer span {
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: .8rem;
+}
+
+html[dir="rtl"] .cta-admin__panel-header span,
+html[dir="rtl"] .cta-admin__section-heading > span,
+html[dir="rtl"] .cta-admin__summary span {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+@media (max-width: 1050px) {
+    .cta-admin__summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cta-admin__language-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-admin__language + .cta-admin__language {
+        border-inline-start: 0;
+        border-top: 1px solid #e8ebf0;
+    }
+}
+
+@media (max-width: 720px) {
+    .cta-admin__summary,
+    .cta-admin__field-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta-admin__hero,
+    .cta-admin__panel-header,
+    .cta-admin__form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cta-admin__actions {
+        width: 100%;
+    }
+
+    .cta-admin__actions .admin-button,
+    .cta-admin__form-footer .admin-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cta-admin__language,
+    .cta-admin__configuration,
+    .cta-admin__panel-header,
+    .cta-admin__form-footer {
+        padding: 18px;
     }
 }

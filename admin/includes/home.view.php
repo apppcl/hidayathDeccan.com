@@ -566,6 +566,11 @@ function adminHomeRenderView(
                                     'icon' => 'website',
                                     'label' => $text['location_reviews'],
                                 ],
+                                'cta' => [
+                                    'url' => '/admin/home/call-to-action/',
+                                    'icon' => 'external',
+                                    'label' => $text['cta'],
+                                ],
                                 default => null,
                             };
                             ?>

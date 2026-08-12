@@ -127,8 +127,7 @@ function adminRenderSidebar(
     <aside class="admin-sidebar" id="admin-sidebar" aria-label="<?= adminEscape($text['primary_navigation']) ?>">
         <div class="sidebar-brand">
             <a class="sidebar-brand__link" href="<?= adminEscape(adminShellLanguageUrl($language, '/admin/dashboard/')) ?>">
-                <img src="/assets/images/branding/hdc-logo.png" width="158" height="52" alt="<?= adminEscape($text['brand_alt']) ?>">
-                <span class="sidebar-brand__text"><?= adminEscape($text['portal_label']) ?></span>
+                <img src="/assets/images/branding/hdc-logo.png" alt="<?= adminEscape($text['brand_alt']) ?>">
             </a>
             <a class="sidebar-mobile-close" href="#admin-main" data-sidebar-close aria-label="<?= adminEscape($text['close_navigation']) ?>">
                 <?= adminIcon('close') ?>

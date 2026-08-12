@@ -32,17 +32,17 @@ $footerWhatsAppUrl = 'https://wa.me/966583440399';
     <div class="container footer-grid">
         <div>
             <a class="brand footer-brand" href="/">
-                <span class="brand-mark" aria-hidden="true">HD</span>
+                <img class="footer-brand-logo" src="/assets/images/branding/hdc-logo.png" alt="Hidayath Deccan Company">
 
                 <span class="brand-copy">
-                    <strong>Hidayath Deccan</strong>
-                    <small>Complete IT Solutions</small>
+                    <strong>Hidayath Deccan Company</strong>
+                    <small>Trading | Manufacturing | Services</small>
                 </span>
             </a>
 
             <p class="footer-summary">
-                Technology solutions designed to simplify operations,
-                connect teams and support sustainable business growth.
+                Integrated trading, manufacturing and professional services
+                supporting businesses across Saudi Arabia.
             </p>
         </div>
 
@@ -50,10 +50,10 @@ $footerWhatsAppUrl = 'https://wa.me/966583440399';
             <h2>Solutions</h2>
 
             <ul>
-                <li><a href="#solutions">ERP Implementation</a></li>
-                <li><a href="#solutions">Business Applications</a></li>
-                <li><a href="#solutions">Cloud and Infrastructure</a></li>
-                <li><a href="#solutions">Managed IT Services</a></li>
+                <li><a href="#businesses">Trading</a></li>
+                <li><a href="#businesses">Manufacturing</a></li>
+                <li><a href="#businesses">Contracting</a></li>
+                <li><a href="#businesses">General Supplies</a></li>
             </ul>
         </div>
 

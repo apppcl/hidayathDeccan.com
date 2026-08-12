@@ -1,0 +1,131 @@
+﻿<?php
+
+declare(strict_types=1);
+
+$site = require __DIR__ . '/../config/site.php';
+
+$pageTitle = $pageTitle ?? 'Complete IT Solutions';
+$pageDescription = $pageDescription
+    ?? 'Professional ERP, software, cloud, infrastructure, hardware and managed IT solutions for modern businesses.';
+$currentPage = $currentPage ?? 'home';
+
+$fullTitle = $pageTitle === $site['name']
+    ? $site['name']
+    : $pageTitle . ' | ' . $site['name'];
+$quoteHref = 'mailto:' . $site['email'] . '?subject=Request%20a%20Quote';
+?>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><?= htmlspecialchars($fullTitle, ENT_QUOTES, 'UTF-8') ?></title>
+
+    <meta
+        name="description"
+        content="<?= htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8') ?>"
+    >
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1E2557">
+
+    <link rel="canonical" href="<?= htmlspecialchars($site['url'], ENT_QUOTES, 'UTF-8') ?>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= htmlspecialchars($fullTitle, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($site['url'], ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:site_name" content="<?= htmlspecialchars($site['name'], ENT_QUOTES, 'UTF-8') ?>">
+
+    <link rel="stylesheet" href="/assets/css/app.css?v=2.0.1">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Hidayath Deccan",
+        "url": "https://hidayathdeccan.com",
+        "email": "info@hidayathdeccan.com",
+        "areaServed": "Saudi Arabia",
+        "description": "ERP, software, cloud, hardware, infrastructure and managed IT solutions."
+    }
+    </script>
+</head>
+
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header" id="site-header">
+    <div class="header-container header-inner">
+                <a class="brand" href="/" aria-label="Hidayath Deccan Company home">
+            <img
+                class="brand-logo-image"
+                src="/assets/images/branding/hdc-logo.png"
+                alt="Hidayath Deccan Company"
+                width="340"
+                height="160"
+                decoding="async"
+            >
+        </a>
+
+        <button
+            class="navigation-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            aria-label="Open navigation"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+
+        <nav
+            class="primary-navigation"
+            id="primary-navigation"
+            aria-label="Primary navigation"
+        >
+            <div class="navigation-links">
+                <a href="#home" <?= $currentPage === 'home' ? 'aria-current="page"' : '' ?>>Home</a>
+                <a href="#about">About</a>
+                <a class="has-indicator" href="#businesses">
+                    Businesses
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+                </a>
+                <a class="has-indicator" href="#it-solutions">
+                    IT Solutions
+                    <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+                </a>
+                <a href="#projects">Projects</a>
+                <a href="#careers">Careers</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="header-actions">
+                <a class="header-icon-link" href="tel:+966114032946" aria-label="Call Hidayath Deccan at +966 11 403 2946">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7.2 3.5 4.8 5.9c-.7.7-.8 1.8-.3 2.7 2.5 4.7 6.3 8.5 11 11 .9.5 2 .4 2.7-.3l2.3-2.3-4.1-3.1-2 2a15 15 0 0 1-6.3-6.3l2-2-2.9-4.1Z"/>
+                    </svg>
+                </a>
+
+                <a class="header-icon-link" href="https://wa.me/966583440399" target="_blank" rel="noopener noreferrer" aria-label="Message Hidayath Deccan on WhatsApp">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3 20.6l1.3-4.7a8.5 8.5 0 1 1 16.2-4.1Z"/>
+                        <path d="M8.3 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.8 2c.1.3 0 .5-.2.7l-.7.8c.8 1.7 2.1 3 3.8 3.8l.8-.9c.2-.2.5-.3.7-.2l2 .9c.3.1.4.3.4.5 0 .6-.3 1.4-.8 1.8-.5.5-1.4.8-2.3.6-1.5-.3-3.6-1.2-5.6-3.1-2.2-2.1-3.2-4.5-3.4-6-.1-.4.1-.7.3-.9.2-.2.5-.3.7-.3"/>
+                    </svg>
+                </a>
+
+                <a class="button button-quote header-quote" href="<?= htmlspecialchars($quoteHref, ENT_QUOTES, 'UTF-8') ?>">
+                    Request Quote
+                </a>
+
+                <span class="language-control" aria-label="Language selection">
+                    <a href="/?lang=en" hreflang="en" aria-label="View English version" aria-current="true">EN</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="/?lang=ar" hreflang="ar" lang="ar" dir="rtl" aria-label="Ø¹Ø±Ø¶ Ø§Ù„Ù†Ø³Ø®Ø© Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©">Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©</a>
+                </span>
+            </div>
+        </nav>
+    </div>
+</header>

@@ -1805,6 +1805,7 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     direction: ltr;
     will-change: transform;
     transform: translate3d(0, 0, 0);
+    animation: none !important;
 }
 
 .homepage-team-section:hover .homepage-team-track,
@@ -2002,14 +2003,13 @@ html[dir="rtl"] .homepage-team-card {
     direction: rtl;
 }
 
-html[dir="rtl"] .homepage-team-nav-button--prev {
-    right: 12px;
-    left: auto;
+html[dir="rtl"] .homepage-team-marquee__nav {
+    direction: ltr;
+    flex-direction: row-reverse;
 }
 
-html[dir="rtl"] .homepage-team-nav-button--next {
-    right: auto;
-    left: 12px;
+html[dir="rtl"] .homepage-team-nav-button svg {
+    transform: scaleX(-1);
 }
 
 html[dir="rtl"] .homepage-team-profile-link svg {
@@ -3200,5 +3200,295 @@ html[dir="rtl"] .language-control {
     .site-header .brand-logo-image {
         width: 190px;
         max-width: calc(100vw - 84px);
+    }
+}
+
+/* =========================================================
+   M10.2F — Homepage Call to Action
+   ========================================================= */
+
+.homepage-cta {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(64px, 7vw, 104px) 0;
+    color: #fff;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(47, 143, 70, 0.26), transparent 28%),
+        linear-gradient(135deg, #151b48 0%, #1e2557 58%, #18214d 100%);
+}
+
+.homepage-cta__pattern {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.13;
+    background-image:
+        linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(90deg, transparent, #000 38%, #000);
+}
+
+.homepage-cta__container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: center;
+}
+
+.homepage-cta__content {
+    max-width: 790px;
+}
+
+.homepage-cta__kicker {
+    display: inline-flex;
+    margin-bottom: 18px;
+    color: #8ed29d;
+    font-size: .78rem;
+    font-weight: 850;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.homepage-cta h2 {
+    max-width: 760px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.25rem, 4.5vw, 4.6rem);
+    line-height: .99;
+    letter-spacing: -.045em;
+}
+
+.homepage-cta__description {
+    max-width: 700px;
+    margin: 24px 0 0;
+    color: rgba(255,255,255,.76);
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.75;
+}
+
+.homepage-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.homepage-cta__button {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 800;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.homepage-cta__button:hover {
+    transform: translateY(-2px);
+}
+
+.homepage-cta__button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.homepage-cta__button--primary {
+    color: #fff;
+    background: #2f8f46;
+}
+
+.homepage-cta__button--primary:hover {
+    background: #277d3c;
+}
+
+.homepage-cta__button--secondary {
+    color: #fff;
+    border-color: rgba(255,255,255,.32);
+    background: rgba(255,255,255,.06);
+}
+
+.homepage-cta__button--secondary:hover {
+    border-color: rgba(255,255,255,.55);
+    background: rgba(255,255,255,.11);
+}
+
+.homepage-cta__connect {
+    padding: 26px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 18px;
+    background: rgba(255,255,255,.07);
+    box-shadow: 0 24px 60px rgba(5,10,35,.25);
+    backdrop-filter: blur(12px);
+}
+
+.homepage-cta__contact-grid {
+    display: grid;
+    gap: 10px;
+}
+
+.homepage-cta__contact {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 74px;
+    padding: 13px 15px;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    background: rgba(255,255,255,.045);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.homepage-cta__contact:hover {
+    transform: translateY(-2px);
+    border-color: rgba(142,210,157,.4);
+    background: rgba(255,255,255,.09);
+}
+
+.homepage-cta__contact-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    color: #8ed29d;
+    border-radius: 10px;
+    background: rgba(47,143,70,.18);
+}
+
+.homepage-cta__contact-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.homepage-cta__contact small,
+.homepage-cta__contact strong {
+    display: block;
+}
+
+.homepage-cta__contact small {
+    margin-bottom: 3px;
+    color: rgba(255,255,255,.6);
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.homepage-cta__contact strong {
+    font-size: .96rem;
+    font-weight: 800;
+}
+
+.homepage-cta__social {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.homepage-cta__social > span {
+    display: block;
+    margin-bottom: 11px;
+    color: rgba(255,255,255,.58);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+}
+
+.homepage-cta__social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.homepage-cta__social-links a {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    padding: 0 12px;
+    color: rgba(255,255,255,.88);
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 999px;
+    background: rgba(255,255,255,.05);
+    font-size: .75rem;
+    font-weight: 750;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.homepage-cta__social-links a:hover {
+    color: #fff;
+    border-color: rgba(142,210,157,.42);
+    background: rgba(47,143,70,.2);
+}
+
+html[dir="rtl"] .homepage-cta__button svg {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .homepage-cta__kicker {
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+@media (max-width: 900px) {
+    .homepage-cta__container {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .homepage-cta__connect {
+        max-width: 620px;
+    }
+}
+
+@media (max-width: 600px) {
+    .homepage-cta {
+        padding: 58px 0;
+    }
+
+    .homepage-cta h2 {
+        font-size: clamp(2.1rem, 11vw, 3.2rem);
+    }
+
+    .homepage-cta__actions {
+        display: grid;
+    }
+
+    .homepage-cta__button {
+        width: 100%;
+    }
+
+    .homepage-cta__connect {
+        padding: 18px;
+        border-radius: 14px;
+    }
+}
+/* Hidayath Deccan standard footer logo */
+.footer-brand-logo {
+    display: block;
+    width: clamp(130px, 11vw, 165px);
+    height: auto;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .footer-brand-logo {
+        width: 128px;
     }
 }
