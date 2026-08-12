@@ -555,6 +555,11 @@ function adminHomeRenderView(
                                     'icon' => 'shield',
                                     'label' => $text['why_hidayath'],
                                 ],
+                                'team' => [
+                                    'url' => '/admin/home/team/',
+                                    'icon' => 'employees',
+                                    'label' => $text['team'],
+                                ],
                                 default => null,
                             };
                             ?>

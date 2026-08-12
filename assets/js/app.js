@@ -313,237 +313,405 @@ document.addEventListener("DOMContentLoaded", () => {
         scheduleSecondScenePreload();
     };
 
-    const initializeTeamDrag = () => {
+    const initializeTeamMarquee = () => {
         const marquee = document.querySelector(".homepage-team-marquee");
         const track = marquee?.querySelector(".homepage-team-track");
-        const primarySequence = track?.querySelector(".homepage-team-sequence:not([aria-hidden='true'])");
-        const fineDesktopPointer = window.matchMedia(
-            "(min-width: 769px) and (hover: hover) and (pointer: fine)"
-        );
+        const previousButton = marquee?.querySelector("[data-team-previous]");
+        const nextButton = marquee?.querySelector("[data-team-next]");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const dragThreshold = 6;
-        const resumeDelay = 240;
-        let activePointerId = null;
-        let pointerStartX = 0;
-        let dragOriginX = 0;
-        let dragStartTranslate = 0;
-        let dragTranslate = 0;
-        let dragStartScrollLeft = 0;
-        let sequenceWidth = 0;
-        let animationDuration = 52;
-        let animationDirection = "normal";
+        const compactLayout = window.matchMedia("(max-width: 768px)");
+        const dragThreshold = 8;
+        const speedMap = {
+            1: 18,
+            2: 24,
+            3: 33,
+            4: 46,
+            5: 62,
+        };
+        let animationFrame = null;
+        let lastTimestamp = 0;
+        let autoOffset = 0;
+        let middleOffset = 0;
         let didDrag = false;
-        let manualScrollMode = false;
-        let suppressNextClick = false;
+        let dragPointerId = null;
+        let dragOriginX = 0;
+        let dragStartOffset = 0;
+        let hoverPaused = false;
+        let focusPaused = false;
+        let manualPaused = false;
+        let staticLayoutActive = reducedMotion.matches || compactLayout.matches;
         let resumeTimer = null;
+        let dragResetTimer = null;
 
-        if (!marquee || !track || !primarySequence) {
+        if (!marquee || !track) {
             return;
         }
 
-        const currentTranslateX = () => {
-            const transform = window.getComputedStyle(track).transform;
-
-            if (!transform || transform === "none") {
+        const getSequenceWidth = () => {
+            const primarySequence = track.querySelector(".homepage-team-sequence:not([aria-hidden='true'])");
+            if (!primarySequence) {
                 return 0;
             }
 
-            try {
-                return new DOMMatrixReadOnly(transform).m41;
-            } catch (error) {
-                return 0;
-            }
+            return Math.max(primarySequence.getBoundingClientRect().width, 0);
         };
 
-        const normalizeTranslate = (value) => {
+        const getStepWidth = () => {
+            const firstCard = track.querySelector(".homepage-team-card");
+            const gap = window.getComputedStyle(marquee).getPropertyValue("--homepage-team-gap") || "0px";
+            const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : getSequenceWidth();
+            const numericGap = Number.parseFloat(gap) || 0;
+
+            return Math.max(cardWidth + numericGap, 1);
+        };
+
+        const normalizeTeamOffset = (offset, sequenceWidth) => {
             if (sequenceWidth <= 0) {
-                return value;
+                return 0;
             }
 
-            return ((value % sequenceWidth) + sequenceWidth) % sequenceWidth
-                - sequenceWidth;
+            while (offset >= middleOffset + sequenceWidth) {
+                offset -= sequenceWidth;
+            }
+
+            while (offset <= middleOffset - sequenceWidth) {
+                offset += sequenceWidth;
+            }
+
+            return offset;
         };
 
-        const restoreAnimationFromTranslate = () => {
-            marquee.classList.remove("is-drag-settling");
-
-            if (manualScrollMode || sequenceWidth <= 0) {
-                track.style.removeProperty("animation");
-                track.style.removeProperty("animation-delay");
-                track.style.removeProperty("transform");
+        const applyTrackOffset = (offset) => {
+            const sequenceWidth = getSequenceWidth();
+            if (sequenceWidth <= 0) {
+                track.style.transform = "translate3d(0, 0, 0)";
+                autoOffset = 0;
                 return;
             }
 
-            const normalized = normalizeTranslate(dragTranslate);
-            const progress = animationDirection === "reverse"
-                ? (normalized + sequenceWidth) / sequenceWidth
-                : -normalized / sequenceWidth;
-
-            track.style.animationDelay = `${-(animationDuration * progress)}s`;
-            track.style.removeProperty("animation");
-            track.style.removeProperty("transform");
+            autoOffset = normalizeTeamOffset(offset, sequenceWidth);
+            track.style.transform = `translate3d(${autoOffset}px, 0, 0)`;
         };
 
-        const scheduleAnimationResume = () => {
+        const getMiddleAlignmentOffset = () => {
+            const primarySequence = track.querySelector(".homepage-team-sequence:not([aria-hidden='true'])");
+            if (!primarySequence) {
+                return 0;
+            }
+
+            const viewportRect = marquee.getBoundingClientRect();
+            const sequenceRect = primarySequence.getBoundingClientRect();
+            const untransformedLeft = sequenceRect.left - autoOffset;
+            const untransformedRight = sequenceRect.right - autoOffset;
+
+            return marquee.dataset.teamDirection === "rtl"
+                ? viewportRect.right - untransformedRight
+                : viewportRect.left - untransformedLeft;
+        };
+
+        const resetTrackPosition = () => {
+            const sequenceWidth = getSequenceWidth();
+            if (sequenceWidth <= 0) {
+                autoOffset = 0;
+                middleOffset = 0;
+            } else {
+                middleOffset = getMiddleAlignmentOffset();
+                autoOffset = middleOffset;
+            }
+
+            applyTrackOffset(autoOffset);
+        };
+
+        const shouldShowNavigation = () => {
+            if (!track || !marquee) {
+                return false;
+            }
+
+            const primaryCards = [...
+                track.querySelectorAll(".homepage-team-sequence:not([aria-hidden='true']) .homepage-team-card")
+            ].length;
+            const overflow = track.scrollWidth - marquee.clientWidth;
+
+            return primaryCards > 4 || overflow > 12;
+        };
+
+        const updateNavigation = () => {
+            if (!previousButton || !nextButton) {
+                return;
+            }
+
+            const shouldDisplay = shouldShowNavigation();
+            marquee.classList.toggle("has-navigation", shouldDisplay);
+            previousButton.hidden = !shouldDisplay;
+            nextButton.hidden = !shouldDisplay;
+            previousButton.disabled = !shouldDisplay;
+            nextButton.disabled = !shouldDisplay;
+        };
+
+        const stopAutoMovement = () => {
+            if (animationFrame !== null) {
+                window.cancelAnimationFrame(animationFrame);
+                animationFrame = null;
+            }
+
+            lastTimestamp = 0;
+        };
+
+        const shouldPauseAutoMovement = () => (
+            reducedMotion.matches
+            || compactLayout.matches
+            || hoverPaused
+            || focusPaused
+            || dragPointerId !== null
+            || manualPaused
+            || document.hidden
+        );
+
+        const animateTeamMotion = (timestamp) => {
+            if (shouldPauseAutoMovement()) {
+                animationFrame = null;
+                return;
+            }
+
+            if (lastTimestamp === 0) {
+                lastTimestamp = timestamp;
+            }
+
+            const elapsedSeconds = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+            lastTimestamp = timestamp;
+            const speedValue = Number.parseInt(marquee.dataset.teamSpeed || "3", 10);
+            const speed = speedMap[speedValue] || speedMap[3];
+            const direction = marquee.dataset.teamDirection === "rtl" ? 1 : -1;
+            const sequenceWidth = getSequenceWidth();
+
+            if (sequenceWidth > 0) {
+                autoOffset += elapsedSeconds * speed * direction;
+                autoOffset = normalizeTeamOffset(autoOffset, sequenceWidth);
+                track.style.transform = `translate3d(${autoOffset}px, 0, 0)`;
+            }
+
+            animationFrame = window.requestAnimationFrame(animateTeamMotion);
+        };
+
+        const startAutoMovement = () => {
+            if (reducedMotion.matches || shouldPauseAutoMovement()) {
+                stopAutoMovement();
+                return;
+            }
+
+            if (animationFrame !== null) {
+                return;
+            }
+
+            lastTimestamp = 0;
+            animationFrame = window.requestAnimationFrame(animateTeamMotion);
+        };
+
+        const resumeAfterInteraction = (delay = 650) => {
             if (resumeTimer !== null) {
                 window.clearTimeout(resumeTimer);
             }
 
-            marquee.classList.add("is-drag-settling");
             resumeTimer = window.setTimeout(() => {
                 resumeTimer = null;
-                restoreAnimationFromTranslate();
-            }, resumeDelay);
+                manualPaused = false;
+                startAutoMovement();
+            }, delay);
         };
 
-        const beginRealDrag = (event) => {
-            didDrag = true;
-            suppressNextClick = true;
-            manualScrollMode = reducedMotion.matches;
-            dragOriginX = event.clientX;
-            sequenceWidth = primarySequence.getBoundingClientRect().width;
-            marquee.classList.add("is-dragging");
-            marquee.setPointerCapture(event.pointerId);
-
-            if (manualScrollMode) {
-                dragStartScrollLeft = marquee.scrollLeft;
+        const moveTrackByStep = (direction) => {
+            const sequenceWidth = getSequenceWidth();
+            if (sequenceWidth <= 0) {
                 return;
             }
 
-            const styles = window.getComputedStyle(track);
-            animationDuration = Number.parseFloat(styles.animationDuration) || 52;
-            animationDirection = styles.animationDirection;
-            dragStartTranslate = currentTranslateX();
-            dragTranslate = dragStartTranslate;
-            track.style.animation = "none";
-            track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+            const stepWidth = getStepWidth();
+            const movement = stepWidth * direction;
+            manualPaused = true;
+            autoOffset += movement;
+            autoOffset = normalizeTeamOffset(autoOffset, sequenceWidth);
+            track.style.transform = `translate3d(${autoOffset}px, 0, 0)`;
+            resumeAfterInteraction();
         };
 
-        const finishDrag = (event, cancelled = false) => {
-            if (
-                activePointerId === null
-                || (event.pointerId !== undefined && event.pointerId !== activePointerId)
-            ) {
+        if (previousButton) {
+            previousButton.addEventListener("click", () => {
+                const direction = marquee.dataset.teamDirection === "rtl" ? -1 : 1;
+                moveTrackByStep(direction);
+            });
+        }
+
+        if (nextButton) {
+            nextButton.addEventListener("click", () => {
+                const direction = marquee.dataset.teamDirection === "rtl" ? 1 : -1;
+                moveTrackByStep(direction);
+            });
+        }
+
+        marquee.addEventListener("mouseenter", () => {
+            hoverPaused = true;
+            stopAutoMovement();
+        });
+
+        marquee.addEventListener("mouseleave", () => {
+            hoverPaused = false;
+            startAutoMovement();
+        });
+
+        marquee.addEventListener("focusin", () => {
+            focusPaused = true;
+            stopAutoMovement();
+        });
+
+        marquee.addEventListener("focusout", (event) => {
+            if (marquee.contains(event.relatedTarget)) {
                 return;
             }
 
-            const pointerId = activePointerId;
-            activePointerId = null;
-
-            if (marquee.hasPointerCapture(pointerId)) {
-                marquee.releasePointerCapture(pointerId);
-            }
-
-            marquee.classList.remove("is-dragging");
-
-            if (didDrag && !manualScrollMode) {
-                scheduleAnimationResume();
-            }
-
-            if (cancelled) {
-                suppressNextClick = false;
-            } else if (didDrag) {
-                window.setTimeout(() => {
-                    suppressNextClick = false;
-                }, 0);
-            }
-
-            didDrag = false;
-            manualScrollMode = false;
-        };
+            focusPaused = false;
+            startAutoMovement();
+        });
 
         marquee.addEventListener("pointerdown", (event) => {
-            if (
-                !fineDesktopPointer.matches
-                || event.pointerType !== "mouse"
-                || !event.isPrimary
-                || event.button !== 0
-            ) {
+            if (event.pointerType === "mouse" && event.button !== 0) {
                 return;
             }
 
-            if (resumeTimer !== null) {
-                window.clearTimeout(resumeTimer);
-                resumeTimer = null;
-                restoreAnimationFromTranslate();
+            if (reducedMotion.matches || compactLayout.matches) {
+                return;
             }
 
-            activePointerId = event.pointerId;
-            pointerStartX = event.clientX;
+            if (dragResetTimer !== null) {
+                window.clearTimeout(dragResetTimer);
+                dragResetTimer = null;
+            }
+
+            dragPointerId = event.pointerId;
+            dragOriginX = event.clientX;
+            dragStartOffset = autoOffset;
             didDrag = false;
-            suppressNextClick = false;
         });
 
         marquee.addEventListener("pointermove", (event) => {
-            if (event.pointerId !== activePointerId) {
+            if (event.pointerId !== dragPointerId) {
                 return;
             }
 
-            if ((event.buttons & 1) !== 1) {
-                finishDrag(event, true);
-                return;
+            const deltaX = event.clientX - dragOriginX;
+            if (!didDrag && Math.abs(deltaX) >= dragThreshold) {
+                didDrag = true;
+                manualPaused = true;
+                stopAutoMovement();
+                marquee.classList.add("is-dragging");
+                marquee.setPointerCapture(event.pointerId);
             }
 
             if (!didDrag) {
-                if (Math.abs(event.clientX - pointerStartX) < dragThreshold) {
-                    return;
-                }
-
-                beginRealDrag(event);
-            }
-
-            event.preventDefault();
-            const deltaX = event.clientX - dragOriginX;
-
-            if (manualScrollMode) {
-                marquee.scrollLeft = dragStartScrollLeft - deltaX;
                 return;
             }
 
-            dragTranslate = normalizeTranslate(dragStartTranslate + deltaX);
-            track.style.transform = `translate3d(${dragTranslate}px, 0, 0)`;
+            const sequenceWidth = getSequenceWidth();
+            if (sequenceWidth > 0) {
+                const nextOffset = dragStartOffset + deltaX;
+                applyTrackOffset(nextOffset);
+            }
         });
 
         marquee.addEventListener("pointerup", (event) => {
-            finishDrag(event);
-        });
-
-        marquee.addEventListener("pointercancel", (event) => {
-            finishDrag(event, true);
-        });
-
-        marquee.addEventListener("lostpointercapture", (event) => {
-            finishDrag(event, true);
-        });
-
-        marquee.addEventListener("click", (event) => {
-            if (!suppressNextClick) {
+            if (event.pointerId !== dragPointerId) {
                 return;
             }
 
-            event.preventDefault();
-            event.stopPropagation();
-            suppressNextClick = false;
+            dragPointerId = null;
+            marquee.classList.remove("is-dragging");
+            if (marquee.hasPointerCapture(event.pointerId)) {
+                marquee.releasePointerCapture(event.pointerId);
+            }
+            dragResetTimer = window.setTimeout(() => {
+                didDrag = false;
+                dragResetTimer = null;
+            }, 0);
+            resumeAfterInteraction(420);
+        });
+
+        marquee.addEventListener("pointercancel", (event) => {
+            if (event.pointerId !== dragPointerId) {
+                return;
+            }
+
+            dragPointerId = null;
+            marquee.classList.remove("is-dragging");
+            if (marquee.hasPointerCapture(event.pointerId)) {
+                marquee.releasePointerCapture(event.pointerId);
+            }
+            didDrag = false;
+            resumeAfterInteraction(420);
+        });
+
+        marquee.addEventListener("click", (event) => {
+            const targetLink = event.target instanceof Element
+                ? event.target.closest("a.homepage-team-profile-link")
+                : null;
+            if (!didDrag) {
+                return;
+            }
+
+            if (targetLink) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            didDrag = false;
         }, true);
 
         marquee.addEventListener("dragstart", (event) => {
-            if (fineDesktopPointer.matches) {
+            if (event.target instanceof Element && event.target.closest(".homepage-team-profile-link")) {
                 event.preventDefault();
             }
         });
 
-        reducedMotion.addEventListener("change", () => {
-            if (activePointerId !== null) {
-                finishDrag({ pointerId: activePointerId }, true);
+        const synchronizeLayoutMode = () => {
+            const shouldUseStaticLayout = reducedMotion.matches || compactLayout.matches;
+            if (shouldUseStaticLayout) {
+                stopAutoMovement();
+                manualPaused = false;
+                autoOffset = 0;
+                track.style.transform = "none";
+                staticLayoutActive = true;
+                return;
             }
 
-            restoreAnimationFromTranslate();
-        });
-
-        fineDesktopPointer.addEventListener("change", () => {
-            if (!fineDesktopPointer.matches && activePointerId !== null) {
-                finishDrag({ pointerId: activePointerId }, true);
+            if (staticLayoutActive) {
+                resetTrackPosition();
+            } else {
+                applyTrackOffset(autoOffset);
             }
+
+            staticLayoutActive = false;
+            startAutoMovement();
+        };
+
+        reducedMotion.addEventListener("change", synchronizeLayoutMode);
+        compactLayout.addEventListener("change", synchronizeLayoutMode);
+
+        const handleResize = () => {
+            updateNavigation();
+            if (reducedMotion.matches || compactLayout.matches) {
+                synchronizeLayoutMode();
+                return;
+            }
+
+            stopAutoMovement();
+            resetTrackPosition();
+            startAutoMovement();
+        };
+
+        updateNavigation();
+        track.style.animation = "none";
+        window.addEventListener("resize", handleResize, { passive: true });
+        window.requestAnimationFrame(() => {
+            resetTrackPosition();
+            synchronizeLayoutMode();
         });
     };
 
@@ -612,7 +780,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     initializeHeroCarousel();
-    initializeTeamDrag();
+    initializeTeamMarquee();
 
     if (!toggle || !navigation) {
         return;

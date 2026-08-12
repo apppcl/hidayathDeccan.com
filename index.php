@@ -10,6 +10,7 @@ require_once __DIR__ . '/includes/database.php';
 require_once __DIR__ . '/includes/home.statistics.public.php';
 require_once __DIR__ . '/includes/home.business-divisions.public.php';
 require_once __DIR__ . '/includes/home.why-hidayath.public.php';
+require_once __DIR__ . '/includes/home.team.public.php';
 require_once __DIR__ . '/includes/employee_cards_vcard_shared.php';
 
 function homepageTeamLocalValue(array $employee, string $field, string $languageCode): string
@@ -44,69 +45,26 @@ function homepageTeamInitials(string $name): string
     return mb_strtoupper($initials !== '' ? $initials : 'HD');
 }
 
-$homepageTeamMembers = [];
-
-try {
-    $homepageTeamStatement = websiteDatabase()->prepare(
-        <<<'SQL'
-        SELECT
-            e.id,
-            e.public_slug,
-            e.display_name_en,
-            e.display_name_ar,
-            e.branch_name_en,
-            e.branch_name_ar,
-            e.photo_path,
-            e.updated_at,
-            d.name_en AS department_name_en,
-            d.name_ar AS department_name_ar,
-            g.name_en AS designation_name_en,
-            g.name_ar AS designation_name_ar
-        FROM website_employees e
-        LEFT JOIN website_employee_departments d ON d.id = e.department_id
-        LEFT JOIN website_employee_designations g ON g.id = e.designation_id
-        WHERE e.status = 'ACTIVE'
-          AND e.is_public = 1
-          AND e.published_at IS NOT NULL
-          AND e.show_on_homepage = 1
-          AND e.public_slug <> ''
-        ORDER BY
-            e.homepage_display_order ASC,
-            e.display_order ASC,
-            e.display_name_en ASC,
-            e.id ASC
-        SQL
-    );
-    $homepageTeamStatement->execute();
-
-    foreach ($homepageTeamStatement->fetchAll() as $homepageTeamMember) {
-        $publicSlug = trim((string)($homepageTeamMember['public_slug'] ?? ''));
-
-        if (preg_match('/\A[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\z/', $publicSlug)) {
-            $homepageTeamMembers[] = $homepageTeamMember;
-        }
-    }
-} catch (Throwable $exception) {
-    error_log('Homepage team section could not be loaded.');
-    $homepageTeamMembers = [];
-}
-
 $homepageTeamContent = [
     'en' => [
         'kicker' => 'Our People',
         'heading' => 'Meet Our Team',
         'description' => 'Meet the professionals driving Hidayath Deccan forward through experience, commitment and service excellence.',
         'button' => 'View Profile',
+        'previous_label' => 'Previous team members',
+        'next_label' => 'Next team members',
         'photo_alt' => 'Portrait of %s',
         'showcase_label' => 'Team profiles. Pause the movement by hovering or focusing this area.',
     ],
     'ar' => [
-        'kicker' => '┘ü╪▒┘è┘é┘å╪º',
-        'heading' => '╪¬╪╣╪▒┘æ┘ü ╪╣┘ä┘ë ┘ü╪▒┘è┘é┘å╪º',
-        'description' => '╪¬╪╣╪▒┘æ┘ü ╪╣┘ä┘ë ╪º┘ä┘â┘ü╪º╪í╪º╪¬ ╪º┘ä╪¬┘è ╪¬┘é┘ê╪» ┘à╪│┘è╪▒╪⌐ ┘ç╪»╪º┘è╪⌐ ╪»┘è┘â╪º┘å ╪¿╪«╪¿╪▒╪º╪¬┘ç╪º ┘ê╪º┘ä╪¬╪▓╪º┘à┘ç╪º ┘ê╪¬┘à┘è╪▓┘ç╪º ┘ü┘è ╪¬┘é╪»┘è┘à ╪º┘ä╪«╪»┘à╪º╪¬.',
-        'button' => '╪╣╪▒╪╢ ╪º┘ä┘à┘ä┘ü ╪º┘ä╪┤╪«╪╡┘è',
-        'photo_alt' => '╪╡┘ê╪▒╪⌐ %s',
-        'showcase_label' => '┘à┘ä┘ü╪º╪¬ ╪º┘ä┘ü╪▒┘è┘é. ╪¬╪¬┘ê┘é┘ü ╪º┘ä╪¡╪▒┘â╪⌐ ╪╣┘å╪» ╪¬┘à╪▒┘è╪▒ ╪º┘ä┘à╪ñ╪┤╪▒ ╪ú┘ê ╪º┘ä╪¬╪▒┘â┘è╪▓ ╪»╪º╪«┘ä ┘ç╪░┘ç ╪º┘ä┘à┘å╪╖┘é╪⌐.',
+        'kicker' => 'فريقنا',
+        'heading' => 'تعرّف على فريقنا',
+        'description' => 'تعرّف على الخبرات التي تقود هداية الدكن إلى الأمام من خلال الخبرة والالتزام والتميّز في الخدمة.',
+        'button' => 'عرض الملف الشخصي',
+        'previous_label' => 'أعضاء الفريق السابقون',
+        'next_label' => 'أعضاء الفريق التاليون',
+        'photo_alt' => 'صورة %s',
+        'showcase_label' => 'ملفات الفريق. تتوقف الحركة عند تمرير المؤشر أو التركيز داخل هذه المنطقة.',
     ],
 ];
 
@@ -567,6 +525,36 @@ try {
 $whyHidayathShowcaseRows = array_chunk($whyHidayathShowcase, 4);
 $homepageTeam = $homepageTeamContent[$languageCode]
     ?? $homepageTeamContent['en'];
+$homepageTeamMembers = [];
+$homepageTeamVisible = false;
+
+try {
+    $loadedHomepageTeam = homepageTeamLoad(
+        websiteDatabase(),
+        $languageCode
+    );
+    $homepageTeamVisible = (bool)($loadedHomepageTeam['visible'] ?? false);
+
+    if (
+        ($loadedHomepageTeam['content_available'] ?? false) === true
+        && is_array($loadedHomepageTeam['content'] ?? null)
+    ) {
+        $homepageTeam = array_merge(
+            $homepageTeam,
+            $loadedHomepageTeam['content']
+        );
+    }
+
+    if (is_array($loadedHomepageTeam['members'] ?? null)) {
+        $homepageTeamMembers = $loadedHomepageTeam['members'];
+    }
+
+    if (($loadedHomepageTeam['failure'] ?? null) !== null) {
+        error_log('Homepage Team section used controlled fallback data.');
+    }
+} catch (Throwable $exception) {
+    error_log('Homepage Team section could not be loaded.');
+}
 $heroControls = $heroCarouselLabels[$languageCode]
     ?? $heroCarouselLabels['en'];
 ?>
@@ -1075,7 +1063,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
     </section>
     <?php endif; ?>
 
-    <?php if (!empty($homepageTeamMembers)): ?>
+    <?php if ($homepageTeamVisible && !empty($homepageTeamMembers)): ?>
         <section class="homepage-team-section" id="team" aria-labelledby="homepage-team-title">
             <span class="homepage-team-accent homepage-team-accent-one" aria-hidden="true"></span>
             <span class="homepage-team-accent homepage-team-accent-two" aria-hidden="true"></span>
@@ -1095,18 +1083,41 @@ $heroControls = $heroCarouselLabels[$languageCode]
 
                 <?php
                 $homepageTeamCount = count($homepageTeamMembers);
-                $homepageTeamSpeed = $homepageTeamCount <= 4
-                    ? 45
-                    : ($homepageTeamCount <= 8 ? 52 : 60);
+                $homepageTeamSpeed = (int)($loadedHomepageTeam['carousel_speed'] ?? 3);
+                $homepageTeamDirection = $languageCode === 'ar' ? 'rtl' : 'ltr';
                 ?>
                 <div
-                    class="homepage-team-marquee homepage-team-marquee--speed-<?= $homepageTeamSpeed ?>"
+                    class="homepage-team-marquee"
+                    data-team-speed="<?= (int)$homepageTeamSpeed ?>"
+                    data-team-direction="<?= $homepageTeamDirection ?>"
                     tabindex="0"
                     role="region"
                     aria-label="<?= websiteEscape($homepageTeam['showcase_label']) ?>"
                 >
+                    <div class="homepage-team-marquee__nav" aria-label="<?= websiteEscape($homepageTeam['showcase_label']) ?>">
+                        <button
+                            class="homepage-team-nav-button homepage-team-nav-button--prev"
+                            type="button"
+                            data-team-previous
+                            aria-label="<?= websiteEscape($homepageTeam['previous_label']) ?>"
+                        >
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M12.5 4.5L7 10l5.5 5.5"></path>
+                            </svg>
+                        </button>
+                        <button
+                            class="homepage-team-nav-button homepage-team-nav-button--next"
+                            type="button"
+                            data-team-next
+                            aria-label="<?= websiteEscape($homepageTeam['next_label']) ?>"
+                        >
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <path d="M7.5 4.5L13 10l-5.5 5.5"></path>
+                            </svg>
+                        </button>
+                    </div>
                     <div class="homepage-team-track">
-                        <?php foreach ([false, true] as $isDuplicate): ?>
+                        <?php foreach ([true, false, true] as $isDuplicate): ?>
                             <div
                                 class="homepage-team-sequence"
                                 <?= $isDuplicate ? 'aria-hidden="true"' : '' ?>
@@ -1121,7 +1132,7 @@ $heroControls = $heroCarouselLabels[$languageCode]
                                     );
                                     $employeeName = $employeeName !== ''
                                         ? $employeeName
-                                        : ($languageCode === 'ar' ? '╪╣╪╢┘ê ┘ü╪▒┘è┘é ┘ç╪»╪º┘è╪⌐ ╪»┘è┘â╪º┘å' : 'Hidayath Deccan Team Member');
+                                        : ($languageCode === 'ar' ? 'عضو فريق هداية الدكن' : 'Hidayath Deccan Team Member');
                                     $employeeDesignation = homepageTeamLocalValue(
                                         $employee,
                                         'designation_name',

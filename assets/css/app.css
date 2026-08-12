@@ -1731,6 +1731,7 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     padding: 12px 0 24px;
     border-radius: 26px;
     outline: none;
+    touch-action: pan-y pinch-zoom;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
@@ -1739,31 +1740,76 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     box-shadow: 0 0 0 3px rgba(47, 143, 70, 0.32);
 }
 
+.homepage-team-marquee__nav {
+    position: absolute;
+    inset: 50% 0 auto 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    pointer-events: none;
+    transform: translateY(-50%);
+}
+
+.homepage-team-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(30, 37, 87, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--navy);
+    box-shadow: 0 12px 28px rgba(20, 28, 70, 0.12);
+    pointer-events: auto;
+    transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.homepage-team-nav-button svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+    fill: none;
+}
+
+.homepage-team-nav-button:hover,
+.homepage-team-nav-button:focus-visible {
+    background: var(--green);
+    border-color: rgba(47, 143, 70, 0.75);
+    color: var(--white);
+    transform: translateY(-1px);
+}
+
+.homepage-team-nav-button:focus-visible {
+    outline: 3px solid rgba(47, 143, 70, 0.32);
+    outline-offset: 3px;
+}
+
+.homepage-team-marquee:not(.has-navigation) .homepage-team-nav-button {
+    display: none;
+}
+
 .homepage-team-track {
     display: flex;
     width: max-content;
     flex-wrap: nowrap;
     direction: ltr;
-    animation: homepage-team-scroll 52s linear infinite;
     will-change: transform;
-}
-
-.homepage-team-marquee--speed-45 .homepage-team-track {
-    animation-duration: 45s;
-}
-
-.homepage-team-marquee--speed-52 .homepage-team-track {
-    animation-duration: 52s;
-}
-
-.homepage-team-marquee--speed-60 .homepage-team-track {
-    animation-duration: 60s;
+    transform: translate3d(0, 0, 0);
 }
 
 .homepage-team-section:hover .homepage-team-track,
 .homepage-team-section:focus-within .homepage-team-track,
-.homepage-team-marquee.is-dragging .homepage-team-track,
-.homepage-team-marquee.is-drag-settling .homepage-team-track {
+.homepage-team-marquee.is-dragging .homepage-team-track {
     animation-play-state: paused;
 }
 
@@ -1948,26 +1994,26 @@ html[dir="rtl"] .why-showcase-tile figcaption {
     outline-offset: 3px;
 }
 
-@keyframes homepage-team-scroll {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-
-    to {
-        transform: translate3d(-50%, 0, 0);
-    }
-}
-
 html[dir="rtl"] .homepage-team-header h2 {
     letter-spacing: 0;
 }
 
-html[dir="rtl"] .homepage-team-track {
-    animation-direction: reverse;
-}
-
 html[dir="rtl"] .homepage-team-card {
     direction: rtl;
+}
+
+html[dir="rtl"] .homepage-team-nav-button--prev {
+    right: 12px;
+    left: auto;
+}
+
+html[dir="rtl"] .homepage-team-nav-button--next {
+    right: auto;
+    left: 12px;
+}
+
+html[dir="rtl"] .homepage-team-profile-link svg {
+    transform: scaleX(-1);
 }
 
 html[dir="rtl"] .homepage-team-card h3 {
@@ -2001,6 +2047,10 @@ html[dir="rtl"] .homepage-team-profile-link svg {
         mask-image: none;
         overscroll-behavior-inline: contain;
         touch-action: pan-x pan-y;
+    }
+
+    .homepage-team-marquee__nav {
+        display: none;
     }
 
     .homepage-team-track {
